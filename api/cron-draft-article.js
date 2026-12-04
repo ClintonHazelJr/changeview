@@ -26,7 +26,7 @@ Output ONLY valid JSON with these keys:
 
 // Sister-site links (Besties). Used only when it genuinely helps the reader with the
 // exact topic. Each is checked live before use. Add more verified URLs here, only
-// after confirming they load. Qaster has no confirmed article page yet.
+// after confirming they load. Qaster: phone habits and sleep.
 const SISTER_LINKS = [
   {
     url: 'https://bestfriendsforever.co/blog/how-to-keep-in-touch-with-friends-as-an-adult',
@@ -35,6 +35,10 @@ const SISTER_LINKS = [
   {
     url: 'https://bestfriendsforever.co/blog/how-to-stay-close-to-friends-after-moving',
     title: 'How to stay close to friends after moving to a new city',
+  },
+  {
+    url: 'https://www.qaster.co/like-minds/how-to-stop-using-your-phone-before-bed',
+    title: 'How to Stop Using Your Phone Before Bed (Qaster)',
   },
 ];
 
