@@ -1,4 +1,5 @@
-// Weekly cron: drafts one blog article from the topic queue and saves it UNPUBLISHED.
+// Daily cron, acts every other day: drafts one blog article from the topic queue.
+// Saved UNPUBLISHED unless BLOG_AUTO_PUBLISH=true.
 // Triggered by Vercel Cron (see vercel.json). Auth: Authorization: Bearer $CRON_SECRET.
 import { adminClient } from './_adminAuth.js';
 
@@ -90,6 +91,18 @@ export default async function handler(req, res) {
 
   const db = adminClient();
 
+  // Cron runs daily; only draft every other day (about 40 hours since the last one).
+  const { data: last } = await db
+    .from('blog_topics')
+    .select('used_at')
+    .eq('status', 'drafted')
+    .order('used_at', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (last?.used_at && Date.now() - new Date(last.used_at).getTime() < 40 * 3600 * 1000) {
+    return res.status(200).json({ ok: true, message: 'Skipped, drafted recently' });
+  }
+
   const { data: topic, error: topicErr } = await db
     .from('blog_topics')
     .select('*')
@@ -102,6 +115,8 @@ export default async function handler(req, res) {
     await notify('ChangeView blog topic queue is empty', '<p>Add rows to the blog_topics table so the weekly draft can continue.</p>');
     return res.status(200).json({ ok: true, message: 'No queued topics' });
   }
+
+  const autoPublish = process.env.BLOG_AUTO_PUBLISH === 'true';
 
   try {
     const links = await liveSisterLinks();
@@ -139,7 +154,8 @@ export default async function handler(req, res) {
         meta_title: clean(a.meta_title).slice(0, 70),
         meta_description: clean(a.meta_description).slice(0, 170),
         image_keywords: clean(a.image_keywords),
-        published: false,
+        published: autoPublish,
+        published_at: autoPublish ? new Date().toISOString() : null,
       })
       .select('id, slug, title')
       .single();
@@ -151,7 +167,7 @@ export default async function handler(req, res) {
       .eq('id', topic.id);
 
     const emailed = await notify(
-      `Blog draft ready: ${post.title}`,
+      `${autoPublish ? 'Blog published' : 'Blog draft ready'}: ${post.title}`,
       `<p>A new unpublished draft is ready for review.</p><p><b>${post.title}</b></p><p>Review and publish it at <a href="${SITE_URL}/admin/blog">${SITE_URL}/admin/blog</a>.</p><p>Check for invented claims before publishing.</p>`
     );
     return res.status(200).json({ ok: true, slug: post.slug, emailed });

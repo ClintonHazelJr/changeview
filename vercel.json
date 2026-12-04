@@ -127,7 +127,7 @@
   "crons": [
     {
       "path": "/api/cron-draft-article",
-      "schedule": "0 21 * * 0"
+      "schedule": "0 21 * * *"
     }
   ]
 }
