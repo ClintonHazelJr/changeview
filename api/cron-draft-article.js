@@ -24,9 +24,9 @@ Honesty rules:
 Output ONLY valid JSON with these keys:
 {"title": string, "slug": string (lowercase, hyphens, max 70 chars), "excerpt": string (max 180 chars), "meta_title": string (max 60 chars), "meta_description": string (max 155 chars), "image_keywords": string (3 comma separated phrases), "content": string (the markdown body, starting with the # title)}`;
 
-// Sister-site links, used only when an article touches work friendships, wellbeing
-// during change, or staying connected through a restructure. Each is checked live
-// before use. Max 2 per article. Add more verified URLs here.
+// Sister-site links (Besties). Used only when it genuinely helps the reader with the
+// exact topic. Each is checked live before use. Add more verified URLs here, only
+// after confirming they load. Qaster has no confirmed article page yet.
 const SISTER_LINKS = [
   {
     url: 'https://bestfriendsforever.co/blog/how-to-keep-in-touch-with-friends-as-an-adult',
@@ -121,7 +121,7 @@ export default async function handler(req, res) {
   try {
     const links = await liveSisterLinks();
     const linkRule = links.length
-      ? `\nSister links (verified live): ${links.map((l) => `${l.title} (${l.url})`).join('; ')}. ONLY if the article genuinely touches work friendships, wellbeing during change or staying connected through a restructure, add one natural markdown link to the single most relevant one, inside a sentence. Never forced. Otherwise use none. Never invent other URLs.`
+      ? `\nSister-site links (verified live just now): ${links.map((l) => `${l.title} (${l.url})`).join('; ')}. This article is for ChangeView. Only if one genuinely helps the reader with this exact topic (work friendships, wellbeing during change, staying connected through a restructure), add ONE natural markdown link to the single most relevant one, inside a body paragraph. If nothing fits, add none. Never in the call to action, never in a list of links. Anchor text must be descriptive and say what the reader will get (for example "habits for keeping in touch with friends as an adult"), never "click here", never just the brand name. Never invent other URLs.`
       : '\nDo not include any links to bestfriendsforever.co or qaster.co.';
     const userPrompt = `Write the article.\nTopic: ${topic.topic}\nTarget search keyword: ${topic.keyword}\nAngle: ${topic.angle}\nUse the keyword naturally in the title, first paragraph and one heading.${linkRule}`;
     const r = await fetch('https://api.anthropic.com/v1/messages', {
@@ -166,11 +166,13 @@ export default async function handler(req, res) {
       .update({ status: 'drafted', post_id: post.id, used_at: new Date().toISOString() })
       .eq('id', topic.id);
 
+    const used = links.filter((l) => String(a.content).includes(l.url));
+    const sisterNote = used.length ? `<p>Sister-site link added: ${used.map((l) => l.url).join(', ')}. Check it fits.</p>` : '<p>No sister-site links added.</p>';
     const emailed = await notify(
       `${autoPublish ? 'Blog published' : 'Blog draft ready'}: ${post.title}`,
-      `<p>A new unpublished draft is ready for review.</p><p><b>${post.title}</b></p><p>Review and publish it at <a href="${SITE_URL}/admin/blog">${SITE_URL}/admin/blog</a>.</p><p>Check for invented claims before publishing.</p>`
+      `<p>A new unpublished draft is ready for review.</p><p><b>${post.title}</b></p><p>Review and publish it at <a href="${SITE_URL}/admin/blog">${SITE_URL}/admin/blog</a>.</p><p>Check for invented claims before publishing.</p>${sisterNote}`
     );
-    return res.status(200).json({ ok: true, slug: post.slug, emailed });
+    return res.status(200).json({ ok: true, slug: post.slug, emailed, sisterLinks: used.map((l) => l.url) });
   } catch (err) {
     await notify('ChangeView blog draft failed', `<p>${String(err.message || err)}</p>`);
     return res.status(500).json({ error: String(err.message || err) });
