@@ -23,6 +23,33 @@ Honesty rules:
 Output ONLY valid JSON with these keys:
 {"title": string, "slug": string (lowercase, hyphens, max 70 chars), "excerpt": string (max 180 chars), "meta_title": string (max 60 chars), "meta_description": string (max 155 chars), "image_keywords": string (3 comma separated phrases), "content": string (the markdown body, starting with the # title)}`;
 
+// Sister-site links, used only when an article touches work friendships, wellbeing
+// during change, or staying connected through a restructure. Each is checked live
+// before use. Max 2 per article. Add more verified URLs here.
+const SISTER_LINKS = [
+  {
+    url: 'https://bestfriendsforever.co/blog/how-to-keep-in-touch-with-friends-as-an-adult',
+    title: 'How to Keep in Touch With Friends as an Adult: 9 Easy Habits',
+  },
+  {
+    url: 'https://bestfriendsforever.co/blog/how-to-stay-close-to-friends-after-moving',
+    title: 'How to stay close to friends after moving to a new city',
+  },
+];
+
+async function liveSisterLinks() {
+  const out = [];
+  for (const l of SISTER_LINKS) {
+    try {
+      const r = await fetch(l.url, { method: 'GET', redirect: 'follow' });
+      if (r.ok) out.push(l);
+    } catch {
+      /* skip dead link */
+    }
+  }
+  return out.slice(0, 2);
+}
+
 const clean = (s) => String(s ?? '').replace(/\s*[—–]\s*/g, ', ');
 
 function slugify(s) {
@@ -77,7 +104,11 @@ export default async function handler(req, res) {
   }
 
   try {
-    const userPrompt = `Write the article.\nTopic: ${topic.topic}\nTarget search keyword: ${topic.keyword}\nAngle: ${topic.angle}\nUse the keyword naturally in the title, first paragraph and one heading.`;
+    const links = await liveSisterLinks();
+    const linkRule = links.length
+      ? `\nSister links (verified live): ${links.map((l) => `${l.title} (${l.url})`).join('; ')}. ONLY if the article genuinely touches work friendships, wellbeing during change or staying connected through a restructure, add one natural markdown link to the single most relevant one, inside a sentence. Never forced. Otherwise use none. Never invent other URLs.`
+      : '\nDo not include any links to bestfriendsforever.co or qaster.co.';
+    const userPrompt = `Write the article.\nTopic: ${topic.topic}\nTarget search keyword: ${topic.keyword}\nAngle: ${topic.angle}\nUse the keyword naturally in the title, first paragraph and one heading.${linkRule}`;
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-api-key': apiKey, 'anthropic-version': '2023-06-01' },
