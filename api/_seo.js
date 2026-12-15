@@ -8,16 +8,16 @@ export const DEFAULT_IMAGE = `${SITE_URL}/assets/hero_real_final.png`;
 /** Static public pages. Titles are real search phrases, kept near 60 chars. */
 export const STATIC_PAGES = {
   '/': {
-    title: 'Change Management Software for Consultants | ChangeView',
+    title: 'Change Management Services and Software | ChangeView',
     description:
-      'Plan, launch and measure change in one place. Stakeholder maps, readiness tracking, adoption analytics and comms for change managers. 1-week free trial.',
-    h1: 'Change that people actually adopt.',
+      'A change lead in your business and every change program in one live view. Impact sprints, program delivery and portfolio change management.',
+    h1: "Go-live day. Everyone's ready. Nobody's burnt out.",
     body:
-      'ChangeView is change management software for independent change consultants and small change teams. Plan, launch and measure organizational change in one place: stakeholder maps, change impact assessments, readiness tracking, adoption analytics and a communications hub.',
+      'ChangeView is a change management service backed by its own platform. A change lead works inside your business while every program, impact, stakeholder and readiness score sits in one live view, so several changes can land at once without burning people out.',
     links: [
       ['/blog', 'Change management guides and templates'],
       ['/about', 'About ChangeView'],
-      ['/guide', 'User guide'],
+      ['/contact', 'Book an impact sprint'],
     ],
   },
   '/about': {
