@@ -101,7 +101,7 @@ export function planTierRank(tier) {
 }
 
 /** Reports free on every paid/trialing plan including Single Project (solo). */
-export const FREE_REPORT_KEYS = new Set(['requirements', 'cia', 'schedule']);
+export const FREE_REPORT_KEYS = new Set(['requirements', 'cia', 'schedule', 'closeout']);
 
 /** Reports that require Multiple Projects (small) or Enterprise when not on trial. */
 export function isPaidReport(key) {
@@ -183,7 +183,7 @@ export const TASK_STATUSES = [
   { key: 'done', label: 'Done' },
 ];
 
-export const inputClass = 'w-full border rounded-[2px] px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:border-transparent';
+export const inputClass = 'w-full border rounded-full px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:border-transparent';
 export const inputStyle = { borderColor: C.border, color: C.ink };
 
 export function formatReference(num) {

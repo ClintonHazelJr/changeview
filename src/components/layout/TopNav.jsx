@@ -1,8 +1,9 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
-  ChevronDown, Check, Plus, Pencil,
+  Briefcase, ChevronDown, Check, Plus, Pencil, CircleHelp,
 } from 'lucide-react';
-import { C, BODY, tint, initials, PLAN_LABELS } from '../../lib/constants';
+import { C, HEAD, BODY, tint, initials, PLAN_LABELS } from '../../lib/constants';
 import { useAuth } from '../../contexts/AuthContext';
 import { useWorkspace } from '../../contexts/WorkspaceContext';
 import Modal from '../ui/Modal';
@@ -86,7 +87,7 @@ export default function TopNav({ onNavigate }) {
         </div>
       )}
       <div className="cv-top" style={BODY}>
-        <div className="relative shrink-0">
+        <div className="relative shrink-0" data-tour="workspace-picker">
           <button
             type="button"
             onClick={() => { setPickerOpen(!pickerOpen); setRenamingId(null); }}
@@ -163,9 +164,9 @@ export default function TopNav({ onNavigate }) {
                   <Plus size={14} /> New workspace
                 </button>
               )}
-              {planTier === 'tier_1' && !hasPaidFeatures && (
+              {planTier === 'solo' && !hasPaidFeatures && (
                 <div className="px-4 py-2 text-[11px] border-t" style={{ color: C.sub, borderColor: C.border }}>
-                  {PLAN_LABELS.tier_1} includes 1 workspace. Upgrade to {PLAN_LABELS.small} or {PLAN_LABELS.tier_2} for unlimited.
+                  {PLAN_LABELS.solo} includes 1 workspace. Upgrade to {PLAN_LABELS.small} or {PLAN_LABELS.enterprise} for unlimited.
                 </div>
               )}
             </div>
@@ -176,14 +177,28 @@ export default function TopNav({ onNavigate }) {
           <GlobalSearch onNavigate={onNavigate} />
         </div>
 
-        <button
-          type="button"
-          onClick={() => onNavigate?.({ section: 'profile' })}
-          title="Profile"
-          className="me"
-        >
-          {initials(profile?.full_name || activeWorkspace?.name)}
-        </button>
+        <div className="flex items-center gap-2 shrink-0" style={{ marginLeft: 'auto' }}>
+          <Link
+            to="/guide"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="User guide"
+            aria-label="Open user guide"
+            className="w-9 h-9 rounded-full flex items-center justify-center"
+            style={{ color: C.sub, background: C.card }}
+          >
+            <CircleHelp size={17} />
+          </Link>
+          <button
+            type="button"
+            onClick={() => onNavigate?.({ section: 'profile' })}
+            title="Profile"
+            className="me"
+            style={{ marginLeft: 0 }}
+          >
+            {initials(profile?.full_name || activeWorkspace?.name)}
+          </button>
+        </div>
       </div>
 
       {modal === 'newWorkspace' && (

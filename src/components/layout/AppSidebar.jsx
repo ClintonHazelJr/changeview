@@ -1,6 +1,6 @@
 import {
   LayoutDashboard, Grid3X3, Layers, LayoutGrid, ClipboardList,
-  CalendarRange, BarChart3, Settings, Users, CheckSquare,
+  CalendarRange, BarChart3, Settings, Users, CheckSquare, Plug,
 } from 'lucide-react';
 import { useWorkspace } from '../../contexts/WorkspaceContext';
 import { useAuth } from '../../contexts/AuthContext';
@@ -21,10 +21,10 @@ const WORK = [
   { key: 'reports', label: 'Reports', icon: BarChart3 },
 ];
 
-function NavItem({ item, active, locked, onClick }) {
+function NavItem({ item, active, locked, onClick, tour }) {
   const Icon = item.icon;
   return (
-    <button type="button" className={`ni${active ? ' on' : ''}`} onClick={onClick}>
+    <button type="button" className={`ni${active ? ' on' : ''}`} onClick={onClick} data-tour={tour}>
       <Icon size={16} style={{ color: active ? '#2f45b5' : '#6b6f80', flexShrink: 0 }} />
       <span className="lbl">{item.label}</span>
       {locked ? <span className="lock">{locked}</span> : null}
@@ -81,6 +81,7 @@ export default function AppSidebar({ section, setSection, programId, onOpenProgr
             active={section === item.key}
             locked={item.paid && !featuresUnlocked ? 'Upgrade' : null}
             onClick={() => setSection(item.key)}
+            tour={item.key === 'initiatives' ? 'nav-initiatives' : undefined}
           />
         ))}
 
@@ -95,10 +96,11 @@ export default function AppSidebar({ section, setSection, programId, onOpenProgr
           <NavItem
             item={{ label: 'Users', icon: Users }}
             active={section === 'users'}
-            locked={!featuresUnlocked ? 'Upgrade' : !isOwner ? 'Owner' : null}
+            locked={!isOwner ? 'Owner' : null}
             onClick={() => setSection('users')}
           />
-          <NavItem item={{ label: 'Settings', icon: Settings }} active={section === 'settings'} onClick={() => setSection('settings')} />
+          <NavItem item={{ label: 'Integrations', icon: Plug }} active={section === 'integrations'} onClick={() => setSection('integrations')} />
+          <NavItem item={{ label: 'Settings', icon: Settings }} active={section === 'settings'} onClick={() => setSection('settings')} tour="nav-settings" />
         </div>
       </aside>
 
