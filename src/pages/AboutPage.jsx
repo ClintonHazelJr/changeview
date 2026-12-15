@@ -1,25 +1,35 @@
 import SiteShell from '../components/landing/SiteShell';
 import MarkdownBody from '../components/landing/MarkdownBody';
 
-const ABOUT_MD = `# About changeview
+const ABOUT_MD = `# About ChangeView
+
+## Real help, with a system behind it.
+
+ChangeView is a change management service with its own platform. A change lead works inside your business, and every change you're running sits in one live view: the programs, the people affected, the impacts, readiness and the plan to get it done.
 
 ## We were the ones stuck in the spreadsheet.
 
-changeview wasn't built by a software company that decided change management looked like a good market. It was built by people who spent years running actual change programs, migrations, reorgs, new system rollouts, and hit the same wall every single time: the tools didn't exist.
+ChangeView wasn't built by a software company that decided change management looked like a good market. It was built by people who spent years running actual change programs, migrations, reorgs and new system rollouts, and hit the same wall every time: the tools didn't exist.
 
-Not the strategy. Not the frameworks. Those are solid, ADKAR, Kotter, Prosci, decades of good thinking on how change is supposed to work. What was missing was somewhere to actually *run* it. A place to scope who's impacted, plan the training and comms around that impact, and track whether people actually adopted the change, not just whether they clicked through a training module.
+The frameworks were never the problem. ADKAR, Kotter and Prosci hold decades of good thinking on how change is supposed to work. What was missing was somewhere to actually *run* it. A place to scope who's impacted, plan the training and comms around that impact, and track whether people actually adopted the change, not just whether they clicked through a training module.
 
-Instead, every project started the same way: a new spreadsheet. A new slide deck. A new folder of Word documents that would be out of date within a week. Enterprise-grade tools existed, but they were built and priced for organizations running a handful of massive transformations a year, not for the independent consultant running three client engagements at once, or the internal change manager who's one person doing the job of a whole team.
+So we built the platform. Then we noticed something. Most organisations aren't running one change. They're running five or six at once, landing on the same people, and nobody is looking at all of them together.
 
-We built changeview because we needed it ourselves, and because every other change manager we talked to needed it too. Solo practitioners juggling multiple clients. Small teams running change across a growing company. Larger organizations that had outgrown spreadsheets but weren't ready for a six-figure enterprise contract.
+## Why we became a service too
 
-Change management has always been treated as something you *do*, a methodology, a mindset, a set of soft skills. We think it's time it was also something you *use*, a system that holds the plan, the people, the communications, and the results, in one place, built by people who've actually done the work.
+Software alone doesn't get change done. People do. Someone has to run the sessions, write the comms, sit with the team that's worried and spot when one group is carrying too much.
 
-That's changeview.`;
+That's why ChangeView now comes with a change lead. We work inside your business, use the platform to see every change at once, and stay until the change is how you work. You get the person and the system, so you're never carrying it alone.
+
+## Still want to run it yourself?
+
+Independent consultants and in-house change teams can still use the ChangeView platform on its own, with a 1-week free trial. And experienced change managers can deliver ChangeView programs with us as delivery partners.
+
+[Book an impact sprint](/contact?type=sprint) or [become a delivery partner](/contact?type=partner).`;
 
 export default function AboutPage() {
   return (
-    <SiteShell title="About ChangeView | Change Management Software">
+    <SiteShell title="About ChangeView | Change Management Services and Software">
       <main className="page">
         <div className="wrap narrow">
           <MarkdownBody source={ABOUT_MD} />

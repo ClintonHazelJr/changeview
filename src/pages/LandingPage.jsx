@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { hasAuthRedirectParams } from '../lib/authUrls';
 import { rememberCheckoutIntent } from '../lib/checkout';
-import Mark from '../components/landing/Mark';
+import { SiteNav, SiteFooter } from '../components/landing/SiteChrome';
 import { usePlanPrices } from '../hooks/usePlanPrices';
 import { formatUsdAmount, priceAmount, pricePeriodLabel } from '../../shared/planPrices.js';
 import './home.css';
@@ -97,22 +97,7 @@ export default function LandingPage() {
         <div className="notice">Your account has been deleted. Billing is cancelled and all data was removed.</div>
       ) : null}
 
-      <nav>
-        <div className="w">
-          <Link className="brand" to="/">
-            <Mark variant="full" style={{ width: 38, height: 30, display: 'block' }} />
-            <span><b>Change</b>View</span>
-          </Link>
-          <div className="navlinks links">
-            <a href="#see">How we help</a>
-            <a href="#services">Services</a>
-            <a href="#partners">Partners</a>
-            <Link to="/blog">Resources</Link>
-            <Link className="signin" to="/login">Sign in</Link>
-            <a className="pill" href="#talk" style={{ padding: '10px 18px', fontSize: 14 }}>Talk to us</a>
-          </div>
-        </div>
-      </nav>
+      <SiteNav />
 
       
       <header className="hero">
@@ -128,7 +113,7 @@ export default function LandingPage() {
           <h1 className="rv">Go-live day. Everyone's ready. Nobody's burnt out.</h1>
           <p className="rv d1">That's what getting change done feels like. A change lead in your business and every program in one view, so the new system, the restructure and the move all land, and stay landed.</p>
           <div className="rv d2" style={{display:'flex',gap:'10px',justifyContent:'center',flexWrap:'wrap'}}>
-            <a className="pill" href="#talk">Book an impact sprint →</a>
+            <Link className="pill" to="/contact?type=sprint">Book an impact sprint →</Link>
             <a className="pill ghost" href="#see" style={{padding:'13px 22px',fontSize:'15px'}}>See how it works</a>
           </div>
       
@@ -251,19 +236,19 @@ export default function LandingPage() {
             <h3>Impact Sprint</h3><div className="term">2 to 4 weeks · fixed fee</div>
             <p>For a change that's coming and you're not sure how hard it will land.</p>
             <ul><li>Stakeholder map</li><li>Impact assessment</li><li>Team heat map</li><li>A clear plan for what's next</li></ul>
-            <a className="pill" href="#talk">Book a sprint</a>
+            <Link className="pill" to="/contact?type=sprint">Book a sprint</Link>
           </div>
           <div className="tier rv d1" style={{background:'var(--pink)'}}>
             <h3>Program Delivery</h3><div className="term">Monthly · per program</div>
             <p>We run the people side of one program, from kick-off to go-live and beyond.</p>
             <ul><li>Dedicated change lead</li><li>Comms and training</li><li>Resistance management</li><li>Fortnightly status reports</li></ul>
-            <a className="pill" href="#talk">Start a program</a>
+            <Link className="pill" to="/contact?type=program">Start a program</Link>
           </div>
           <div className="tier rv d2" style={{background:'var(--mint)'}}>
             <h3>Portfolio</h3><div className="term">Ongoing · every change</div>
             <p>For businesses running several changes at once and worried about overload.</p>
             <ul><li>A change lead per program</li><li>One view across all changes</li><li>Change load by team</li><li>Executive reporting</li></ul>
-            <a className="pill" href="#talk">Talk portfolio</a>
+            <Link className="pill" to="/contact?type=portfolio">Talk portfolio</Link>
           </div>
         </div>
       </div></section>
@@ -282,7 +267,7 @@ export default function LandingPage() {
         <div className="rv">
           <h2>Change managers: do the work you love. We'll bring it to you.</h2>
           <p className="sub">Independent change managers deliver ChangeView programs on our platform, under our name. You focus on the people. We find the work and handle the tools.</p>
-          <a className="pill" href="#talk">Become a delivery partner</a>
+          <Link className="pill" to="/contact?type=partner">Become a delivery partner</Link>
         </div>
         <div className="pcards">
           <div className="pc rv" style={{background:'var(--peach)'}}><div className="hand">Work comes to you</div><p>Programs matched to your experience.</p></div>
@@ -299,7 +284,7 @@ export default function LandingPage() {
         <div className="hand" style={{fontSize:'26px',color:'var(--blue)',marginBottom:'10px'}}>ready when you are</div>
         <h2>Picture the day it's all done, and it stuck.</h2>
         <p>Start with a two to four week impact sprint. You'll see every change, who it lands on, and the path to finished.</p>
-        <a className="pill" href="/contact">Book an impact sprint →</a>
+        <Link className="pill" to="/contact?type=sprint">Book an impact sprint →</Link>
       </section>
       
 
@@ -335,19 +320,8 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <footer>
-        <div className="w">
-          <div>© ChangeView · a Blackhand Technologies product</div>
-          <div className="cols">
-            <Link to="/about">About</Link>
-            <Link to="/blog">Resources</Link>
-            <Link to="/contact">Contact</Link>
-            <Link to="/privacy">Privacy</Link>
-            <Link to="/terms">Terms</Link>
-          </div>
-          <div style={{ width: '100%', fontSize: 11 }}>Photos: Unsplash (wocintechchat)</div>
-        </div>
-      </footer>
+      <SiteFooter />
+      <div className="w" style={{ fontSize: 11, color: 'var(--muted)', paddingBottom: 30 }}>Photos: Unsplash (wocintechchat)</div>
     </div>
   );
 }

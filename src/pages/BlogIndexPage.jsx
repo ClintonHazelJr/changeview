@@ -58,9 +58,10 @@ export default function BlogIndexPage() {
       <main className="page">
         <div className="wrap narrow">
           <div className="prose">
-            <h1>Blog</h1>
+            <span className="page-hand">from the change desk</span>
+            <h1>Resources</h1>
             <p className="lede-sm">
-              Notes on change practice, tooling, and how rollouts actually land.
+              Practical guides for getting change done, even when several are landing at once.
             </p>
           </div>
           {loading ? (

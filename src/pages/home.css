@@ -111,8 +111,8 @@
 .cv-home .final{text-align:center;padding:80px 24px;background:var(--card);border-radius:28px;margin:0 24px 40px;position:relative;overflow:hidden}
 .cv-home .final h2{max-width:640px;margin:0 auto 12px}
 .cv-home .final p{color:var(--muted);max-width:480px;margin:0 auto 26px}
-.cv-home footer{padding:24px 0 40px;font-size:13px;color:var(--muted)}
-.cv-home footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.cv-home .sitefoot{padding:24px 0 40px;font-size:13px;color:var(--muted)}
+.cv-home .sitefoot .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .cv-home .rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
 .cv-home .rv.in{opacity:1;transform:none}
 .cv-home .d1{transition-delay:.12s!important}
@@ -128,9 +128,9 @@
 }
 
 
-.cv-home .navlinks{display:flex;gap:26px;align-items:center;font-size:14px}
-.cv-home .brand{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-.03em;color:var(--ink)}
-.cv-home .brand b{font-weight:700}
+.cv-home .hlinks{display:flex;gap:26px;align-items:center;font-size:14px}
+.cv-home .hbrand{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-.03em;color:var(--ink)}
+.cv-home .hbrand b{font-weight:700}
 .cv-home .signin{font-weight:700}
 .cv-home .plat{padding:20px 0 80px;text-align:center}
 .cv-home .ptiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px;text-align:left}
@@ -146,7 +146,10 @@
 .cv-home .toggle button.on{background:#fff;color:var(--ink)}
 .cv-home .save{font-size:12px;color:#2f6b40;font-weight:700}
 .cv-home .notice{background:var(--mint);padding:12px 24px;text-align:center;font-size:14px}
-.cv-home footer .cols{display:flex;gap:18px;flex-wrap:wrap}
+.cv-home .sitefoot .cols{display:flex;gap:18px;flex-wrap:wrap}
 @media(max-width:900px){.cv-home .ptiers{grid-template-columns:1fr}}
 
 .cv-home h1,.cv-home h2,.cv-home h3,.cv-home h4,.cv-home b{font-weight:700}
+
+.cv-home.cv-chrome{min-height:0;background:transparent;overflow:visible}
+.cv-home .hlinks a.on{color:var(--blue);font-weight:700}

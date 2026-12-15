@@ -21,25 +21,25 @@ export const STATIC_PAGES = {
     ],
   },
   '/about': {
-    title: 'About ChangeView | Change Management Software',
+    title: 'About ChangeView | Change Management Services and Software',
     description:
-      'ChangeView is built by a change manager for independent consultants and small teams who are done with spreadsheets.',
+      'ChangeView is a change management service with its own platform: a change lead in your business and every change in one live view.',
     h1: 'About ChangeView',
-    body: 'ChangeView is change management software built for the people who make change stick.',
+    body: 'ChangeView is a change management service with its own platform, built by people who have run real change programs.',
     links: [['/', 'Home']],
   },
   '/blog': {
     title: 'Change Management Guides and Templates | ChangeView',
     description:
-      'Practical guides on change management plans, stakeholder analysis, adoption metrics and change models for change managers.',
+      'Practical guides for getting change done, from impact assessments to managing several change programs at once.',
     h1: 'Change management guides and templates',
     body: 'Practical guides for change managers.',
     links: [],
   },
   '/contact': {
-    title: 'Contact ChangeView',
-    description: 'Get in touch with the ChangeView team about change management software, plans and support.',
-    h1: 'Contact ChangeView',
+    title: 'Book an Impact Sprint | ChangeView',
+    description: 'Tell us which changes you are running. We reply within 2 business days and send a fixed-price impact sprint proposal.',
+    h1: 'Tell us what you are changing',
     body: 'Questions about ChangeView? Get in touch.',
     links: [['/', 'Home']],
   },

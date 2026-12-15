@@ -43,7 +43,7 @@ export default function BlogPostPage() {
     <SiteShell title={post ? (post.meta_title || `${post.title} | ChangeView`) : 'Change Management Guides and Templates | ChangeView'}>
       <main className="page">
         <div className="wrap narrow">
-          <Link className="back-link" to="/blog">← Back to blog</Link>
+          <Link className="back-link" to="/blog">← Back to resources</Link>
           {loading || !post ? (
             <p className="blog-comments-muted">Loading…</p>
           ) : (

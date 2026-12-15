@@ -3,9 +3,9 @@ import MarkdownBody from '../components/landing/MarkdownBody';
 
 const PRIVACY_MD = `# Privacy Policy
 
-**Last updated: August 14, 2026**
+**Last updated: December 16, 2026**
 
-This Privacy Policy explains how ChangeView ("we," "us," "our") collects, uses, and protects information when you use our website and application (the "Service").
+This Privacy Policy explains how ChangeView ("we," "us," "our") collects, uses, and protects information when you use our website and application (the "Service") or work with us on a change management engagement.
 
 ## 1. Information we collect
 
@@ -17,11 +17,17 @@ This Privacy Policy explains how ChangeView ("we," "us," "our") collects, uses, 
 
 **Content you provide**: information you or your team enter into the Service, including Initiatives, Impacts, Stakeholders, comments, and any documents you upload.
 
+**Enquiries and sprint requests**: when you contact us or request an impact sprint, we receive the details you choose to send, such as your name, work email, organisation, role, the changes you are running and your key dates. We use these only to respond to you and prepare a proposal.
+
+**Service engagements**: when a ChangeView change lead or delivery partner works with your organisation, they may access your workspace and the information in it, and may collect information through sessions, surveys and interviews with your people. We use it only to deliver the engagement.
+
 ## 2. Data you process about your own clients
 
 If you use ChangeView to manage change programs for your own clients or employer, you may enter personal information about people who are not ChangeView account holders themselves, for example, names, departments, titles, or contact details of stakeholders affected by a change program.
 
 **You are responsible for having a lawful basis to collect and store that information**, and for complying with any obligations you have to those individuals (such as notice or consent requirements). ChangeView acts as a data processor for this information, storing and processing it on your instructions, not as the party responsible for the underlying collection.
+
+When we deliver change management services to your organisation, we process the information about your people on your behalf and according to your instructions. Our delivery partners are bound to the same confidentiality and privacy obligations as we are.
 
 ## 3. How we use information
 
@@ -30,19 +36,20 @@ We use the information we collect to:
 - Provide, maintain, and improve the Service
 - Process payments and manage subscriptions
 - Send you service-related communications (confirmations, billing notices, product updates)
-- Respond to support requests
+- Respond to support requests, enquiries and sprint requests
+- Deliver change management services you have engaged us for
 - Detect and prevent fraud or misuse
 - Comply with legal obligations
 
 ## 4. Third-party service providers
 
-We use the following third-party services to operate ChangeView, each of which processes data on our behalf under their own privacy and security terms:
+We use the following third-party services to operate ChangeView, and may share engagement information with our delivery partners when they work on your engagement, each of which processes data on our behalf under their own privacy and security terms:
 
-- **Supabase** — database hosting and authentication
-- **Stripe** — payment processing
-- **Resend** — transactional email delivery
-- **Vercel** — application hosting
-- **Anthropic** — AI-generated communications drafting (the AI Comms Generator feature)
+- **Supabase**: database hosting and authentication
+- **Stripe**: payment processing
+- **Resend**: transactional email delivery
+- **Vercel**: application hosting
+- **Anthropic**: AI-generated communications drafting (the AI Comms Generator feature)
 
 ## 5. Data security
 
