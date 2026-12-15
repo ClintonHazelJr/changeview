@@ -1,14 +1,19 @@
 import {
-  LayoutDashboard, Layers, LayoutGrid, ClipboardList,
+  LayoutDashboard, Grid3X3, Layers, LayoutGrid, ClipboardList,
   CalendarRange, BarChart3, Settings, Users, CheckSquare,
 } from 'lucide-react';
-import { C, HEAD, tint } from '../../lib/constants';
 import { useWorkspace } from '../../contexts/WorkspaceContext';
 import { useAuth } from '../../contexts/AuthContext';
+import { usePrograms } from '../../hooks/usePrograms';
+import { programColor } from '../../hooks/usePortfolio';
 
-const NAV = [
-  { key: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-  { key: 'program', label: 'Program', icon: Layers },
+const TOP = [
+  { key: 'dashboard', label: 'Portfolio', icon: LayoutDashboard },
+  { key: 'heatmap', label: 'Team heat map', icon: Grid3X3 },
+];
+
+const WORK = [
+  { key: 'program', label: 'Manage programs', icon: Layers },
   { key: 'initiatives', label: 'Initiatives', icon: LayoutGrid },
   { key: 'requirements', label: 'Requirements', icon: ClipboardList },
   { key: 'tasks', label: 'Tasks', icon: CheckSquare, paid: true },
@@ -16,80 +21,99 @@ const NAV = [
   { key: 'reports', label: 'Reports', icon: BarChart3 },
 ];
 
-export default function AppSidebar({ section, setSection }) {
+function NavItem({ item, active, locked, onClick }) {
+  const Icon = item.icon;
+  return (
+    <button type="button" className={`ni${active ? ' on' : ''}`} onClick={onClick}>
+      <Icon size={16} style={{ color: active ? '#2f45b5' : '#6b6f80', flexShrink: 0 }} />
+      <span className="lbl">{item.label}</span>
+      {locked ? <span className="lock">{locked}</span> : null}
+    </button>
+  );
+}
+
+export default function AppSidebar({ section, setSection, programId, onOpenProgram }) {
   const { hasPaidFeatures: paid, trialActive } = useWorkspace();
   const { profile } = useAuth();
+  const { programs } = usePrograms();
   const isOwner = profile?.role === 'owner';
   const featuresUnlocked = paid || trialActive;
+  const visiblePrograms = [...programs].filter((p) => !p.archived_at).sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+
+  const items = [
+    ...TOP.map((item) => ({ ...item, onClick: () => setSection(item.key) })),
+  ];
 
   return (
-    <aside
-      className="w-56 bg-white border-r flex flex-col shrink-0"
-      style={{ borderColor: C.border, minHeight: 0 }}
-    >
-      <div className="px-4 pt-5 pb-3">
-        <div className="text-[11px] font-bold tracking-wide uppercase" style={{ color: C.sub }}>Navigate</div>
-      </div>
-      <nav className="flex-1 px-2 space-y-0.5 overflow-y-auto">
-        {NAV.map((item) => {
-          const active = section === item.key;
-          const locked = item.paid && !featuresUnlocked;
-          return (
-            <button
-              key={item.key}
-              type="button"
-              onClick={() => setSection(item.key)}
-              className="w-full flex items-center gap-2.5 pl-3 pr-2.5 py-2.5 rounded-xl text-sm text-left"
-              style={{
-                background: active ? tint(C.purple, '12') : 'transparent',
-                color: active ? C.ink : C.sub,
-                fontWeight: active ? 700 : 500,
-              }}
-            >
-              <item.icon size={16} style={{ color: active ? C.purple : C.sub }} />
-              <span className="flex-1">{item.label}</span>
-              {locked && (
-                <span className="text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded" style={{ background: tint(C.purple, '14'), color: C.purple }}>
-                  Upgrade
-                </span>
-              )}
-            </button>
-          );
-        })}
-      </nav>
-      <div className="p-2 border-t mt-auto space-y-0.5" style={{ borderColor: C.border }}>
-        <button
-          type="button"
-          onClick={() => setSection('users')}
-          className="w-full flex items-center gap-2.5 pl-3 pr-2.5 py-2.5 rounded-xl text-sm text-left"
-          style={{
-            background: section === 'users' ? tint(C.purple, '12') : 'transparent',
-            color: section === 'users' ? C.ink : C.sub,
-            fontWeight: section === 'users' ? 700 : 500,
-          }}
-        >
-          <Users size={16} style={{ color: section === 'users' ? C.purple : C.sub }} />
-          <span className="flex-1" style={HEAD}>Users</span>
-          {(!featuresUnlocked || !isOwner) && (
-            <span className="text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded" style={{ background: tint(C.purple, '14'), color: C.purple }}>
-              {!featuresUnlocked ? 'Upgrade' : 'Owner'}
-            </span>
-          )}
+    <>
+      <aside className="cv-sb">
+        <div className="wm"><b>Change</b>View</div>
+
+        {items.map((item) => (
+          <NavItem key={item.key} item={item} active={section === item.key} onClick={item.onClick} />
+        ))}
+
+        <div className="navh">Programs</div>
+        {visiblePrograms.length === 0 ? (
+          <button type="button" className="ni" onClick={() => setSection('program')}>
+            <span className="d" style={{ background: '#d8cfc2' }} />
+            <span className="lbl">Add your first program</span>
+          </button>
+        ) : visiblePrograms.map((p, idx) => (
+          <button
+            key={p.id}
+            type="button"
+            className={`ni${section === 'programView' && programId === p.id ? ' on' : ''}`}
+            onClick={() => onOpenProgram(p.id)}
+            title={p.name}
+          >
+            <span className="d" style={{ background: programColor(idx).dot }} />
+            <span className="lbl">{p.name}</span>
+            {p.status === 'closed' ? <span className="ct" style={{ background: '#eee8df', color: '#6b6f80' }}>Closed</span> : null}
+          </button>
+        ))}
+
+        <div className="navh">Work</div>
+        {WORK.map((item) => (
+          <NavItem
+            key={item.key}
+            item={item}
+            active={section === item.key}
+            locked={item.paid && !featuresUnlocked ? 'Upgrade' : null}
+            onClick={() => setSection(item.key)}
+          />
+        ))}
+
+        <div className="help">
+          <span className="hand">Need a hand?</span>
+          A ChangeView change lead can run the people side of your programs with you.
+          <br />
+          <a className="cv-pill sm" href="/contact?type=program" target="_blank" rel="noopener noreferrer">Talk to us</a>
+        </div>
+
+        <div className="foot">
+          <NavItem
+            item={{ label: 'Users', icon: Users }}
+            active={section === 'users'}
+            locked={!featuresUnlocked ? 'Upgrade' : !isOwner ? 'Owner' : null}
+            onClick={() => setSection('users')}
+          />
+          <NavItem item={{ label: 'Settings', icon: Settings }} active={section === 'settings'} onClick={() => setSection('settings')} />
+        </div>
+      </aside>
+
+    </>
+  );
+}
+
+export function MobileNav({ section, setSection }) {
+  return (
+    <nav className="cv-mnav" aria-label="App sections">
+      {[...TOP, ...WORK, { key: 'settings', label: 'Settings' }].map((item) => (
+        <button key={item.key} type="button" className={section === item.key ? 'on' : ''} onClick={() => setSection(item.key)}>
+          {item.label}
         </button>
-        <button
-          type="button"
-          onClick={() => setSection('settings')}
-          className="w-full flex items-center gap-2.5 pl-3 pr-2.5 py-2.5 rounded-xl text-sm text-left"
-          style={{
-            background: section === 'settings' ? tint(C.purple, '12') : 'transparent',
-            color: section === 'settings' ? C.ink : C.sub,
-            fontWeight: section === 'settings' ? 700 : 500,
-          }}
-        >
-          <Settings size={16} style={{ color: section === 'settings' ? C.purple : C.sub }} />
-          <span style={HEAD}>Settings</span>
-        </button>
-      </div>
-    </aside>
+      ))}
+    </nav>
   );
 }

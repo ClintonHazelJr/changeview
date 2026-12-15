@@ -93,7 +93,7 @@ export default function ProgramsPanel() {
   return (
     <ListPageShell>
       <ListTopBar
-        title="Program"
+        title="Programs"
         addLabel="Add Program"
         onAdd={openAdd}
         addDisabled={orgs.length === 0}

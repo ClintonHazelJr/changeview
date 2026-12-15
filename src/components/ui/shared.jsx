@@ -17,7 +17,7 @@ export function Pill({ active, color, onClick, children }) {
     <button
       type="button"
       onClick={onClick}
-      className="text-xs font-semibold px-3 py-1.5 rounded-[2px] border mr-2 mb-2 transition-colors"
+      className="text-xs font-semibold px-3 py-1.5 rounded-full border mr-2 mb-2 transition-colors"
       style={
         active
           ? { background: color, borderColor: color, color: '#fff' }
@@ -55,7 +55,7 @@ export function SaveRow({ label = 'Save', disabled, onDelete }) {
       <button
         type="submit"
         disabled={disabled}
-        className="text-sm font-bold text-white px-5 py-2.5 rounded-[2px] shadow-sm disabled:opacity-60"
+        className="text-sm font-bold text-white px-5 py-2.5 rounded-full shadow-sm disabled:opacity-60"
         style={{ background: C.purple }}
       >
         {label}
@@ -100,7 +100,7 @@ export function TabSection({
           type="button"
           onClick={onAdd}
           disabled={disabled}
-          className="flex items-center gap-1.5 text-sm font-bold text-white px-4 py-2.5 rounded-[2px] disabled:opacity-40 shadow-sm shrink-0"
+          className="flex items-center gap-1.5 text-sm font-bold text-white px-4 py-2.5 rounded-full disabled:opacity-40 shadow-sm shrink-0"
           style={{ background: color }}
         >
           <Plus size={15} /> {addLabel}

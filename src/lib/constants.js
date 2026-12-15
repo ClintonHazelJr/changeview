@@ -1,32 +1,41 @@
 /** Brand tokens (landing + app). Legacy keys (purple/teal/…) alias into this system. */
 export const C = {
-  ink: '#17181c',
-  paper: '#f7f7f6',
-  navy: '#1c2f8f',
-  royal: '#3a54c4',
-  blue3: '#5f79df',
-  blue4: '#93a6ee',
-  red: '#ff1717',
-  darknavy: '#0f1633',
-  trust: '#eef0f7',
-  sub: '#575653',
-  bg: '#f7f7f6',
-  border: '#e6e5e2',
+  ink: '#1a2240',
+  paper: '#f6f0e8',
+  navy: '#2f45b5',
+  royal: '#4558bd',
+  blue3: '#7180d6',
+  blue4: '#a3adeb',
+  red: '#ee4034',
+  darknavy: '#141a3a',
+  trust: '#efe8de',
+  sub: '#6b6f80',
+  bg: '#f6f0e8',
+  border: '#ece4d9',
+  card: '#fffdfa',
 
-  // Legacy aliases — keep existing C.purple / C.coral call sites on the new palette
-  purple: '#1c2f8f', // navy (primary)
-  teal: '#5f79df', // blue3
-  coral: '#ff1717', // red (urgent / error only)
-  green: '#1c2f8f', // navy (approved / done)
-  amber: '#3a54c4', // royal (medium)
+  // Pastels used across the app (cards, tiles, chips)
+  sky: '#dce6fb',
+  pink: '#f6d9e4',
+  mint: '#dcefdc',
+  peach: '#fbe3d3',
+  lilac: '#e6e0f7',
+  butter: '#fbf0c9',
+
+  // Legacy aliases: keep existing C.purple / C.coral call sites on the new palette
+  purple: '#2f45b5', // primary
+  teal: '#7180d6',
+  coral: '#ee4034', // urgent / error only
+  green: '#2f45b5', // approved / done
+  amber: '#4558bd',
 };
 
 export const HEAD = {
-  fontFamily: "'Sora', sans-serif",
-  letterSpacing: '-0.03em',
-  fontWeight: 800,
+  fontFamily: 'Arial, Helvetica, sans-serif',
+  letterSpacing: '-0.02em',
+  fontWeight: 700,
 };
-export const BODY = { fontFamily: "'Sora', sans-serif" };
+export const BODY = { fontFamily: 'Arial, Helvetica, sans-serif' };
 
 export const tint = (hex, a = '16') => hex + a;
 
@@ -39,7 +48,7 @@ export const SEVERITY_COLOR = {
   none: C.ink, // No Impact — ink, not pure black
   low: '#22C55E',
   medium: '#FBBF24',
-  high: C.red, // #ff1717
+  high: C.red,
 };
 export const SEVERITY_LEVELS = ['none', 'low', 'medium', 'high'];
 export const isRatedSeverity = (value) => Boolean(value) && value !== 'none';

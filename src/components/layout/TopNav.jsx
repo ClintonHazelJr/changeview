@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import {
-  Briefcase, ChevronDown, Check, Plus, Pencil,
+  ChevronDown, Check, Plus, Pencil,
 } from 'lucide-react';
-import { C, HEAD, BODY, tint, initials, PLAN_LABELS } from '../../lib/constants';
+import { C, BODY, tint, initials, PLAN_LABELS } from '../../lib/constants';
 import { useAuth } from '../../contexts/AuthContext';
 import { useWorkspace } from '../../contexts/WorkspaceContext';
 import Modal from '../ui/Modal';
@@ -74,12 +73,11 @@ export default function TopNav({ onNavigate }) {
     <>
       {trialActive && (
         <div
-          className="px-6 py-2.5 text-xs font-semibold text-center border-b shrink-0"
+          className="px-6 py-2.5 text-xs font-semibold text-center shrink-0"
           style={{
             ...BODY,
-            borderColor: trialUrgent ? tint(C.amber, '55') : C.border,
-            background: trialUrgent ? tint(C.amber, '28') : tint(C.purple, '12'),
-            color: trialUrgent ? C.ink : C.purple,
+            background: trialUrgent ? C.butter : C.sky,
+            color: trialUrgent ? C.ink : C.navy,
           }}
         >
           <span className="inline-block max-w-4xl leading-relaxed">
@@ -87,21 +85,17 @@ export default function TopNav({ onNavigate }) {
           </span>
         </div>
       )}
-      <div className="relative flex items-center gap-4 px-6 py-3.5 bg-white border-b shrink-0" style={{ ...BODY, borderColor: C.border }}>
-        <Link to="/app" className="font-extrabold tracking-tight text-lg no-underline shrink-0" style={{ ...HEAD, color: C.ink }}>
-          ChangeView
-        </Link>
-
+      <div className="cv-top" style={BODY}>
         <div className="relative shrink-0">
           <button
             type="button"
             onClick={() => { setPickerOpen(!pickerOpen); setRenamingId(null); }}
-            className="flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold"
-            style={{ background: tint(C.purple, '14'), color: C.purple }}
+            className="ws"
+            title="Switch workspace"
           >
-            <Briefcase size={14} />
-            {activeWorkspace?.name || 'Workspace'}
-            <ChevronDown size={14} className={pickerOpen ? 'rotate-180 transition-transform' : 'transition-transform'} />
+            <i>{initials(activeWorkspace?.name || 'W').slice(0, 1)}</i>
+            <span className="truncate" style={{ maxWidth: 220 }}>{activeWorkspace?.name || 'Workspace'}</span>
+            <ChevronDown size={14} className={pickerOpen ? 'rotate-180 transition-transform' : 'transition-transform'} style={{ color: C.sub }} />
           </button>
           {pickerOpen && (
             <div className="absolute top-full left-0 mt-2 w-72 bg-white rounded-2xl shadow-2xl overflow-hidden z-50 border" style={{ borderColor: C.border }}>
@@ -178,18 +172,15 @@ export default function TopNav({ onNavigate }) {
           )}
         </div>
 
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md px-4 pointer-events-none">
-          <div className="pointer-events-auto">
-            <GlobalSearch onNavigate={onNavigate} />
-          </div>
+        <div className="search">
+          <GlobalSearch onNavigate={onNavigate} />
         </div>
 
         <button
           type="button"
           onClick={() => onNavigate?.({ section: 'profile' })}
           title="Profile"
-          className="ml-auto w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0 relative z-10"
-          style={{ background: C.purple }}
+          className="me"
         >
           {initials(profile?.full_name || activeWorkspace?.name)}
         </button>

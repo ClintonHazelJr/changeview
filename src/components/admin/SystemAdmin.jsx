@@ -81,11 +81,10 @@ export default function SystemAdmin({ initialTab = null, onInitialTabConsumed })
           </div>
         )}
         <div className="grid grid-cols-4 gap-3 mb-7">
-          {adminSteps.map((s) => (
-            <div key={s.key} className="rounded-3xl p-4 text-white relative overflow-hidden" style={{ background: s.color }}>
-              <div className="w-8 h-8 rounded-full bg-white/25 flex items-center justify-center mb-3"><s.icon size={15} /></div>
-              <div className="text-2xl font-extrabold" style={HEAD}>{s.count}</div>
-              <div className="text-xs font-medium opacity-90">{s.label}</div>
+          {adminSteps.map((s, idx) => (
+            <div key={s.key} className="cv-kpi" style={{ background: [C.sky, C.pink, C.mint, C.butter][idx % 4] }}>
+              <small>{s.label}</small>
+              <b>{s.count}</b>
             </div>
           ))}
         </div>

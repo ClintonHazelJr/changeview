@@ -31,6 +31,13 @@ export function usePrograms() {
 
   useEffect(() => { load(); }, [load]);
 
+  // Keep every list of programs (sidebar, panels) in step after an add or edit.
+  useEffect(() => {
+    const onChange = () => load();
+    window.addEventListener('cv:programs-changed', onChange);
+    return () => window.removeEventListener('cv:programs-changed', onChange);
+  }, [load]);
+
   const addProgram = async (vals) => {
     const { data, error } = await supabase
       .from('programs')
@@ -51,6 +58,7 @@ export function usePrograms() {
       .single();
     if (error) throw new Error(parseDbError(error));
     await load();
+    window.dispatchEvent(new Event('cv:programs-changed'));
     return data;
   };
 
@@ -73,6 +81,7 @@ export function usePrograms() {
       .single();
     if (error) throw new Error(parseDbError(error));
     await load();
+    window.dispatchEvent(new Event('cv:programs-changed'));
     return data;
   };
 

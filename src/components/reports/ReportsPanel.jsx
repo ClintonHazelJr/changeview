@@ -468,27 +468,27 @@ export default function ReportsPanel() {
     <div className="flex-1 p-8 max-w-6xl w-full mx-auto overflow-y-auto" style={BODY}>
       {!active ? (
         <>
-          <div
-            className="rounded-3xl p-6 mb-7"
-            style={{ background: `linear-gradient(120deg, ${tint(C.purple, '14')}, ${tint(C.teal, '12')})` }}
-          >
-            <h2 className="text-xl font-extrabold mb-1" style={{ ...HEAD, color: C.ink }}>Reports — {activeWorkspace?.name}</h2>
-            <p className="text-sm" style={{ color: C.sub }}>Choose a report to run for this workspace.</p>
+          <div className="mb-6">
+            <h1 className="font-bold" style={{ ...HEAD, color: C.ink, fontSize: 30, lineHeight: 1.15 }}>Reports</h1>
+            <p className="text-sm mt-1" style={{ color: C.sub }}>Ready for the board, the steering committee or your inbox. Choose one to run for {activeWorkspace?.name || 'this workspace'}.</p>
           </div>
           <div className="grid md:grid-cols-3 gap-4">
-            {REPORTS.map((r) => (
+            {REPORTS.map((r, idx) => (
               <button
                 key={r.key}
                 type="button"
                 onClick={() => setActive(r.key)}
-                className="text-left rounded-3xl p-5 text-white shadow-sm hover:opacity-95 transition-opacity"
-                style={{ background: r.color }}
+                className="cv-card text-left hover:shadow-md transition-shadow"
+                style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}
               >
-                <div className="w-10 h-10 rounded-full bg-white/25 flex items-center justify-center mb-3">
-                  <r.icon size={18} />
+                <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ background: [C.sky, C.pink, C.mint, C.butter, C.lilac, C.peach][idx % 6], color: C.ink }}>
+                  <r.icon size={19} />
                 </div>
-                <div className="text-sm font-extrabold mb-1" style={HEAD}>{r.title}</div>
-                <p className="text-xs opacity-90">{r.desc}</p>
+                <div>
+                  <div className="text-sm font-bold mb-1" style={{ ...HEAD, color: C.ink }}>{r.title}</div>
+                  <p className="text-xs" style={{ color: C.sub }}>{r.desc}</p>
+                  <span className="cv-pill ghost sm" style={{ marginTop: 10 }}>Run report</span>
+                </div>
               </button>
             ))}
           </div>

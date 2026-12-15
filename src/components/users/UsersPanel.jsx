@@ -212,19 +212,19 @@ export default function UsersPanel() {
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-7">
-        <div className="rounded-3xl p-4 text-white" style={{ background: C.purple }}>
+        <div className="rounded-3xl p-4" style={{ background: C.sky, color: C.ink }}>
           <div className="text-2xl font-extrabold" style={HEAD}>{rows.length}</div>
-          <div className="text-xs font-medium opacity-90">Total users</div>
+          <div className="text-xs font-medium">Total users</div>
         </div>
-        <div className="rounded-3xl p-4 text-white" style={{ background: C.teal }}>
+        <div className="rounded-3xl p-4" style={{ background: C.mint, color: C.ink }}>
           <div className="text-2xl font-extrabold" style={HEAD}>{activeCount}</div>
           <div className="text-xs font-medium opacity-90">Active</div>
         </div>
-        <div className="rounded-3xl p-4 text-white" style={{ background: C.sub }}>
+        <div className="rounded-3xl p-4" style={{ background: C.butter, color: C.ink }}>
           <div className="text-2xl font-extrabold" style={HEAD}>{inactiveCount}</div>
           <div className="text-xs font-medium opacity-90">Inactive</div>
         </div>
-        <div className="rounded-3xl p-4 text-white" style={{ background: C.amber }}>
+        <div className="rounded-3xl p-4" style={{ background: C.lilac, color: C.ink }}>
           <div className="text-2xl font-extrabold" style={HEAD}>{rows.filter((u) => u.role === 'member').length}</div>
           <div className="text-xs font-medium opacity-90">Members</div>
         </div>

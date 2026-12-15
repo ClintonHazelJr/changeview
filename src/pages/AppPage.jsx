@@ -4,10 +4,13 @@ import { C, BODY, PLAN_LABELS } from '../lib/constants';
 import { useAuth } from '../contexts/AuthContext';
 import { WorkspaceProvider, useWorkspace } from '../contexts/WorkspaceContext';
 import TopNav from '../components/layout/TopNav';
-import AppSidebar from '../components/layout/AppSidebar';
+import AppSidebar, { MobileNav } from '../components/layout/AppSidebar';
 import SystemAdmin from '../components/admin/SystemAdmin';
 import InitiativesPanel from '../components/initiatives/InitiativesPanel';
-import Dashboard from '../components/dashboard/Dashboard';
+import Portfolio from '../components/dashboard/Portfolio';
+import HeatMapPage from '../components/dashboard/HeatMapPage';
+import ProgramView from '../components/programs/ProgramView';
+import './app.css';
 import ProgramsPanel from '../components/programs/ProgramsPanel';
 import RequirementsPanel from '../components/requirements/RequirementsPanel';
 import SchedulePanel from '../components/schedule/SchedulePanel';
@@ -36,6 +39,18 @@ function AppShell() {
   const [section, setSection] = useState('dashboard');
   const [initiativeFocusId, setInitiativeFocusId] = useState(null);
   const [adminTabFocus, setAdminTabFocus] = useState(null);
+  const [programId, setProgramId] = useState(null);
+
+  useEffect(() => {
+    const id = 'cv-caveat-font';
+    if (!document.getElementById(id)) {
+      const link = document.createElement('link');
+      link.id = id;
+      link.rel = 'stylesheet';
+      link.href = 'https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap';
+      document.head.appendChild(link);
+    }
+  }, []);
 
   useEffect(() => {
     const checkout = params.get('checkout');
@@ -88,16 +103,26 @@ function AppShell() {
     setSection('initiatives');
   };
 
+  const openProgram = (id) => {
+    setProgramId(id);
+    setSection('programView');
+  };
+
   const handleNavigate = useCallback((target) => {
     if (!target?.section) return;
     setSection(target.section);
+    if (target.programId) setProgramId(target.programId);
     if (target.initiativeId) setInitiativeFocusId(target.initiativeId);
     if (target.adminTab) setAdminTabFocus(target.adminTab);
     else if (target.section !== 'settings') setAdminTabFocus(null);
   }, []);
 
   let body = null;
-  if (section === 'dashboard') body = <Dashboard onOpenInitiative={openInitiative} />;
+  if (section === 'dashboard') body = <Portfolio onNavigate={handleNavigate} onOpenProgram={openProgram} />;
+  else if (section === 'heatmap') body = <HeatMapPage onNavigate={handleNavigate} onOpenProgram={openProgram} />;
+  else if (section === 'programView') {
+    body = <ProgramView programId={programId} onNavigate={handleNavigate} onOpenInitiative={openInitiative} />;
+  }
   else if (section === 'program') body = <ProgramsPanel />;
   else if (section === 'initiatives') {
     body = (
@@ -155,22 +180,23 @@ function AppShell() {
   const showPastDueGate = isOwner && pastDue;
 
   return (
-    <div className="min-h-screen w-full flex flex-col" style={{ ...BODY, background: C.bg }}>
+    <div className="cv-app min-h-screen w-full flex" style={{ ...BODY, background: C.bg }}>
       {showIncompleteGate && <BillingGate mode="incomplete" />}
       {showPastDueGate && <BillingGate mode="past_due" />}
-      <TopNav onNavigate={handleNavigate} />
-      {checkoutMsg && (
-        <div
-          className="px-6 py-2 text-xs font-semibold text-center"
-          style={{ background: tintSafe(C.green), color: C.ink }}
-        >
-          {checkoutMsg}
-          <button type="button" className="ml-3 underline" onClick={() => setCheckoutMsg('')}>Dismiss</button>
-        </div>
-      )}
-      <div className="flex flex-1 min-h-0">
-        <AppSidebar section={section} setSection={setSection} />
-        <main className="flex-1 min-w-0 flex flex-col overflow-hidden">
+      <AppSidebar section={section} setSection={setSection} programId={programId} onOpenProgram={openProgram} />
+      <div className="flex-1 min-w-0 flex flex-col" style={{ height: '100vh' }}>
+        <TopNav onNavigate={handleNavigate} />
+        <MobileNav section={section} setSection={setSection} />
+        {checkoutMsg && (
+          <div
+            className="mx-8 mb-2 px-4 py-2.5 text-xs font-semibold text-center rounded-xl"
+            style={{ background: C.mint, color: C.ink }}
+          >
+            {checkoutMsg}
+            <button type="button" className="ml-3 underline" onClick={() => setCheckoutMsg('')}>Dismiss</button>
+          </div>
+        )}
+        <main className="flex-1 min-h-0 flex flex-col overflow-y-auto">
           {body}
         </main>
       </div>

@@ -19,10 +19,10 @@ export function ListTopBar({
   const { profile } = useAuth();
   return (
     <div
-      className="flex items-center gap-3 px-6 py-3 bg-white border-b shrink-0"
-      style={{ ...BODY, borderColor: C.border }}
+      className="flex items-center gap-3 px-8 pt-2 pb-3 shrink-0"
+      style={BODY}
     >
-      <h1 className="text-lg font-bold" style={{ ...HEAD, color: C.ink }}>{title}</h1>
+      <h1 className="font-bold" style={{ ...HEAD, color: C.ink, fontSize: 30, lineHeight: 1.15 }}>{title}</h1>
       {typeof onViewChange === 'function' && (
         <ViewToggle value={viewMode} onChange={onViewChange} modes={viewModes} />
       )}
@@ -31,21 +31,10 @@ export function ListTopBar({
         type="button"
         onClick={onAdd}
         disabled={addDisabled}
-        className="flex items-center gap-1.5 text-sm font-bold text-white px-4 py-2 rounded-full disabled:opacity-40 shadow-sm"
-        style={{ background: C.purple }}
+        className="cv-pill disabled:opacity-40"
       >
         <Plus size={15} /> {addLabel}
       </button>
-      <button type="button" className="p-2 rounded-full" style={{ color: C.sub }} title="Notifications" disabled>
-        <Bell size={16} />
-      </button>
-      <div
-        className="w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-bold text-white"
-        style={{ background: C.purple }}
-        title={profile?.full_name || 'You'}
-      >
-        {initials(profile?.full_name)}
-      </div>
     </div>
   );
 }
@@ -53,8 +42,7 @@ export function ListTopBar({
 export function StatusFilterRow({ statuses, counts, active, onSelect, onAddStatus }) {
   return (
     <div
-      className="flex items-center gap-2 px-6 py-3 bg-white border-b overflow-x-auto shrink-0"
-      style={{ borderColor: C.border }}
+      className="flex items-center gap-2 px-8 pb-4 overflow-x-auto shrink-0"
     >
       <button
         type="button"
