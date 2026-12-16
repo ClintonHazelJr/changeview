@@ -61,16 +61,22 @@ export function usePortfolio() {
     }
     setLoading(true);
     const ws = activeWorkspaceId;
-    const [programs, initiatives, impacts, departments, requirements, tasks, learning, stakeholders, people] = await Promise.all([
-      supabase.from('programs').select('id, name, description, status, start_date, proposed_go_live_date, goal, benefits, archived_at, created_at').eq('workspace_id', ws).order('created_at'),
+    const [programs, initiatives, impacts, departments, requirements, tasks, learning, stakeholders, people,
+      readiness, raid, benefits, training, engagements] = await Promise.all([
+      supabase.from('programs').select('id, name, description, status, organization_id, start_date, proposed_go_live_date, goal, benefits, change_lead_name, archived_at, created_at').eq('workspace_id', ws).order('created_at'),
       supabase.from('initiatives').select('id, program_id, name, status, start_date, proposed_go_live_date, archived_at, updated_at').eq('workspace_id', ws),
       supabase.from('impacts').select(`id, initiative_id, department_id, headcount_impacted, impact_description, status, ${SEV_KEYS.join(', ')}`).eq('workspace_id', ws),
       supabase.from('departments').select('id, name, is_active').eq('workspace_id', ws).order('name'),
       supabase.from('requirements').select('id, initiative_id, status').eq('workspace_id', ws),
       supabase.from('tasks').select('id, initiative_id, name, status, finish_date').eq('workspace_id', ws),
-      supabase.from('learning_needs').select('id, impact_id, status').eq('workspace_id', ws),
-      supabase.from('stakeholders').select('id, initiative_id, person_id, project_role, raci_responsible, raci_accountable, raci_consulted, raci_informed').eq('workspace_id', ws),
+      supabase.from('learning_needs').select('id, impact_id, status, team, goal, headcount, type').eq('workspace_id', ws),
+      supabase.from('stakeholders').select('id, initiative_id, person_id, project_role, raci_responsible, raci_accountable, raci_consulted, raci_informed, influence, impact_level, support').eq('workspace_id', ws),
       supabase.from('people').select('id, name, title, department_id').eq('workspace_id', ws),
+      supabase.from('readiness_assessments').select('*').eq('workspace_id', ws).order('assessed_on', { ascending: false }),
+      supabase.from('raid_items').select('*').eq('workspace_id', ws).order('created_at', { ascending: false }),
+      supabase.from('benefit_measures').select('*').eq('workspace_id', ws).order('created_at'),
+      supabase.from('training_sessions').select('*').eq('workspace_id', ws).order('session_date'),
+      supabase.from('stakeholder_engagements').select('*').eq('workspace_id', ws).order('engaged_on', { ascending: false }),
     ]);
     setRaw({
       programs: (programs.data || []).filter((p) => !p.archived_at),
@@ -82,6 +88,11 @@ export function usePortfolio() {
       learning: learning.data || [],
       stakeholders: stakeholders.data || [],
       people: people.data || [],
+      readiness: readiness.data || [],
+      raid: raid.data || [],
+      benefits: benefits.data || [],
+      training: training.data || [],
+      engagements: engagements.data || [],
     });
     setLoading(false);
   }, [activeWorkspaceId]);
@@ -231,6 +242,38 @@ export function buildModel(raw) {
     detail: 'Approve them so plans and reports pick them up', action: { label: 'Open initiatives', section: 'initiatives' },
   });
 
+  // Readiness: latest assessment per initiative + team, averaged to a percentage (1-5 scale).
+  const ADKAR = ['awareness', 'desire', 'knowledge', 'ability', 'reinforcement'];
+  const latestReadiness = {};
+  (raw.readiness || []).forEach((r) => {
+    const key = `${r.initiative_id}:${r.department_id || 'all'}`;
+    if (!latestReadiness[key]) latestReadiness[key] = r;
+  });
+  const readinessPct = (r) => {
+    const vals = ADKAR.map((k) => r[k]).filter((v) => v != null);
+    return vals.length ? Math.round((vals.reduce((a, b) => a + b, 0) / (vals.length * 5)) * 100) : null;
+  };
+  const latestList = Object.values(latestReadiness).filter((r) => initiativeById[r.initiative_id]);
+  programs.forEach((p) => {
+    const ids = new Set(p.initiatives.map((i) => i.id));
+    const mine = latestList.filter((r) => ids.has(r.initiative_id)).map(readinessPct).filter((v) => v != null);
+    p.readiness = mine.length ? Math.round(mine.reduce((a, b) => a + b, 0) / mine.length) : null;
+    p.raid = (raw.raid || []).filter((x) => x.program_id === p.id);
+    p.openRisks = p.raid.filter((x) => x.status === 'open' && (x.kind === 'risk' || x.kind === 'issue')).length;
+    p.benefits_text = p.benefits_text ?? (typeof p.benefits === 'string' ? p.benefits : null);
+    p.benefits = (raw.benefits || []).filter((x) => x.program_id === p.id);
+    p.training = (raw.training || []).filter((x) => ids.has(x.initiative_id));
+  });
+  const allReady = latestList.map(readinessPct).filter((v) => v != null);
+  const avgReadiness = allReady.length ? Math.round(allReady.reduce((a, b) => a + b, 0) / allReady.length) : null;
+
+  const highRaid = (raw.raid || []).filter((x) => x.status === 'open' && x.kind !== 'decision' && x.severity === 'high' && programById[x.program_id]);
+  highRaid.slice(0, 2).forEach((x) => attention.push({
+    tone: 'red', icon: '!', title: `${x.kind === 'issue' ? 'Issue' : 'Risk'}: ${x.title}`,
+    detail: `${programById[x.program_id].name}${x.owner_name ? ` · ${x.owner_name}` : ''}`,
+    action: { label: 'Open program', section: 'programView', programId: x.program_id },
+  }));
+
   const active = activePrograms.length;
   const headcount = programs.filter((p) => isActive(p.status)).reduce((s, p) => s + p.headcount, 0);
   const deptsTouched = new Set(impacts.map((imp) => imp.department_id).filter(Boolean)).size;
@@ -245,6 +288,11 @@ export function buildModel(raw) {
     departments: raw.departments,
     deptById,
     learningByImpact,
+    readiness: raw.readiness || [],
+    latestReadiness: latestList,
+    readinessPct,
+    engagements: raw.engagements || [],
+    learning: raw.learning,
     stakeholders: raw.stakeholders,
     people: raw.people,
     tasks: raw.tasks,
@@ -265,6 +313,7 @@ export function buildModel(raw) {
       highImpacts,
       clashes: clashes.length,
       firstClash: clashes[0] || null,
+      avgReadiness,
     },
   };
 }

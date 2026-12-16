@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { usePortfolio, impactScore, SEV_KEYS } from '../../hooks/usePortfolio';
 import { initials } from '../../lib/constants';
+import { ReadinessTab, StakeholdersTab, TrainingTab, RaidTab, BenefitsTab, useMutate } from './ProgramTabs';
+import { supabase } from '../../lib/supabase';
 
 const RAG = {
   green: ['On track', 'green'], amber: ['Watch', 'amber'], red: ['At risk', 'red'], closed: ['Closed', 'closed'],
@@ -45,17 +47,19 @@ export default function ProgramView({ programId, onNavigate, onOpenInitiative })
             <button type="button" onClick={() => onNavigate({ section: 'dashboard' })}>Portfolio</button> › {p.name}
           </div>
           <h1>{p.name}</h1>
-          {p.description || p.goal ? <p className="lede" style={{ marginBottom: 0 }}>{p.description || p.goal}</p> : null}
+          {p.description || p.goal ? <p className="lede" style={{ marginBottom: 4 }}>{p.description || p.goal}</p> : null}
+          <ChangeLead program={p} pf={pf} />
         </div>
         <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
           <span className={`cv-tag ${ragClass}`}>{ragLabel}</span>
+          <ShareButton program={p} pf={pf} />
           <button type="button" className="cv-pill ghost sm" onClick={() => onNavigate({ section: 'reports' })}>Reports</button>
           <button type="button" className="cv-pill sm" onClick={() => onNavigate({ section: 'initiatives' })}>+ Add initiative</button>
         </div>
       </div>
 
       <div className="cv-tabs">
-        {[['ov', 'Overview'], ['im', 'Impacts'], ['st', 'Stakeholders'], ['tk', 'Tasks']].map(([k, l]) => (
+        {[['ov', 'Overview'], ['im', 'Impacts'], ['st', 'Stakeholders'], ['rd', 'Readiness'], ['tr', 'Training'], ['raid', 'RAID log'], ['bn', 'Benefits'], ['tk', 'Tasks']].map(([k, l]) => (
           <button key={k} type="button" className={`cv-tab${tab === k ? ' on' : ''}`} onClick={() => setTab(k)}>{l}</button>
         ))}
       </div>
@@ -72,8 +76,8 @@ export default function ProgramView({ programId, onNavigate, onOpenInitiative })
               <span>{p.departmentIds.map(deptName).slice(0, 3).join(', ') || 'No teams yet'}</span>
             </div>
             <div className="cv-kpi" style={{ background: 'var(--mint)' }}>
-              <small>Impacts</small><b>{p.impacts.length}</b>
-              <span>{p.highImpacts} high{p.unplannedHigh ? `, ${p.unplannedHigh} without a learning plan` : ''}</span>
+              <small>Readiness</small><b>{p.readiness != null ? `${p.readiness}%` : '–'}</b>
+              <span>{p.readiness != null ? 'latest team scores' : 'Score teams in Readiness'}</span>
             </div>
             <div className="cv-kpi" style={{ background: 'var(--butter)' }}>
               <small>Tasks done</small><b>{p.tasksDone}/{p.tasksTotal}</b>
@@ -104,7 +108,9 @@ export default function ProgramView({ programId, onNavigate, onOpenInitiative })
               <div className="cv-li"><div className="cv-av lilac">◎</div><div className="x"><b>Go-live</b><small>{fmt(p.end)}</small></div></div>
               <div className="cv-li"><div className="cv-av amber">✎</div><div className="x"><b>Requirements</b><small>{reqs.filter((r) => r.status === 'approved').length} approved, {reqs.filter((r) => r.status === 'draft').length} in draft</small></div></div>
               <div className="cv-li"><div className="cv-av green">✓</div><div className="x"><b>Stakeholders</b><small>{new Set(stakeholders.map((s) => s.person_id)).size} people mapped</small></div></div>
-              {p.benefits ? <div className="cv-li"><div className="cv-av" style={{ background: 'var(--peach)' }}>★</div><div className="x"><b>Benefits</b><small>{p.benefits}</small></div></div> : null}
+              <div className="cv-li"><div className="cv-av red">!</div><div className="x"><b>Open risks and issues</b><small>{p.openRisks} open in the RAID log</small></div></div>
+              <div className="cv-li"><div className="cv-av" style={{ background: 'var(--peach)' }}>★</div><div className="x"><b>Benefits</b><small>{p.benefits.length ? `${p.benefits.length} measure${p.benefits.length === 1 ? '' : 's'} tracked` : (p.benefits_text || 'None tracked yet')}</small></div></div>
+              <div className="cv-li"><div className="cv-av lilac">⌂</div><div className="x"><b>Impacts</b><small>{p.impacts.length} total, {p.highImpacts} high{p.unplannedHigh ? `, ${p.unplannedHigh} without a learning plan` : ''}</small></div></div>
             </div>
           </div>
         </>
@@ -137,35 +143,11 @@ export default function ProgramView({ programId, onNavigate, onOpenInitiative })
         </div>
       ) : null}
 
-      {tab === 'st' ? (
-        <div className="cv-card">
-          <h3>Stakeholders <span>RACI across this program&apos;s initiatives</span></h3>
-          {stakeholders.length === 0 ? <p style={{ color: '#6b6f80' }}>No stakeholders mapped yet. Add them inside each initiative.</p> : (
-            <table className="cv-table">
-              <thead><tr><th>Person</th><th>Role on the change</th><th>Initiative</th><th>RACI</th></tr></thead>
-              <tbody>
-                {stakeholders.map((s) => {
-                  const person = personById[s.person_id];
-                  const raci = [s.raci_responsible && 'R', s.raci_accountable && 'A', s.raci_consulted && 'C', s.raci_informed && 'I'].filter(Boolean).join(' ');
-                  return (
-                    <tr key={s.id}>
-                      <td>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                          <div className="cv-av blue" style={{ width: 30, height: 30, fontSize: 11 }}>{initials(person?.name || '?')}</div>
-                          <div><b>{person?.name || 'Unknown'}</b><small>{person?.title || deptName(person?.department_id)}</small></div>
-                        </div>
-                      </td>
-                      <td>{s.project_role || '—'}</td>
-                      <td>{pf.initiativeById[s.initiative_id]?.name}</td>
-                      <td>{raci ? <span className="cv-tag lilac">{raci}</span> : '—'}</td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          )}
-        </div>
-      ) : null}
+      {tab === 'st' ? <StakeholdersTab program={p} pf={pf} /> : null}
+      {tab === 'rd' ? <ReadinessTab program={p} pf={pf} /> : null}
+      {tab === 'tr' ? <TrainingTab program={p} pf={pf} /> : null}
+      {tab === 'raid' ? <RaidTab program={p} pf={pf} /> : null}
+      {tab === 'bn' ? <BenefitsTab program={p} pf={pf} /> : null}
 
       {tab === 'tk' ? (
         tasks.length === 0 ? (
@@ -188,6 +170,79 @@ export default function ProgramView({ programId, onNavigate, onOpenInitiative })
             })}
           </div>
         )
+      ) : null}
+    </div>
+  );
+}
+
+function ChangeLead({ program, pf }) {
+  const m = useMutate(pf.reload);
+  const [editing, setEditing] = useState(false);
+  const [name, setName] = useState(program.change_lead_name || '');
+  if (editing) {
+    return (
+      <form style={{ display: 'flex', gap: 6, marginTop: 6 }} onSubmit={async (e) => { e.preventDefault(); if (await m.update('programs', program.id, { change_lead_name: name.trim() || null })) setEditing(false); }}>
+        <input autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="Change lead name"
+          style={{ border: '1px solid #ece4d9', borderRadius: 10, padding: '6px 10px', fontSize: 13, fontFamily: 'inherit' }} />
+        <button type="submit" className="cv-pill sm" disabled={m.busy}>Save</button>
+        <button type="button" className="cv-pill ghost sm" onClick={() => setEditing(false)}>Cancel</button>
+      </form>
+    );
+  }
+  return (
+    <button type="button" onClick={() => setEditing(true)} style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: 13, color: '#6b6f80', marginTop: 4 }}>
+      Change lead: <b style={{ color: '#1a2240' }}>{program.change_lead_name || 'Not set'}</b> <span style={{ color: '#2f45b5' }}>· edit</span>
+    </button>
+  );
+}
+
+function ShareButton({ program, pf }) {
+  const m = useMutate(pf.reload);
+  const [open, setOpen] = useState(false);
+  const [link, setLink] = useState(null);
+  const [copied, setCopied] = useState(false);
+  const urlFor = (token) => `${window.location.origin}/s/${token}`;
+
+  const load = async () => {
+    const { data } = await supabase.from('share_links').select('id, token, created_at').eq('program_id', program.id).is('revoked_at', null).order('created_at', { ascending: false }).limit(1);
+    setLink(data?.[0] || null);
+  };
+  const create = async () => {
+    const bytes = new Uint8Array(24);
+    window.crypto.getRandomValues(bytes);
+    const token = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+    if (await m.insert('share_links', { program_id: program.id, token, created_by: m.userId })) await load();
+  };
+  const revoke = async () => {
+    if (link && (await m.update('share_links', link.id, { revoked_at: new Date().toISOString() }))) setLink(null);
+  };
+
+  return (
+    <div style={{ position: 'relative' }}>
+      <button type="button" className="cv-pill ghost sm" onClick={() => { setOpen(!open); if (!open) load(); }}>Share status</button>
+      {open ? (
+        <div className="cv-card" style={{ position: 'absolute', right: 0, top: 42, width: 340, zIndex: 30, border: '1px solid #ece4d9' }}>
+          <h3>Share a live status page</h3>
+          <p style={{ fontSize: 13, color: '#6b6f80', marginBottom: 10 }}>
+            Sponsors and leaders can see progress, readiness, risks and benefits without logging in. No names of impacted people are shown.
+          </p>
+          {link ? (
+            <>
+              <input readOnly value={urlFor(link.token)} onFocus={(e) => e.target.select()}
+                style={{ width: '100%', border: '1px solid #ece4d9', borderRadius: 10, padding: '8px 10px', fontSize: 12, fontFamily: 'inherit' }} />
+              <div style={{ display: 'flex', gap: 6, marginTop: 10 }}>
+                <button type="button" className="cv-pill sm" onClick={async () => { await navigator.clipboard?.writeText(urlFor(link.token)); setCopied(true); setTimeout(() => setCopied(false), 1500); }}>
+                  {copied ? 'Copied' : 'Copy link'}
+                </button>
+                <a className="cv-pill ghost sm" href={urlFor(link.token)} target="_blank" rel="noopener noreferrer">Open</a>
+                <button type="button" className="cv-pill ghost sm" onClick={revoke}>Turn off</button>
+              </div>
+            </>
+          ) : (
+            <button type="button" className="cv-pill sm" onClick={create} disabled={m.busy}>{m.busy ? 'Creating…' : 'Create link'}</button>
+          )}
+          {m.error ? <p style={{ color: '#ee4034', fontSize: 12, marginTop: 8 }}>{m.error}</p> : null}
+        </div>
       ) : null}
     </div>
   );

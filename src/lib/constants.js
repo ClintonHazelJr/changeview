@@ -269,3 +269,7 @@ export function parseInitiativeMeta(description) {
     };
   }
 }
+
+/** Local calendar date as YYYY-MM-DD (avoids UTC shifting the day in Australia). */
+export const localISODate = (d = new Date()) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;

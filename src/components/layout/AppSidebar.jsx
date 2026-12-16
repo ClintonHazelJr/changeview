@@ -1,6 +1,6 @@
 import {
   LayoutDashboard, Grid3X3, Layers, LayoutGrid, ClipboardList,
-  CalendarRange, BarChart3, Settings, Users, CheckSquare, Plug,
+  CalendarRange, BarChart3, Settings, Users, CheckSquare, Plug, Megaphone,
 } from 'lucide-react';
 import { useWorkspace } from '../../contexts/WorkspaceContext';
 import { useAuth } from '../../contexts/AuthContext';
@@ -18,6 +18,7 @@ const WORK = [
   { key: 'requirements', label: 'Requirements', icon: ClipboardList },
   { key: 'tasks', label: 'Tasks', icon: CheckSquare, paid: true },
   { key: 'schedule', label: 'Schedule', icon: CalendarRange, paid: true },
+  { key: 'comms', label: 'Comms calendar', icon: Megaphone },
   { key: 'reports', label: 'Reports', icon: BarChart3 },
 ];
 

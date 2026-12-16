@@ -16,6 +16,7 @@ import AcceptInvitePage from './pages/AcceptInvitePage';
 import AuthCallbackPage from './pages/AuthCallbackPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
 import AppPage from './pages/AppPage';
+import SharedStatusPage from './pages/SharedStatusPage';
 
 export default function App() {
   return (
@@ -37,6 +38,7 @@ export default function App() {
         <Route path="/auth/callback" element={<AuthCallbackPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
         <Route path="/app/*" element={<AppPage />} />
+        <Route path="/s/:token" element={<SharedStatusPage />} />
       </Routes>
     </AuthProvider>
   );

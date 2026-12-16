@@ -12,6 +12,7 @@ import InitiativesPanel from '../components/initiatives/InitiativesPanel';
 import Portfolio from '../components/dashboard/Portfolio';
 import HeatMapPage from '../components/dashboard/HeatMapPage';
 import ProgramView from '../components/programs/ProgramView';
+import CommsCalendar from '../components/comms/CommsCalendar';
 import './app.css';
 import ProgramsPanel from '../components/programs/ProgramsPanel';
 import RequirementsPanel from '../components/requirements/RequirementsPanel';
@@ -231,6 +232,8 @@ function AppShell() {
     body = <Portfolio onNavigate={handleNavigate} onOpenProgram={openProgram} />;
   } else if (section === 'heatmap') {
     body = <HeatMapPage onNavigate={handleNavigate} onOpenProgram={openProgram} />;
+  } else if (section === 'comms') {
+    body = <CommsCalendar onOpenInitiative={openInitiative} onOpenProgram={openProgram} />;
   } else if (section === 'programView') {
     body = <ProgramView programId={programViewId} onNavigate={handleNavigate} onOpenInitiative={openInitiative} />;
   } else if (section === 'program') {

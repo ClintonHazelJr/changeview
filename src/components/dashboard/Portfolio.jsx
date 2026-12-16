@@ -1,6 +1,8 @@
 import { useAuth } from '../../contexts/AuthContext';
 import { useWorkspace } from '../../contexts/WorkspaceContext';
+import { useState } from 'react';
 import { usePortfolio, monthLabel } from '../../hooks/usePortfolio';
+import ProgramTemplates from '../programs/ProgramTemplates';
 
 const RAG_LABEL = { green: 'On track', amber: 'Watch', red: 'At risk', closed: 'Closed' };
 const RAG_CLASS = { green: 'green', amber: 'amber', red: 'red', closed: 'closed' };
@@ -69,6 +71,10 @@ export default function Portfolio({ onNavigate, onOpenProgram }) {
   const { profile } = useAuth();
   const { activeWorkspace } = useWorkspace();
   const pf = usePortfolio();
+  const [templates, setTemplates] = useState(false);
+  const templateModal = templates ? (
+    <ProgramTemplates onClose={() => setTemplates(false)} onCreated={(id) => { setTemplates(false); pf.reload(); onOpenProgram(id); }} />
+  ) : null;
   const firstName = (profile?.full_name || '').split(' ')[0];
 
   if (pf.loading || !pf.programs) {
@@ -87,15 +93,26 @@ export default function Portfolio({ onNavigate, onOpenProgram }) {
           <span className="hand">let&apos;s map your first change</span>
           <h2>Every change, in one view</h2>
           <p>Add a program for each big change you&apos;re running, like a new system, a restructure or an office move. Then add initiatives and impacts, and this page shows where they collide.</p>
-          <button type="button" className="cv-pill" onClick={() => onNavigate({ section: 'program' })}>+ Add a program</button>
+          <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
+            <button type="button" className="cv-pill" onClick={() => setTemplates(true)}>Start from a template</button>
+            <button type="button" className="cv-pill ghost" onClick={() => onNavigate({ section: 'program' })}>+ Blank program</button>
+          </div>
         </div>
+        {templateModal}
       </div>
     );
   }
 
   return (
     <div className="cv-page">
-      <h1>{greeting()}{firstName ? `, ${firstName}` : ''}</h1>
+      {templateModal}
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap' }}>
+        <h1>{greeting()}{firstName ? `, ${firstName}` : ''}</h1>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button type="button" className="cv-pill ghost sm" onClick={() => setTemplates(true)}>Start from a template</button>
+          <button type="button" className="cv-pill sm" onClick={() => onNavigate({ section: 'program' })}>+ New program</button>
+        </div>
+      </div>
       <p className="lede">
         {open.length} change{open.length === 1 ? '' : 's'} running at {activeWorkspace?.name || 'this workspace'}.
         {attention.length ? " Here's what needs you this week." : ' Nothing urgent this week.'}
@@ -111,8 +128,8 @@ export default function Portfolio({ onNavigate, onOpenProgram }) {
           <span>across {kpis.deptsTouched} team{kpis.deptsTouched === 1 ? '' : 's'}</span>
         </div>
         <div className="cv-kpi" style={{ background: 'var(--mint)' }}>
-          <small>High impacts</small><b>{kpis.highImpacts}</b>
-          <span>in open programs</span>
+          <small>Avg readiness</small><b>{kpis.avgReadiness != null ? `${kpis.avgReadiness}%` : '–'}</b>
+          <span>{kpis.avgReadiness != null ? `${kpis.highImpacts} high impacts open` : 'Score teams on a program'}</span>
         </div>
         <div className="cv-kpi" style={{ background: 'var(--peach)' }}>
           <small>Clashes ahead</small><b>{kpis.clashes}</b>

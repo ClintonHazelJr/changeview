@@ -9,5 +9,6 @@ Disallow: /check-email
 Disallow: /accept-invite
 Disallow: /auth/
 Disallow: /reset-password
+Disallow: /s/
 
 Sitemap: https://www.changeview.app/sitemap.xml
