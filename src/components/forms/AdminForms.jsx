@@ -1177,9 +1177,13 @@ export function FormComms({ initiative, impacts, deptName, initial, onSave, onDe
     setError('');
     const impact = impacts.find((i) => i.id === impactId);
     try {
+      const { data: { session } } = await supabase.auth.getSession();
       const response = await fetch('/api/generate-comms', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}),
+        },
         body: JSON.stringify({
           initiativeName: initiative.name,
           initiativeDescription: initiative.description,

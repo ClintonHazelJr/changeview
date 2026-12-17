@@ -1,7 +1,7 @@
+import { adminClient } from './_adminAuth.js';
+import { consumeRateLimit } from './_rateLimit.js';
+
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
@@ -9,6 +9,34 @@ export default async function handler(req, res) {
 
   if (req.method !== 'POST') {
     return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  // Only signed-in, active ChangeView users can generate comms, so strangers can't use the AI key.
+  const admin = adminClient();
+  if (!admin) {
+    return res.status(500).json({ error: 'Server not configured' });
+  }
+  const authHeader = req.headers.authorization || '';
+  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : '';
+  if (!token) {
+    return res.status(401).json({ error: 'Please sign in again.' });
+  }
+  const { data: authData, error: authErr } = await admin.auth.getUser(token);
+  if (authErr || !authData?.user) {
+    return res.status(401).json({ error: 'Please sign in again.' });
+  }
+  const { data: caller } = await admin
+    .from('users')
+    .select('id, is_active')
+    .eq('id', authData.user.id)
+    .maybeSingle();
+  if (!caller || caller.is_active === false) {
+    return res.status(403).json({ error: 'Your account cannot use this.' });
+  }
+  const limit = consumeRateLimit(`generate-comms:${caller.id}`, { limit: 30, windowMs: 60 * 60 * 1000 });
+  if (!limit.ok) {
+    res.setHeader('Retry-After', String(limit.retryAfterSec));
+    return res.status(429).json({ error: 'You have hit the hourly limit for AI drafts. Try again soon.' });
   }
 
   const apiKey = process.env.ANTHROPIC_API_KEY;
