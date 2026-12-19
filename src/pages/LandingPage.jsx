@@ -262,6 +262,7 @@ export default function LandingPage() {
         <div className="w">
           <h2 className="rv">Managing change yourself? Need a system?</h2>
           <p className="sub rv d1" style={{ margin: '12px auto 0' }}>Use the ChangeView platform on its own, for one project or many.</p>
+          <p className="sub rv d1" style={{ margin: '6px auto 0', fontWeight: 700 }}>Works alongside the tools you already use.</p>
           <div className="ptiers">
             <div className="pt rv">
               <h3>Single Project</h3>
