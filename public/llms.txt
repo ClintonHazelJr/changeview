@@ -1,29 +1,45 @@
 # ChangeView
 
-> ChangeView is web-based change management software for independent change consultants and small change teams. It brings stakeholder maps, change impact assessments, readiness tracking, adoption analytics and communications planning into one place, replacing spreadsheets. It is for organizational change management, not IT change management (ITSM).
+> ChangeView is a change management service backed by its own platform. A change lead works inside your business, and every change program sits in one live view, so system rollouts, restructures, office moves and AI adoption land without burning people out. It is built for organisations running several changes at once. This is organisational change management (the people side of change), not IT change management (ITSM).
+
+ChangeView is operated by Blackhand Technologies in Melbourne, Australia.
+
+## Services
+
+Every engagement includes the ChangeView platform for your whole team.
+
+- Impact Sprint (2 to 4 weeks, fixed fee): for a change that's coming when you're not sure how hard it will land. Includes a stakeholder map, impact assessment, team heat map and a clear plan for what's next.
+- Program Delivery (monthly, per program): ChangeView runs the people side of one program from kick-off to go-live and beyond, with a dedicated change lead, comms and training, resistance management and fortnightly status reports.
+- Portfolio (ongoing, every change): for businesses running several changes at once and worried about overload. A change lead per program, one view across all changes, change load by team and executive reporting.
+
+How it works: Listen (meet the people driving and living each change), Map (every program, team and impact on one platform in two weeks), Deliver (comms, training and support, adjusted as readiness moves), Embed (stay until it's how you work, then hand over the record).
+
+No lock-in: after a sprint, clients keep the PDF reports and can keep using the ChangeView platform on a licence, with or without consulting.
 
 ## Who it is for
-- Independent change consultants and change managers
-- Small change teams running several rollouts
-- Larger organisations (Enterprise, contact for setup)
 
-## What it does
-- Stakeholder mapping and stance tracking
-- Change impact assessment
-- Phased change plans with milestones and tasks
-- Communications plan
-- Change readiness based on training completion
-- Adoption analytics and status reports
-- Close out report
+- Teams running several changes at once, worried about change overload and fatigue
+- Not a fit for one small change with a clear owner, or where no one owns change on the client side
 
-## Pricing and trial
-Self-serve. 1-week free trial, card required, charged only when the trial ends. Current plans and prices are on the home page: https://www.changeview.app/#pricing
+## The platform
+
+The ChangeView platform can also be used on its own, for one project or many. It covers a timeline of every change, change load by team, stakeholder mapping, change impact assessments, a communications calendar, readiness and training tracking, and status reports that export to PDF. Plans: Single Project (2 users, 1 workspace), Multiple Projects (5 users, unlimited workspaces) and Enterprise (unlimited users and workspaces, with setup and onboarding). Contact ChangeView for pricing.
+
+## Delivery partners
+
+Independent change managers can deliver ChangeView programs on the platform, under the ChangeView name. ChangeView finds the work and provides the tools.
 
 ## Key pages
-- Home: https://www.changeview.app/
-- Blog (guides and templates): https://www.changeview.app/blog
-- About: https://www.changeview.app/about
-- User guide: https://www.changeview.app/guide
-- Contact: https://www.changeview.app/contact
 
-Operated by Blackhand Technologies (Melbourne, Australia).
+- [Home](https://www.changeview.app/): services, how it works and the platform
+- [Book an Impact Sprint](https://www.changeview.app/contact?type=sprint)
+- [Contact](https://www.changeview.app/contact): services, platform pricing and delivery partners
+- [Blog](https://www.changeview.app/blog): guides on change management
+- [About](https://www.changeview.app/about)
+- [Platform user guide](https://www.changeview.app/guide)
+
+## Optional
+
+- [Privacy policy](https://www.changeview.app/privacy)
+- [Terms of service](https://www.changeview.app/terms)
+- [Sitemap](https://www.changeview.app/sitemap.xml)
