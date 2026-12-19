@@ -257,7 +257,7 @@ export default function LandingPage() {
           <h2>Who it's for</h2>
           <ul>
             <li><b>Teams running several changes at once,</b> worried about overload and fatigue.</li>
-            <li><b>No lock-in.</b> Platform plans can be cancelled anytime from your billing page.</li>
+            <li><b>No lock-in.</b> After a sprint you keep the PDF reports, and you can keep using ChangeView on a licence, with or without our consulting. Platform plans can be cancelled anytime from your billing page.</li>
           </ul>
         </div>
       </div></section>
