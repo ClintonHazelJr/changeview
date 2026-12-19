@@ -1,41 +1,14 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { hasAuthRedirectParams } from '../lib/authUrls';
-import { rememberCheckoutIntent } from '../lib/checkout';
 import { SiteNav, SiteFooter } from '../components/landing/SiteChrome';
-import { usePlanPrices } from '../hooks/usePlanPrices';
-import { formatUsdAmount, priceAmount, pricePeriodLabel } from '../../shared/planPrices.js';
 import './home.css';
 
 const PAGE_TITLE = 'Change Management Services and Software | ChangeView';
 
-function trialSignupPath(tier, billingCycle = 'monthly') {
-  const cycle = tier === 'solo' ? 'monthly' : (billingCycle === 'annual' ? 'annual' : 'monthly');
-  if (tier === 'enterprise') return '/contact';
-  if (tier === 'small') return `/signup?plan=small&billing=${cycle}`;
-  return '/signup?plan=solo&billing=monthly';
-}
-
-function PlanCta({ tier, billingCycle = 'monthly', className, children }) {
-  const cycle = tier === 'solo' ? 'monthly' : billingCycle;
-  return (
-    <Link
-      to={trialSignupPath(tier, cycle)}
-      data-plan={tier}
-      data-billing={cycle}
-      className={className}
-      onClick={() => rememberCheckoutIntent(tier, cycle)}
-    >
-      {children}
-    </Link>
-  );
-}
-
 export default function LandingPage() {
   const navigate = useNavigate();
   const root = useRef(null);
-  const [billingCycle, setBillingCycle] = useState('monthly');
-  const { plans, annualSaveLabel } = usePlanPrices();
   const accountDeleted = typeof window !== 'undefined'
     && new URLSearchParams(window.location.search).get('account') === 'deleted';
 
@@ -87,9 +60,6 @@ export default function LandingPage() {
     return () => io.disconnect();
   }, []);
 
-  const soloPrice = priceAmount(plans, 'solo', 'monthly');
-  const smallPrice = priceAmount(plans, 'small', billingCycle);
-  const pricePer = pricePeriodLabel(billingCycle);
 
   return (
     <div className="cv-home" ref={root}>
@@ -290,31 +260,26 @@ export default function LandingPage() {
 
       <section className="plat" id="platform">
         <div className="w">
-          <h2 className="rv">Prefer to run it yourself?</h2>
-          <p className="sub rv d1" style={{ margin: '12px auto 0' }}>Use the ChangeView platform on its own. 1-week free trial. Card required, charged only when the trial ends.</p>
+          <h2 className="rv">Managing change yourself? Need a system?</h2>
+          <p className="sub rv d1" style={{ margin: '12px auto 0' }}>Use the ChangeView platform on its own, for one project or many.</p>
           <div className="ptiers">
             <div className="pt rv">
               <h3>Single Project</h3>
-              <div className="price">${formatUsdAmount(soloPrice)} <span>/ mo</span></div>
-              <p>2 users, 1 workspace. For a consultant running one client rollout. Monthly billing only.</p>
-              <PlanCta tier="solo" className="pill ghost">Start free trial</PlanCta>
+              <div className="price" style={{ fontSize: 22 }}>Contact us for pricing</div>
+              <p>2 users, 1 workspace. For a consultant running one client rollout.</p>
+              <Link className="pill ghost" to="/contact?type=platform">Contact us</Link>
             </div>
             <div className="pt pop rv d1">
               <h3>Multiple Projects</h3>
-              <div className="toggle" role="group" aria-label="Billing cycle">
-                <button type="button" className={billingCycle === 'monthly' ? 'on' : ''} aria-pressed={billingCycle === 'monthly'} onClick={() => setBillingCycle('monthly')}>Monthly</button>
-                <button type="button" className={billingCycle === 'annual' ? 'on' : ''} aria-pressed={billingCycle === 'annual'} onClick={() => setBillingCycle('annual')}>Annual</button>
-              </div>
-              <div className="price">${formatUsdAmount(smallPrice)} <span>{pricePer}</span></div>
-              {billingCycle === 'annual' ? <div className="save">{annualSaveLabel}</div> : null}
+              <div className="price" style={{ fontSize: 22 }}>Contact us for pricing</div>
               <p>5 users, unlimited workspaces. For teams running change across several clients or departments.</p>
-              <PlanCta tier="small" billingCycle={billingCycle} className="pill">Start free trial</PlanCta>
+              <Link className="pill" to="/contact?type=platform">Contact us</Link>
             </div>
             <div className="pt rv d2">
               <h3>Enterprise</h3>
-              <div className="price">Custom</div>
+              <div className="price" style={{ fontSize: 22 }}>Contact us for pricing</div>
               <p>Unlimited users and workspaces. We set you up and onboard your team.</p>
-              <Link className="pill ghost" to="/contact">Contact us</Link>
+              <Link className="pill ghost" to="/contact?type=platform">Contact us</Link>
             </div>
           </div>
         </div>
