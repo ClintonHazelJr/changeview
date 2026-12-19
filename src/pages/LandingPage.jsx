@@ -233,6 +233,35 @@ export default function LandingPage() {
         </div>
       </div></section>
       
+      <section className="wrong" id="what-goes-wrong"><div className="w">
+        <h2 className="rv">What usually goes wrong</h2>
+        <p className="sub rv d1" style={{ margin: '12px auto 0' }}>Most change doesn't fail on the big day. It fails slowly, in the same few ways. Here's how ChangeView catches each one.</p>
+        <div className="wlist">
+          <div className="wi rv"><h4>Too much lands on one team</h4><p>Change load by team shows who is carrying three or four changes at once, before they feel it.</p></div>
+          <div className="wi rv d1"><h4>Impacts get missed</h4><p>Every program gets an impact assessment, team by team, so nobody is surprised in week six.</p></div>
+          <div className="wi rv d2"><h4>Comms clash or arrive late</h4><p>One comms calendar across every program, so messages don't pile up on the same people.</p></div>
+          <div className="wi rv"><h4>People aren't ready on go-live day</h4><p>Readiness and training are tracked per program, so gaps show up while there's still time.</p></div>
+          <div className="wi rv d1"><h4>Leaders hear about it last</h4><p>Leaders see the same live view as the change team, and status reports export to PDF.</p></div>
+        </div>
+      </div></section>
+
+      <section className="notfor" id="who-its-for"><div className="w">
+        <div className="nf rv">
+          <h2>Who it's not for</h2>
+          <ul>
+            <li><b>One small change with a clear owner.</b> A good spreadsheet will do the job.</li>
+            <li><b>No one owning change on your side.</b> We need someone who can make calls with us.</li>
+          </ul>
+        </div>
+        <div className="nf yes rv d1">
+          <h2>Who it's for</h2>
+          <ul>
+            <li><b>Teams running several changes at once,</b> worried about overload and fatigue.</li>
+            <li><b>No lock-in.</b> Platform plans can be cancelled anytime from your billing page.</li>
+          </ul>
+        </div>
+      </div></section>
+
       <div className="w part" id="partners">
         <div className="rv">
           <h2>Change managers: do the work you love. We'll bring it to you.</h2>
