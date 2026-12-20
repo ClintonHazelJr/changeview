@@ -1,38 +1,25 @@
 /**
- * Single source of truth for display pricing.
- * Live amounts come from Stripe Price objects via /api/plan-prices;
- * these fallbacks keep marketing/signup usable if Stripe is unavailable.
- *
- * Annual = 10 × monthly ("2 months free").
+ * ChangeView no longer shows prices on the site or in the app.
+ * Licences (up to 25 or up to 100 users) are quoted through the contact form.
+ * These helpers stay so older imports keep working, but return no amounts.
  */
-export const FALLBACK_PLAN_PRICES = {
-  solo: { monthly: 39 },
-  small: { monthly: 99, annual: 990 },
-  enterprise: { monthly: 199, annual: 1990 },
-};
+export const FALLBACK_PLAN_PRICES = {};
 
-export const ANNUAL_SAVE_LABEL = '2 months free';
+export const ANNUAL_SAVE_LABEL = '';
 
 export function formatUsdAmount(amount) {
   const n = Number(amount);
-  if (!Number.isFinite(n)) return '—';
+  if (!Number.isFinite(n)) return '';
   return Math.round(n).toLocaleString('en-US');
 }
 
-/** Whole dollars for a tier + cycle from a plans map. */
-export function priceAmount(plans, tier, billingCycle = 'monthly') {
-  const row = plans?.[tier] || FALLBACK_PLAN_PRICES[tier];
-  if (!row) return null;
-  if (billingCycle === 'annual' && row.annual != null) return row.annual;
-  return row.monthly ?? null;
+export function priceAmount() {
+  return null;
 }
 
-/** e.g. "$99/mo" or "$990/yr" */
-export function formatPlanPrice(plans, tier, billingCycle = 'monthly') {
-  const amount = priceAmount(plans, tier, billingCycle);
-  if (amount == null) return '';
-  const cycle = billingCycle === 'annual' && tier !== 'solo' ? 'annual' : 'monthly';
-  return `$${formatUsdAmount(amount)}${cycle === 'annual' ? '/yr' : '/mo'}`;
+/** Prices are not shown publicly. */
+export function formatPlanPrice() {
+  return '';
 }
 
 export function pricePeriodLabel(billingCycle) {

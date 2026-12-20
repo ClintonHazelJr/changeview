@@ -384,39 +384,11 @@ export default function ProfilePanel({ initialUpgradeOpen = false, onUpgradeOpen
     ? (typeof trialDaysLeft === 'number' ? trialDaysLeft : calcTrialDays(subscription))
     : 0;
 
-  const upgradeOptions = ['small', 'enterprise'].flatMap((tier) => {
-    const rank = planTierRank(tier);
-    if (tier === 'enterprise') {
-      if (rank <= currentRank) return [];
-      return [{
-        tier: 'enterprise',
-        cycle: null,
-        label: PLAN_LABELS.enterprise,
-        price: null,
-        salesAssisted: true,
-        blurb: 'Unlimited users and workspaces — sales-assisted setup',
-      }];
-    }
-    // Pro (small)
-    const cycles = [];
-    if (rank > currentRank) {
-      cycles.push('monthly', 'annual');
-    } else if (rank === currentRank && currentCycle === 'monthly') {
-      cycles.push('annual');
-    }
-    return cycles.map((cycle) => ({
-      tier,
-      cycle,
-      label: PLAN_LABELS[tier],
-      price: formatPlanPrice(plans, tier, cycle),
-      salesAssisted: false,
-      blurb: 'Schedule, Tasks, 5 more reports, 5 users, unlimited workspaces',
-    }));
-  }).filter((opt) => {
-    if (opt.salesAssisted) return true;
-    if (upgradeCycle === 'annual') return opt.cycle === 'annual';
-    return opt.cycle === 'monthly';
-  });
+  const upgradeOptions = [
+    { tier: 'small', label: PLAN_LABELS.small, blurb: 'Up to 25 users, unlimited workspaces, every report' },
+    { tier: 'enterprise', label: PLAN_LABELS.enterprise, blurb: 'Up to 100 users, unlimited workspaces, every report, with setup and onboarding' },
+  ].filter((opt) => planTierRank(opt.tier) > currentRank)
+    .map((opt) => ({ ...opt, cycle: null, price: null, salesAssisted: true }));
 
   const workspaceList = isOwner
     ? null
@@ -632,10 +604,9 @@ export default function ProfilePanel({ initialUpgradeOpen = false, onUpgradeOpen
           {showUpgrade && hasStripeSubscription && (
             <div className="mt-5 pt-5 border-t" style={{ borderColor: C.border }}>
               <p className="text-xs mb-3" style={{ color: C.sub }}>
-                You’ll be charged the prorated difference immediately, and your billing cycle restarts today
-                {trialActive ? ' (after trial ends if you’re still trialing)' : ''}.
+                Licences are quoted for your team. Contact us and we’ll set it up.
               </p>
-              {planTier !== 'enterprise' && (
+              {false && (
                 <div className="flex gap-2 mb-3">
                   {['monthly', 'annual'].map((cycle) => (
                     <button
@@ -655,9 +626,8 @@ export default function ProfilePanel({ initialUpgradeOpen = false, onUpgradeOpen
               )}
               {!upgradeOptions.length ? (
                 <p className="text-sm" style={{ color: C.sub }}>
-                  You’re on the highest self-serve plan
-                  {currentCycle === 'annual' ? '' : ' for this billing cycle'}.
-                  {' '}For Enterprise, contact us.
+                  You’re on our largest licence. For more than 100 users,{' '}
+                  <Link to="/contact?type=platform" style={{ color: C.purple }}>contact us</Link>.
                 </p>
               ) : (
                 <div className="space-y-3">
@@ -682,12 +652,12 @@ export default function ProfilePanel({ initialUpgradeOpen = false, onUpgradeOpen
                             <p className="text-xs mt-0.5" style={{ color: C.sub }}>{opt.blurb}</p>
                           </div>
                           <div className="text-sm font-bold shrink-0" style={{ color: C.ink }}>
-                            {opt.salesAssisted ? 'Custom' : (opt.price || '—')}
+                            {opt.salesAssisted ? 'Contact us' : ''}
                           </div>
                         </div>
                         {opt.salesAssisted ? (
                           <Link
-                            to="/contact"
+                            to="/contact?type=platform"
                             className="inline-flex text-sm font-bold text-white px-4 py-2 rounded-full no-underline"
                             style={{ background: C.purple }}
                           >

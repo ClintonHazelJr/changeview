@@ -167,3 +167,5 @@
 .cv-home .nf ul{list-style:none;padding:0;margin:0}
 .cv-home .nf li{font-size:15px;margin:0 0 10px}
 @media(max-width:760px){.cv-home .wlist{grid-template-columns:1fr}.cv-home .notfor .w{grid-template-columns:1fr}}
+.cv-home .ptiers.two{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.cv-home .ptiers.two{grid-template-columns:1fr}}

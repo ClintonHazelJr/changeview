@@ -203,7 +203,7 @@ export default function LandingPage() {
         <p className="sub rv d1" style={{margin:'12px auto 0'}}>Every engagement includes the ChangeView platform for your whole team.</p>
         <div className="tiers">
           <div className="tier rv" style={{background:'var(--sky)'}}>
-            <h3>Impact Sprint</h3><div className="term">2 to 4 weeks · fixed fee</div>
+            <h3>Impact Sprint</h3><div className="term">1 to 4 weeks · fixed fee</div>
             <p>For a change that's coming and you're not sure how hard it will land.</p>
             <ul><li>Stakeholder map</li><li>Impact assessment</li><li>Team heat map</li><li>A clear plan for what's next</li></ul>
             <Link className="pill" to="/contact?type=sprint">Book a sprint</Link>
@@ -282,7 +282,7 @@ export default function LandingPage() {
         <span className="dot" style={{width:'16px',height:'16px',background:'var(--pink)',right:'18%',top:'40px'}} />
         <div className="hand" style={{fontSize:'26px',color:'var(--blue)',marginBottom:'10px'}}>ready when you are</div>
         <h2>Picture the day it's all done, and it stuck.</h2>
-        <p>Start with a two to four week impact sprint. You'll see every change, who it lands on, and the path to finished.</p>
+        <p>Start with a one to two week impact sprint. You'll see every change, who it lands on, and the path to finished.</p>
         <Link className="pill" to="/contact?type=sprint">Book an impact sprint →</Link>
       </section>
       
@@ -292,24 +292,18 @@ export default function LandingPage() {
           <h2 className="rv">Managing change yourself? Need a system?</h2>
           <p className="sub rv d1" style={{ margin: '12px auto 0' }}>Use the ChangeView platform on its own, for one project or many.</p>
           <p className="sub rv d1" style={{ margin: '6px auto 0', fontWeight: 700 }}>Works alongside the tools you already use.</p>
-          <div className="ptiers">
-            <div className="pt rv">
-              <h3>Single Project</h3>
-              <div className="price" style={{ fontSize: 22 }}>Contact us for pricing</div>
-              <p>2 users, 1 workspace. For a consultant running one client rollout.</p>
-              <Link className="pill ghost" to="/contact?type=platform">Contact us</Link>
+          <div className="ptiers two" style={{ maxWidth: 760, marginLeft: 'auto', marginRight: 'auto' }}>
+            <div className="pt pop rv">
+              <h3>Team Licence</h3>
+              <div className="price" style={{ fontSize: 22 }}>Up to 25 users</div>
+              <p>Unlimited workspaces and every report. For a change team running several projects.</p>
+              <Link className="pill" to="/contact?type=platform">Contact us for pricing</Link>
             </div>
-            <div className="pt pop rv d1">
-              <h3>Multiple Projects</h3>
-              <div className="price" style={{ fontSize: 22 }}>Contact us for pricing</div>
-              <p>5 users, unlimited workspaces. For teams running change across several clients or departments.</p>
-              <Link className="pill" to="/contact?type=platform">Contact us</Link>
-            </div>
-            <div className="pt rv d2">
-              <h3>Enterprise</h3>
-              <div className="price" style={{ fontSize: 22 }}>Contact us for pricing</div>
-              <p>Unlimited users and workspaces. We set you up and onboard your team.</p>
-              <Link className="pill ghost" to="/contact?type=platform">Contact us</Link>
+            <div className="pt rv d1">
+              <h3>Corporate Licence</h3>
+              <div className="price" style={{ fontSize: 22 }}>Up to 100 users</div>
+              <p>Unlimited workspaces and every report. We set you up and onboard your team. More than 100 users? Ask us.</p>
+              <Link className="pill ghost" to="/contact?type=platform">Contact us for pricing</Link>
             </div>
           </div>
         </div>

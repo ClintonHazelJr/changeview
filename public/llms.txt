@@ -8,7 +8,7 @@ ChangeView is operated by Blackhand Technologies in Melbourne, Australia.
 
 Every engagement includes the ChangeView platform for your whole team.
 
-- Impact Sprint (2 to 4 weeks, fixed fee): for a change that's coming when you're not sure how hard it will land. Includes a stakeholder map, impact assessment, team heat map and a clear plan for what's next.
+- Impact Sprint (1 to 4 weeks, fixed fee): for a change that's coming when you're not sure how hard it will land. Includes a stakeholder map, impact assessment, team heat map and a clear plan for what's next.
 - Program Delivery (monthly, per program): ChangeView runs the people side of one program from kick-off to go-live and beyond, with a dedicated change lead, comms and training, resistance management and fortnightly status reports.
 - Portfolio (ongoing, every change): for businesses running several changes at once and worried about overload. A change lead per program, one view across all changes, change load by team and executive reporting.
 
@@ -23,7 +23,7 @@ No lock-in: after a sprint, clients keep the PDF reports and can keep using the 
 
 ## The platform
 
-The ChangeView platform can also be used on its own, for one project or many. It covers a timeline of every change, change load by team, stakeholder mapping, change impact assessments, a communications calendar, readiness and training tracking, and status reports that export to PDF. Plans: Single Project (2 users, 1 workspace), Multiple Projects (5 users, unlimited workspaces) and Enterprise (unlimited users and workspaces, with setup and onboarding). Contact ChangeView for pricing.
+The ChangeView platform can also be used on its own, for one project or many. It covers a timeline of every change, change load by team, stakeholder mapping, change impact assessments, a communications calendar, readiness and training tracking, and status reports that export to PDF. Licences: Team Licence (up to 25 users) and Corporate Licence (up to 100 users), both with unlimited workspaces. Contact ChangeView for pricing.
 
 ## Delivery partners
 

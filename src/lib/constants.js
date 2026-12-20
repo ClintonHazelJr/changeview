@@ -80,17 +80,17 @@ export const TAG_OPTIONS = ['Training', 'Huddle', 'Email', 'Documentation'];
 /** Plan tier IDs match DB plan_tier: solo | small | enterprise. Display labels only. */
 export const PLAN_LABELS = {
   solo: 'Single Project',
-  small: 'Multiple Projects',
-  enterprise: 'Enterprise',
+  small: 'Team Licence',
+  enterprise: 'Corporate Licence',
   tier_1: 'Single Project',
-  tier_2: 'Enterprise',
+  tier_2: 'Corporate Licence',
 };
 
 /** Seat / workspace caps. null = unlimited. Aligns with marketing + DB plan_max_users(). */
 export const PLAN_LIMITS = {
   solo: { workspaces: 1, users: 2 },
-  small: { workspaces: null, users: 5 },
-  enterprise: { workspaces: null, users: null },
+  small: { workspaces: null, users: 25 },
+  enterprise: { workspaces: null, users: 100 },
 };
 
 /** Rank for upgrade/downgrade comparisons (display labels differ; IDs stay solo/small/enterprise). */

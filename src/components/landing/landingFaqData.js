@@ -21,7 +21,7 @@ export const LANDING_FAQ_ITEMS = [
   {
     question: 'What is the difference between the plans?',
     answer:
-      'Single Project is for one rollout with up to 2 users. Multiple Projects supports 5 users and unlimited workspaces. Enterprise is custom, with sales-assisted setup.',
+      'There are two licences. The Team Licence covers up to 25 users and the Corporate Licence covers up to 100, both with unlimited workspaces. Contact us for pricing.',
   },
   {
     question: 'What is a close out report?',

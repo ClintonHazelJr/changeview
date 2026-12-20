@@ -1,8 +1,6 @@
 import { Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { C, HEAD, BODY, tint, PLAN_LABELS } from '../../lib/constants';
-import { usePlanPrices } from '../../hooks/usePlanPrices';
-import { formatPlanPrice } from '../../../shared/planPrices.js';
 
 export default function UpgradePrompt({
   feature = 'This feature',
@@ -10,17 +8,12 @@ export default function UpgradePrompt({
   body,
   onUpgrade,
 }) {
-  const { plans } = usePlanPrices();
-  const smallPrice = formatPlanPrice(plans, 'small', 'monthly');
-
   const defaultBody = (
     <>
       Your plan is <strong style={{ color: C.ink }}>{PLAN_LABELS.solo}</strong>.
-      {' '}{PLAN_LABELS.small} unlocks Schedule, Tasks, and 5 more reports
-      {smallPrice ? ` (${smallPrice})` : ''}
-      . Need unlimited seats?{' '}
-      <Link to="/contact" style={{ color: C.purple }}>Contact us</Link>
-      {' '}for {PLAN_LABELS.enterprise}.
+      {' '}A ChangeView licence unlocks Schedule, Tasks, and 5 more reports, for up to 25 or up to 100 users.
+      {' '}<Link to="/contact?type=platform" style={{ color: C.purple }}>Contact us</Link>
+      {' '}for licence pricing.
     </>
   );
 
@@ -34,7 +27,7 @@ export default function UpgradePrompt({
           <Sparkles size={22} style={{ color: C.purple }} />
         </div>
         <h2 className="text-xl font-extrabold mb-2" style={{ ...HEAD, color: C.ink }}>
-          {title || `${feature} is ready when you are — unlock with ${PLAN_LABELS.small}`}
+          {title || `${feature} is ready when you are. Unlock it with a ChangeView licence.`}
         </h2>
         <p className="text-sm mb-6" style={{ color: C.sub }}>
           {body || defaultBody}
@@ -49,13 +42,13 @@ export default function UpgradePrompt({
             Upgrade Plan
           </button>
         ) : (
-          <a
-            href="/#pricing"
+          <Link
+            to="/contact?type=platform"
             className="inline-flex text-sm font-bold text-white px-6 py-3 rounded-full no-underline"
             style={{ background: C.purple }}
           >
-            View pricing
-          </a>
+            Contact us
+          </Link>
         )}
       </div>
     </div>
