@@ -64,7 +64,9 @@ export default async function handler(req, res) {
     email: rawEmail,
     afterSignup = false,
   } = req.body || {};
-  const tier = normalizePlanTier(rawTier);
+  // Single Project (solo) is retired for new sign-ups: new trials use the Team Licence.
+  const normalizedTier = normalizePlanTier(rawTier);
+  const tier = normalizedTier === 'solo' ? 'small' : normalizedTier;
   const billingCycle = rawCycle === 'annual' ? 'annual' : 'monthly';
   const emailHint = String(rawEmail || '').trim().toLowerCase();
   console.log('[checkout-debug] request body tier/cycle:', {

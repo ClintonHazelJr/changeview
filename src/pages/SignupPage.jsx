@@ -5,15 +5,15 @@ import { useAuth } from '../contexts/AuthContext';
 import { rememberCheckoutIntent, startCheckout } from '../lib/checkout';
 import { useNoIndex } from '../lib/useNoIndex';
 
-const VALID_PLANS = new Set(['solo', 'small']);
+const VALID_PLANS = new Set(['small']);
 
 export default function SignupPage() {
   const { signUp, signOut, session, loading } = useAuth();
   useNoIndex();
   const [params] = useSearchParams();
-  const planParam = String(params.get('plan') || 'solo').toLowerCase();
+  const planParam = String(params.get('plan') || 'small').toLowerCase();
   const billingParam = String(params.get('billing') || 'monthly').toLowerCase();
-  const planTier = VALID_PLANS.has(planParam) ? planParam : 'solo';
+  const planTier = VALID_PLANS.has(planParam) ? planParam : 'small';
   const billingCycle = planTier === 'solo' ? 'monthly' : (billingParam === 'annual' ? 'annual' : 'monthly');
   const checkoutCancelled = params.get('checkout') === 'cancelled';
 
