@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
 import { C, tint, isArchivedRecord } from '../../lib/constants';
 
@@ -288,6 +288,32 @@ export default function ScheduleGantt({
   const totalDays = Math.max(1, Math.round((range.max - range.min) / DAY_MS));
   const timelineWidth = totalDays * PX_PER_DAY;
 
+  // Today's position on the timeline (middle of the day), or null when today is outside the range.
+  const todayX = useMemo(() => {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (today < range.min || today >= range.max) return null;
+    return ((today - range.min) / DAY_MS) * PX_PER_DAY + PX_PER_DAY / 2;
+  }, [range]);
+
+  // On first load, scroll so today sits about a third of the way across the visible timeline.
+  // The full range stays, so users can still scroll back to the start of the project.
+  // If the whole project is in the future the view stays at the start; if it's all in the past it opens at the end.
+  const scrollRef = useRef(null);
+  const didInitialScroll = useRef(false);
+  useLayoutEffect(() => {
+    if (overflowVisible || didInitialScroll.current) return;
+    const el = scrollRef.current;
+    if (!el) return;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    const x = ((today - range.min) / DAY_MS) * PX_PER_DAY;
+    const visibleTimeline = Math.max(0, el.clientWidth - LABEL_W);
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    el.scrollLeft = Math.min(maxScroll, Math.max(0, x - visibleTimeline / 3));
+    didInitialScroll.current = true;
+  });
+
   const weekTicks = useMemo(() => {
     const ticks = [];
     for (let d = new Date(range.min); d < range.max; d = addDays(d, 7)) {
@@ -336,10 +362,18 @@ export default function ScheduleGantt({
 
   return (
     <div
+      ref={scrollRef}
       className={`bg-white rounded-2xl border shadow-sm ${overflowVisible ? 'overflow-visible' : 'overflow-auto'} ${className}`}
       style={{ borderColor: C.border, ...style }}
     >
-      <div style={{ minWidth: LABEL_W + timelineWidth }}>
+      <div className="relative" style={{ minWidth: LABEL_W + timelineWidth }}>
+        {todayX != null && !overflowVisible && (
+          <div
+            aria-hidden="true"
+            className="absolute top-0 bottom-0 z-[4] pointer-events-none"
+            style={{ left: LABEL_W + todayX, borderLeft: `2px dashed ${C.ink}`, opacity: 0.55 }}
+          />
+        )}
         <div className="flex sticky top-0 z-20 border-b" style={{ borderColor: C.border, background: C.bg, height: 44 }}>
           <div
             className="shrink-0 px-3 flex items-center text-[11px] font-bold uppercase sticky left-0 z-30 border-r"
@@ -360,6 +394,14 @@ export default function ScheduleGantt({
                 </div>
               );
             })}
+            {todayX != null && !overflowVisible && (
+              <div
+                className="absolute bottom-1 px-1.5 py-0.5 rounded-full text-[10px] font-bold text-white whitespace-nowrap"
+                style={{ left: todayX, transform: 'translateX(-50%)', background: C.ink }}
+              >
+                Today
+              </div>
+            )}
           </div>
         </div>
 
