@@ -169,3 +169,32 @@
 @media(max-width:760px){.cv-home .wlist{grid-template-columns:1fr}.cv-home .notfor .w{grid-template-columns:1fr}}
 .cv-home .ptiers.two{grid-template-columns:repeat(2,1fr)}
 @media(max-width:900px){.cv-home .ptiers.two{grid-template-columns:1fr}}
+
+/* The numbers: what leaders say on the left, what ChangeView does on the right */
+.cv-home .nums{padding:70px 0 40px}
+.cv-home .nums h2{max-width:640px}
+.cv-home .nums .sub{max-width:560px;margin-bottom:30px}
+.cv-home .nhead,.cv-home .nrow{display:grid;grid-template-columns:1.35fr 1fr}
+.cv-home .nhead{align-items:end;font-size:14px;font-weight:700;color:var(--muted);padding-bottom:12px}
+.cv-home .nhead span:first-child{padding-left:26px}
+.cv-home .nhead .hand{font-size:28px;color:var(--blue);padding-left:26px}
+.cv-home .nlist{list-style:none;background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(26,34,64,.08);overflow:hidden}
+.cv-home .nrow + .nrow{border-top:1px solid var(--line)}
+.cv-home .nsay{display:grid;grid-template-columns:128px 1fr;align-items:center;padding:24px 26px}
+.cv-home .nsay b{font-size:52px;line-height:1;letter-spacing:-.04em}
+.cv-home .nsay p{font-size:16px;font-weight:700;line-height:1.35;margin-bottom:10px}
+.cv-home .ntr{height:8px;background:#f2ede6;border-radius:99px;overflow:hidden}
+.cv-home .nfix{background:var(--sky);padding:24px 26px;display:flex;align-items:center;font-size:16px;line-height:1.45}
+.cv-home .nend{display:flex;align-items:center;gap:28px;margin-top:26px}
+.cv-home .nend .pill{flex-shrink:0}
+.cv-home .nend p{font-size:12.5px;color:var(--muted);line-height:1.5}
+.cv-home .nend p a{text-decoration:underline}
+@media(max-width:860px){.cv-home .nums{padding:44px 0 20px}
+.cv-home .nhead{display:none}
+.cv-home .nrow{grid-template-columns:1fr}
+.cv-home .nsay{grid-template-columns:98px 1fr;padding:20px}
+.cv-home .nsay b{font-size:40px}
+.cv-home .nfix{padding:16px 20px;display:block}
+.cv-home .nfix::before{content:"With ChangeView";display:block;font-weight:700;font-size:13px;color:var(--blue);margin-bottom:3px}
+.cv-home .nend{flex-direction:column;align-items:flex-start;gap:18px}
+}

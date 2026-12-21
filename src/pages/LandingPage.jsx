@@ -6,6 +6,15 @@ import './home.css';
 
 const PAGE_TITLE = 'Change Management Services and Software | ChangeView';
 
+/* Survey figures. Source and sample are shown under the section. Change a number only with the report open. */
+const NUMBERS_SOURCE = 'https://www.deloitte.com/us/en/insights/topics/business-strategy-growth/change-management-roi.html';
+const NUMBERS = [
+  { n: 83, color: 'var(--blue)', says: 'run several big changes at the same time', fix: 'One timeline shows every change, and where they collide.' },
+  { n: 84, color: 'var(--red)', says: 'say people do the change work on top of their normal job', fix: 'Change load by team shows who is carrying the most, so you can share it out.' },
+  { n: 54, color: '#7180d6', says: 'say nobody can pause a change when people are at their limit', fix: 'Your change lead puts load and readiness in front of leaders, so they can make the call.' },
+  { n: 70, color: '#d9793d', says: "say their latest big change didn't deliver the value they planned", fix: "We stay past go-live, until it's how people work." },
+];
+
 export default function LandingPage() {
   const navigate = useNavigate();
   const root = useRef(null);
@@ -126,6 +135,27 @@ export default function LandingPage() {
         <div className="chips"><span>System rollouts</span><span>Restructures</span><span>Office moves</span><span>AI adoption</span><span>Mergers</span><span>Policy change</span><span>New ways of working</span></div>
       </div>
       
+      <section className="nums" id="numbers"><div className="w">
+        <h2 className="rv">You're not the only one running too much at once</h2>
+        <p className="sub rv d1">1,000 leaders of big change programs were asked how it's going. Here's what they said, and what we do about it.</p>
+        <div className="nhead" aria-hidden="true"><span>What leaders say</span><span className="hand">How ChangeView helps</span></div>
+        <ul className="nlist">
+          {NUMBERS.map(({ n, color, says, fix }) => (
+            <li className="nrow rv" key={n}>
+              <div className="nsay">
+                <b>{n}%</b>
+                <div><p>{says}</p><div className="ntr"><div className="fill" data-w={n} style={{ background: color }}></div></div></div>
+              </div>
+              <p className="nfix">{fix}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="nend rv">
+          <Link className="pill" to="/contact?type=sprint">Find out where yours collide →</Link>
+          <p>Source: <a href={NUMBERS_SOURCE} target="_blank" rel="noopener noreferrer">Deloitte and Workplace Intelligence, 2026 Change Management Study</a>. 1,000 change leaders in the US, UK, Australia and Canada. ChangeView isn't connected with Deloitte.</p>
+        </div>
+      </div></section>
+
       <div className="w" id="see">
         
         <div className="row">
