@@ -1,6 +1,6 @@
 /**
  * ChangeView no longer shows prices on the site or in the app.
- * The one ChangeView licence is quoted through the contact form.
+ * Licences (up to 10 or up to 25 users) are quoted through the contact form.
  * These helpers stay so older imports keep working, but return no amounts.
  */
 export const FALLBACK_PLAN_PRICES = {};

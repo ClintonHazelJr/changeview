@@ -385,7 +385,8 @@ export default function ProfilePanel({ initialUpgradeOpen = false, onUpgradeOpen
     : 0;
 
   const upgradeOptions = [
-    { tier: 'small', label: PLAN_LABELS.small, blurb: 'Unlimited workspaces and every report, with setup and onboarding for your team' },
+    { tier: 'small', label: PLAN_LABELS.small, blurb: 'Up to 10 users, unlimited workspaces, every report' },
+    { tier: 'enterprise', label: PLAN_LABELS.enterprise, blurb: 'Up to 25 users, unlimited workspaces, every report, with setup and onboarding' },
   ].filter((opt) => planTierRank(opt.tier) > currentRank)
     .map((opt) => ({ ...opt, cycle: null, price: null, salesAssisted: true }));
 
@@ -625,7 +626,7 @@ export default function ProfilePanel({ initialUpgradeOpen = false, onUpgradeOpen
               )}
               {!upgradeOptions.length ? (
                 <p className="text-sm" style={{ color: C.sub }}>
-                  You’re on the ChangeView licence. To add more people,{' '}
+                  You’re on our largest licence. For more than 25 users,{' '}
                   <Link to="/contact?type=platform" style={{ color: C.purple }}>contact us</Link>.
                 </p>
               ) : (

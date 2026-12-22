@@ -166,7 +166,7 @@ export default function TopNav({ onNavigate }) {
               )}
               {planTier === 'solo' && !hasPaidFeatures && (
                 <div className="px-4 py-2 text-[11px] border-t" style={{ color: C.sub, borderColor: C.border }}>
-                  {PLAN_LABELS.solo} includes 1 workspace. A {PLAN_LABELS.small} gives you unlimited workspaces.
+                  {PLAN_LABELS.solo} includes 1 workspace. A {PLAN_LABELS.small} or {PLAN_LABELS.enterprise} gives you unlimited workspaces.
                 </div>
               )}
             </div>
