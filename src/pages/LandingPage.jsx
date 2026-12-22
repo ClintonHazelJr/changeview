@@ -322,18 +322,12 @@ export default function LandingPage() {
           <h2 className="rv">Managing change yourself? Need a system?</h2>
           <p className="sub rv d1" style={{ margin: '12px auto 0' }}>Use the ChangeView platform on its own, for one project or many.</p>
           <p className="sub rv d1" style={{ margin: '6px auto 0', fontWeight: 700 }}>Works alongside the tools you already use.</p>
-          <div className="ptiers two" style={{ maxWidth: 760, marginLeft: 'auto', marginRight: 'auto' }}>
+          <div className="ptiers one" style={{ maxWidth: 420, marginLeft: 'auto', marginRight: 'auto' }}>
             <div className="pt pop rv">
-              <h3>Team Licence</h3>
-              <div className="price" style={{ fontSize: 22 }}>Up to 25 users</div>
-              <p>Unlimited workspaces and every report. For a change team running several projects.</p>
-              <Link className="pill" to="/contact?type=platform">Contact us for pricing</Link>
-            </div>
-            <div className="pt rv d1">
-              <h3>Corporate Licence</h3>
-              <div className="price" style={{ fontSize: 22 }}>Up to 100 users</div>
-              <p>Unlimited workspaces and every report. We set you up and onboard your team. More than 100 users? Ask us.</p>
-              <Link className="pill ghost" to="/contact?type=platform">Contact us for pricing</Link>
+              <h3>ChangeView licence</h3>
+              <div className="price" style={{ fontSize: 22 }}>Contact us for pricing</div>
+              <p>Unlimited workspaces and every report. Sized to your team, from one change lead upward. We set you up and onboard your team.</p>
+              <Link className="pill" to="/contact?type=platform">Contact us</Link>
             </div>
           </div>
         </div>

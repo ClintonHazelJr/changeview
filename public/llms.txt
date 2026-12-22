@@ -23,7 +23,7 @@ No lock-in: after a sprint, clients keep the PDF reports and can keep using the 
 
 ## The platform
 
-The ChangeView platform can also be used on its own, for one project or many. It covers a timeline of every change, change load by team, stakeholder mapping, change impact assessments, a communications calendar, readiness and training tracking, and status reports that export to PDF. Licences: Team Licence (up to 25 users) and Corporate Licence (up to 100 users), both with unlimited workspaces. Contact ChangeView for pricing.
+The ChangeView platform can also be used on its own, for one project or many. It covers a timeline of every change, change load by team, stakeholder mapping, change impact assessments, a communications calendar, readiness and training tracking, and status reports that export to PDF. Licences are sized to each team and include unlimited workspaces. Contact ChangeView for pricing.
 
 ## Delivery partners
 

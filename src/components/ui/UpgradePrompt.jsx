@@ -11,7 +11,7 @@ export default function UpgradePrompt({
   const defaultBody = (
     <>
       Your plan is <strong style={{ color: C.ink }}>{PLAN_LABELS.solo}</strong>.
-      {' '}A ChangeView licence unlocks Schedule, Tasks, and 5 more reports, for up to 25 or up to 100 users.
+      {' '}A ChangeView licence unlocks Schedule, Tasks, and 5 more reports for your whole team.
       {' '}<Link to="/contact?type=platform" style={{ color: C.purple }}>Contact us</Link>
       {' '}for licence pricing.
     </>

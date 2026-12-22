@@ -21,7 +21,7 @@ export const LANDING_FAQ_ITEMS = [
   {
     question: 'What is the difference between the plans?',
     answer:
-      'There are two licences. The Team Licence covers up to 25 users and the Corporate Licence covers up to 100, both with unlimited workspaces. Contact us for pricing.',
+      'There is one ChangeView licence, sized to your team, with unlimited workspaces and every report. Contact us for pricing.',
   },
   {
     question: 'What is a close out report?',

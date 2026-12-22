@@ -168,6 +168,7 @@
 .cv-home .nf li{font-size:15px;margin:0 0 10px}
 @media(max-width:760px){.cv-home .wlist{grid-template-columns:1fr}.cv-home .notfor .w{grid-template-columns:1fr}}
 .cv-home .ptiers.two{grid-template-columns:repeat(2,1fr)}
+.cv-home .ptiers.one{grid-template-columns:1fr}
 @media(max-width:900px){.cv-home .ptiers.two{grid-template-columns:1fr}}
 
 /* The numbers: what leaders say on the left, what ChangeView does on the right */
