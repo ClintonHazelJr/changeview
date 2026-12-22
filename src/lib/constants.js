@@ -80,10 +80,10 @@ export const TAG_OPTIONS = ['Training', 'Huddle', 'Email', 'Documentation'];
 /** Plan tier IDs match DB plan_tier: solo | small | enterprise. Display labels only. */
 export const PLAN_LABELS = {
   solo: 'Single Project',
-  small: 'Team Licence',
-  enterprise: 'Corporate Licence',
+  small: 'ChangeView licence',
+  enterprise: 'ChangeView licence',
   tier_1: 'Single Project',
-  tier_2: 'Corporate Licence',
+  tier_2: 'ChangeView licence',
 };
 
 /** Seat / workspace caps. null = unlimited. Aligns with marketing + DB plan_max_users(). */

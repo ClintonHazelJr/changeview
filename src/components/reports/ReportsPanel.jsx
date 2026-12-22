@@ -968,7 +968,7 @@ export default function ReportsPanel({ onUpgrade }) {
                     <span
                       className="absolute top-3 right-3 w-7 h-7 rounded-full flex items-center justify-center"
                       style={{ background: C.sky, color: C.navy }}
-                      title={`${PLAN_LABELS.small} and up`}
+                      title={PLAN_LABELS.small}
                     >
                       <Lock size={13} />
                     </span>
@@ -980,7 +980,7 @@ export default function ReportsPanel({ onUpgrade }) {
                     <div className="text-sm font-bold mb-1" style={{ ...HEAD, color: C.ink }}>{r.title}</div>
                     <p className="text-xs" style={{ color: C.sub }}>{r.desc}</p>
                     {locked ? (
-                      <p className="text-[11px] font-semibold mt-2" style={{ color: C.navy }}>{PLAN_LABELS.small}+ · tap to upgrade</p>
+                      <p className="text-[11px] font-semibold mt-2" style={{ color: C.navy }}>{PLAN_LABELS.small} · tap to upgrade</p>
                     ) : (
                       <span className="cv-pill ghost sm" style={{ marginTop: 10 }}>Run report</span>
                     )}
