@@ -21,7 +21,7 @@ export const LANDING_FAQ_ITEMS = [
   {
     question: 'What is the difference between the plans?',
     answer:
-      'There is one ChangeView licence, sized to your team, with unlimited workspaces and every report. Contact us for pricing.',
+      'Licences are sized to your team, with unlimited workspaces and every report. Send us a message and we will share pricing.',
   },
   {
     question: 'What is a close out report?',
