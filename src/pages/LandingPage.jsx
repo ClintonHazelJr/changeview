@@ -338,7 +338,6 @@ export default function LandingPage() {
         <h2 id="reading-h" className="rv">{HOME_READING.heading}</h2>
         <div className="rtx">
           {HOME_READING.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
-          <p><Link to="/contact?type=sprint">Book an impact sprint</Link> or <Link to="/blog">read our change management guides</Link>.</p>
         </div>
       </div></section>
 
