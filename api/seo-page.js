@@ -12,6 +12,7 @@ import {
   loadTemplate,
   injectPage,
 } from './_seo.js';
+import { HOME_READING } from '../shared/homeReading.js';
 
 function send(res, status, html, cache = 's-maxage=300, stale-while-revalidate=3600') {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
@@ -112,7 +113,10 @@ export default async function handler(req, res) {
     const page = STATIC_PAGES[staticPath] || STATIC_PAGES['/'];
     const path = STATIC_PAGES[staticPath] ? staticPath : '/';
     const links = (page.links || []).map(([href, label]) => `<li><a href="${href}">${esc(label)}</a></li>`).join('');
-    const bodyHtml = `<main><h1>${esc(page.h1)}</h1>${page.body ? `<p>${esc(page.body)}</p>` : ''}${links ? `<ul>${links}</ul>` : ''}</main>`;
+    const reading = path === '/'
+      ? `<section><h2>${esc(HOME_READING.heading)}</h2>${HOME_READING.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}</section>`
+      : '';
+    const bodyHtml = `<main><h1>${esc(page.h1)}</h1>${page.body ? `<p>${esc(page.body)}</p>` : ''}${links ? `<ul>${links}</ul>` : ''}${reading}</main>`;
     const ld = path === '/' ? [organizationLd(), softwareLd()] : [];
     return send(res, 200, injectPage(template, { ...page, path, ld, bodyHtml }));
   } catch (err) {

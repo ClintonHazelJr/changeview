@@ -199,3 +199,12 @@
 .cv-home .nfix::before{content:"With ChangeView";display:block;font-weight:700;font-size:13px;color:var(--blue);margin-bottom:3px}
 .cv-home .nend{flex-direction:column;align-items:flex-start;gap:18px}
 }
+
+/* Long reading section near the bottom */
+.cv-home .reading{padding:70px 0 80px;border-top:1px solid var(--line)}
+.cv-home .reading .rg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.cv-home .reading h2{position:sticky;top:90px}
+.cv-home .reading .rtx p{font-size:17px;line-height:1.75;color:#3c4257;max-width:64ch}
+.cv-home .reading .rtx p+p{margin-top:18px}
+.cv-home .reading .rtx a{color:var(--blue);font-weight:700;text-decoration:underline}
+@media(max-width:860px){.cv-home .reading .rg{grid-template-columns:minmax(0,1fr);gap:20px}.cv-home .reading h2{position:static}}

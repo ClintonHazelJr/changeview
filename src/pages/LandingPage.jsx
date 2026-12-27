@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { hasAuthRedirectParams } from '../lib/authUrls';
 import { SiteNav, SiteFooter } from '../components/landing/SiteChrome';
+import { HOME_READING } from '../../shared/homeReading.js';
 import './home.css';
 
 const PAGE_TITLE = 'Change Management Services and Software | ChangeView';
@@ -332,6 +333,14 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
+
+      <section className="reading" id="change-management" aria-labelledby="reading-h"><div className="w rg">
+        <h2 id="reading-h" className="rv">{HOME_READING.heading}</h2>
+        <div className="rtx">
+          {HOME_READING.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+          <p><Link to="/contact?type=sprint">Book an impact sprint</Link> or <Link to="/blog">read our change management guides</Link>.</p>
+        </div>
+      </div></section>
 
       <SiteFooter />
       <div className="w" style={{ fontSize: 11, color: 'var(--muted)', paddingBottom: 30 }}>Photos: Unsplash (wocintechchat)</div>
