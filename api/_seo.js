@@ -10,15 +10,22 @@ export const STATIC_PAGES = {
   '/': {
     title: 'Change Management Services and Software | ChangeView',
     description:
-      'A change lead in your business and every change program in one live view. Impact sprints, program delivery and portfolio change management.',
-    h1: "Go-live day. Everyone's ready. Nobody's burnt out.",
+      'Running several changes at once? An Impact Sprint shows which teams are ready and which are overloaded. No integration, no IT review. See your team heat map in 5 days.',
+    h1: 'So much is changing. Are your people ready?',
     body:
-      'ChangeView is a change management service backed by its own platform. A change lead works inside your business while every program, impact, stakeholder and readiness score sits in one live view, so several changes can land at once without burning people out.',
+      'ChangeView runs fixed-fee Impact Sprints for businesses with several changes landing on the same people. No integration, no IT review. Send us what you already have and see your team heat map in 5 days, then get a clear plan for what to move, share out or support.',
     links: [
       ['/blog', 'Change management guides and templates'],
       ['/about', 'About ChangeView'],
-      ['/contact', 'Book an impact sprint'],
+      ['/sprint', 'Book an Impact Sprint'],
     ],
+  },
+  '/sprint': {
+    title: 'Book an Impact Sprint | ChangeView',
+    description: 'No integration, no IT review. Send us what you already have and see your team heat map in 5 days. Fixed-price proposal within 48 hours of a short call.',
+    h1: 'Book your Impact Sprint',
+    body: 'Tell us what you are changing. We reply within 2 business days to book a 30 minute scoping call, then send a fixed-price proposal.',
+    links: [['/', 'Home']],
   },
   '/about': {
     title: 'About ChangeView | Change Management Services and Software',

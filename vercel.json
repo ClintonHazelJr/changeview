@@ -105,6 +105,10 @@
       "destination": "/api/seo-page?route=static&path=/contact"
     },
     {
+      "source": "/sprint",
+      "destination": "/api/seo-page?route=static&path=/sprint"
+    },
+    {
       "source": "/guide",
       "destination": "/api/seo-page?route=static&path=/guide"
     },

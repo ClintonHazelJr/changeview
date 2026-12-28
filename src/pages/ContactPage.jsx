@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Navigate, useSearchParams } from 'react-router-dom';
 import SiteShell from '../components/landing/SiteShell';
 
 const HELP_TYPES = [
@@ -63,6 +63,9 @@ export default function ContactPage() {
     window.location.href = `mailto:hello@changeview.app?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     setSent(true);
   };
+
+  // Sprint requests have their own sign-up page that saves the request.
+  if (params.get('type') === 'sprint') return <Navigate to="/sprint" replace />;
 
   return (
     <SiteShell title="Book an Impact Sprint | ChangeView">

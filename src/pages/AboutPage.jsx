@@ -25,7 +25,7 @@ That's why ChangeView now comes with a change lead. We work inside your business
 
 Independent consultants and in-house change teams can still use the ChangeView platform on its own, with a 1-week free trial. And experienced change managers can deliver ChangeView programs with us as delivery partners.
 
-[Book an impact sprint](/contact?type=sprint) or [become a delivery partner](/contact?type=partner).`;
+[Book an impact sprint](/sprint) or [become a delivery partner](/contact?type=partner).`;
 
 export default function AboutPage() {
   return (
