@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import Mark from './Mark';
+import { OPEN_NOTICE } from './VisitorNotice';
 
 /** Shared nav and footer for the home page and every marketing page. */
 export function SiteNav() {
@@ -39,6 +40,7 @@ export function SiteFooter() {
           <Link to="/contact">Contact</Link>
           <Link to="/privacy">Privacy</Link>
           <Link to="/terms">Terms</Link>
+          <button type="button" className="footbtn" onClick={() => window.dispatchEvent(new Event(OPEN_NOTICE))}>Visitor tracking</button>
         </div>
       </div>
     </div>

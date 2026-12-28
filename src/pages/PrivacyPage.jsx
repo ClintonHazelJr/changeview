@@ -49,6 +49,7 @@ We use the following third-party services to operate ChangeView, and may share e
 - **Stripe**: payment processing
 - **Resend**: transactional email delivery
 - **Vercel**: application hosting, and counting visits to our public web pages
+- **Apollo.io**: shows us which companies visit our public website (see Section 7)
 - **Anthropic**: AI-generated communications drafting (the AI Comms Generator feature)
 
 ## 5. Data security
@@ -62,6 +63,10 @@ We retain your information for as long as your account is active, plus a limited
 ## 7. Cookies
 
 We use cookies and similar technologies necessary for authentication and basic Service functionality. We do not use cookies for third-party advertising.
+
+**Visitor tracking by Apollo.io.** On our public website we use Apollo.io, a sales tool based in the United States, to see which companies visit and which pages they look at, so we can follow up with them about our services. Apollo may set a cookie, store an anonymous ID in your browser, and use details such as your IP address to work out which company you are visiting from. Apollo handles this information under its own [privacy policy](https://www.apollo.io/privacy-policy). It does not load on our sign-in pages or inside your account.
+
+You can say no when you first visit, or change your mind at any time with the "Visitor tracking" link at the bottom of our website. If you are in the UK or Europe, it does not load unless you say yes.
 
 We count visits to our public pages with Vercel Web Analytics. It does not use cookies. It records the page, the site you came from, your approximate location, and your device and browser type. It does not identify you, and it is not used on the pages inside your account.
 

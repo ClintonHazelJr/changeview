@@ -1,0 +1,9 @@
+.cv-vn{position:fixed;left:16px;bottom:16px;z-index:60;width:min(380px,calc(100vw - 32px));box-sizing:border-box;background:#fffdfa;color:#1a2240;border:1px solid #e9e1d6;border-radius:16px;box-shadow:0 12px 34px rgba(26,34,64,.18);padding:16px 18px;font:15px/1.5 Arial,Helvetica,sans-serif}
+.cv-vn p{margin:0 0 12px}
+.cv-vn a{color:#2f45b5;text-decoration:underline}
+.cv-vn div{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cv-vn button{min-height:44px;border-radius:99px;border:1.5px solid #1a2240;background:#fff;color:#1a2240;font:700 15px Arial,Helvetica,sans-serif;cursor:pointer}
+.cv-vn button:hover{background:#dce6fb}
+.cv-vn button:focus-visible{outline:3px solid #2f45b5;outline-offset:2px}
+.cv-home .sitefoot .footbtn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.cv-home .sitefoot .footbtn:hover{text-decoration:underline}

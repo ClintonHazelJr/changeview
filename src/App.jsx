@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
+import VisitorNotice from './components/landing/VisitorNotice';
 import LandingPage from './pages/LandingPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
@@ -40,6 +41,7 @@ export default function App() {
         <Route path="/app/*" element={<AppPage />} />
         <Route path="/s/:token" element={<SharedStatusPage />} />
       </Routes>
+      <VisitorNotice />
     </AuthProvider>
   );
 }
