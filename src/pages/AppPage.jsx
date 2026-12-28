@@ -25,6 +25,7 @@ import UpgradePrompt from '../components/ui/UpgradePrompt';
 import BillingGate from '../components/ui/BillingGate';
 import OnboardingTour from '../components/onboarding/OnboardingTour';
 import IntegrationsPanel from '../components/integrations/IntegrationsPanel';
+import IntakePage from '../components/intake/IntakePage';
 
 function AppShell() {
   const { profile, session } = useAuth();
@@ -254,6 +255,8 @@ function AppShell() {
         }}
       />
     );
+  } else if (section === 'intake') {
+    body = <IntakePage />;
   } else if (section === 'requirements') body = <RequirementsPanel />;
   else if (section === 'tasks') {
     body = featuresUnlocked

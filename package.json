@@ -10,6 +10,7 @@
     "reset-except": "node scripts/reset-except.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@supabase/supabase-js": "^2.49.1",
     "html2canvas": "^1.4.1",
     "jspdf": "^4.2.1",

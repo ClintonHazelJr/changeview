@@ -1,6 +1,6 @@
 import {
   LayoutDashboard, Grid3X3, Layers, LayoutGrid, ClipboardList,
-  CalendarRange, BarChart3, Settings, Users, CheckSquare, Plug, Megaphone,
+  CalendarRange, BarChart3, Settings, Users, CheckSquare, Plug, Megaphone, Inbox,
 } from 'lucide-react';
 import { useWorkspace } from '../../contexts/WorkspaceContext';
 import { useAuth } from '../../contexts/AuthContext';
@@ -15,6 +15,7 @@ const TOP = [
 const WORK = [
   { key: 'program', label: 'Manage programs', icon: Layers },
   { key: 'initiatives', label: 'Initiatives', icon: LayoutGrid },
+  { key: 'intake', label: 'Data intake', icon: Inbox },
   { key: 'requirements', label: 'Requirements', icon: ClipboardList },
   { key: 'tasks', label: 'Tasks', icon: CheckSquare, paid: true },
   { key: 'schedule', label: 'Schedule', icon: CalendarRange, paid: true },
