@@ -7,12 +7,7 @@ import './home.css';
 
 const SPRINT = '/sprint';
 
-/* Hero line options. The preview shows another with ?hero=2 or ?hero=3. */
-const HERO_LINES = [
-  'So much is changing. Are your people ready?',
-  'Six changes at once. How do you know your people are ready?',
-  "Everything's changing at once. See who's ready in 5 days.",
-];
+const CHANGES = ['New finance system', 'Restructure', 'Office move', 'AI tools', 'New CRM', 'Merger', 'Policy update', 'Hybrid work', 'Payroll change', 'New leadership'];
 
 const PAGE_TITLE = 'Change Management Services and Software | ChangeView';
 
@@ -35,8 +30,6 @@ const LOADS = [
 export default function LandingPage() {
   const navigate = useNavigate();
   const root = useRef(null);
-  const heroPick = typeof window !== 'undefined' ? Number(new URLSearchParams(window.location.search).get('hero')) : 0;
-  const heroLine = HERO_LINES[heroPick >= 1 && heroPick <= HERO_LINES.length ? heroPick - 1 : 0];
   const accountDeleted = typeof window !== 'undefined'
     && new URLSearchParams(window.location.search).get('account') === 'deleted';
 
@@ -70,6 +63,16 @@ export default function LandingPage() {
       });
       node.querySelectorAll('.fill').forEach((f, i) => {
         setTimeout(() => { f.style.width = `${f.dataset.w}%`; }, 300 + i * 160);
+      });
+      node.querySelectorAll('[data-count]').forEach((c) => {
+        const to = Number(c.dataset.count);
+        const start = performance.now();
+        const tick = (t) => {
+          const k = Math.min(1, (t - start) / 1200);
+          c.textContent = `${Math.round(to * (1 - (1 - k) ** 3))}%`;
+          if (k < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
       });
     };
     const nodes = el.querySelectorAll('.rv');
@@ -105,7 +108,7 @@ export default function LandingPage() {
         <div className="hand note1">Six changes.<br />Zero burnout.</div>
 
         <div className="w">
-          <h1 className="rv">{heroLine}</h1>
+          <h1 className="rv">So much is changing. Are your people ready?</h1>
           <p className="rv d1">New systems, restructures, moves and AI, all landing on the same people. An Impact Sprint shows who's ready and who's overloaded. No integration, no IT review. Send us what you already have and see your team heat map in 5 days.</p>
           <div className="rv d2">
             <Link className="pill big" to={SPRINT}>Book an Impact Sprint →</Link>
@@ -125,6 +128,16 @@ export default function LandingPage() {
         </div>
       </header>
 
+      <div className="marquee" aria-label="The changes we help with">
+        <div className="mtrack">
+          {[0, 1].map((k) => (
+            <div className="mset" key={k} aria-hidden={k === 1 ? 'true' : undefined}>
+              {CHANGES.map((c) => <span key={c}>{c}</span>)}
+            </div>
+          ))}
+        </div>
+      </div>
+
       <section className="nums" id="numbers"><div className="w">
         <h2 className="rv">You're not the only one running too much at once</h2>
         <p className="sub rv d1">1,000 leaders of big change programs were asked how it's going. Here's what they said, and what we do about it.</p>
@@ -133,7 +146,7 @@ export default function LandingPage() {
           {NUMBERS.map(({ n, color, says, fix }) => (
             <li className="nrow rv" key={n}>
               <div className="nsay">
-                <b>{n}%</b>
+                <b data-count={n}>0%</b>
                 <div><p>{says}</p><div className="ntr"><div className="fill" data-w={n} style={{ background: color }}></div></div></div>
               </div>
               <p className="nfix">{fix}</p>
@@ -155,13 +168,54 @@ export default function LandingPage() {
           <div className="step rv d2"><div className="ic">👂</div><h4>We talk to your people</h4><p>The leaders driving each change and the teams living it.</p></div>
           <div className="step rv d3"><div className="ic">🧭</div><h4>You get a clear plan</h4><p>What to move, what to share out and what's next. You keep the reports.</p></div>
         </div>
-        <div className="rv" style={{marginTop:'40px'}}>
-          <Link className="pill big" to={SPRINT}>Book an Impact Sprint →</Link>
+      </div></section>
+
+      <div className="w">
+        <div className="row">
+          <div className="txt rv">
+            <h2>A real person, inside your business</h2>
+            <p className="sub">Your change lead runs the sessions, writes the comms and talks to the people who are worried. Software can't do that part.</p>
+            <Link className="pill" to={SPRINT}>Book an Impact Sprint →</Link>
+          </div>
+          <div className="rv d1" style={{position:'relative'}}>
+            <div className="photo"></div>
+            <div className="tagnote float" style={{left:'-14px',bottom:'26px'}}><b>Stakeholder session</b>Finance team · week 1</div>
+            <div className="tagnote float2" style={{right:'-10px',top:'22px',background:'var(--mint)'}}><b>Heat map ready</b>day 5</div>
+          </div>
+        </div>
+      </div>
+
+      <section className="svc" id="options"><div className="w">
+        <h2 className="rv">Three ways to work with us</h2>
+        <p className="sub rv d1" style={{margin:'12px auto 0'}}>Most teams start with a sprint.</p>
+        <div className="tiers">
+          <div className="tier rv" style={{background:'var(--card)'}}>
+            <h3>System only</h3><div className="term">The ChangeView platform</div>
+            <p>For change teams who want to run it themselves.</p>
+            <ul><li>Every change on one timeline</li><li>Change load by team</li><li>Impact and readiness tracking</li><li>Status reports to PDF</li></ul>
+            <div className="tprice">Contact us for pricing</div>
+            <Link className="pill ghost" to="/contact?type=platform">Ask about a licence</Link>
+          </div>
+          <div className="tier pop rv d1" style={{background:'var(--sky)'}}>
+            <span className="badge">Most popular</span>
+            <h3>Impact Sprint</h3><div className="term">1 to 4 weeks · fixed fee</div>
+            <p>No integration, no IT review. Send us what you already have and see your team heat map in 5 days.</p>
+            <ul><li>Data intake from your org chart, project list and status reports</li><li>Stakeholder map</li><li>Impact assessment</li><li>Team heat map</li><li>A clear plan for what's next</li></ul>
+            <Link className="pill" to={SPRINT}>Book an Impact Sprint →</Link>
+          </div>
+          <div className="tier rv d2" style={{background:'var(--card)'}}>
+            <h3>Ongoing change consultant</h3><div className="term">Monthly · per program</div>
+            <p>A change lead runs the people side of your changes, from kick-off to go-live and beyond.</p>
+            <ul><li>Dedicated change lead</li><li>Comms and training</li><li>Resistance management</li><li>Fortnightly status reports</li></ul>
+            <div className="tprice">Contact us for pricing</div>
+            <Link className="pill ghost" to="/contact?type=program">Talk to us</Link>
+          </div>
         </div>
       </div></section>
 
-      <section className="fit" id="who-its-for"><div className="w">
-        <div className="nf yes rv">
+      <section className="fit" id="who-its-for"><div className="w fitrow">
+        <div className="fitph rv" role="img" aria-label="A team working together"></div>
+        <div className="nf yes rv d1">
           <h2>Right for you if</h2>
           <ul>
             <li><b>You're running several changes at once</b> and worried about overload and fatigue.</li>
@@ -186,7 +240,6 @@ export default function LandingPage() {
         <h2>See where your changes collide, in 5 days.</h2>
         <p>Tell us what you're changing. We'll come back with a fixed-price proposal, not a sales pitch.</p>
         <Link className="pill big" to={SPRINT}>Book an Impact Sprint →</Link>
-        <div className="cta-note">Only need the software? <Link to="/contact?type=platform">Ask about a licence</Link></div>
       </section>
 
       <SiteFooter />
