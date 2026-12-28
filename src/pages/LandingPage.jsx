@@ -235,8 +235,8 @@ export default function LandingPage() {
         <div className="tiers">
           <div className="tier rv" style={{background:'var(--sky)'}}>
             <h3>Impact Sprint</h3><div className="term">1 to 4 weeks · fixed fee</div>
-            <p>For a change that's coming and you're not sure how hard it will land.</p>
-            <ul><li>Stakeholder map</li><li>Impact assessment</li><li>Team heat map</li><li>A clear plan for what's next</li></ul>
+            <p>For a change that's coming and you're not sure how hard it will land. No integration, no IT review. Send us what you already have and see your team heat map in 5 days.</p>
+            <ul><li>Data intake from your org chart, project list and status reports</li><li>Stakeholder map</li><li>Impact assessment</li><li>Team heat map</li><li>A clear plan for what's next</li></ul>
             <Link className="pill" to="/contact?type=sprint">Book a sprint</Link>
           </div>
           <div className="tier rv d1" style={{background:'var(--pink)'}}>
@@ -258,7 +258,7 @@ export default function LandingPage() {
         <h2 className="rv">From "we're changing" to "it stuck"</h2>
         <div className="steps">
           <div className="step rv"><div className="ic">👂</div><h4>Listen</h4><p>We meet the people driving each change and the people living it.</p></div>
-          <div className="step rv d1"><div className="ic">🗺️</div><h4>Map</h4><p>Every program, team and impact on one platform in two weeks.</p></div>
+          <div className="step rv d1"><div className="ic">🗺️</div><h4>Map</h4><p>You send the files you already have. We turn them into every program, team and impact on one platform. We never touch your systems.</p></div>
           <div className="step rv d2"><div className="ic">🤝</div><h4>Deliver</h4><p>Comms, training and support, adjusted as readiness moves.</p></div>
           <div className="step rv d3"><div className="ic">🌱</div><h4>Embed</h4><p>We stay until it's how you work, then hand over the record.</p></div>
         </div>
