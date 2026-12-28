@@ -9,13 +9,13 @@ import { programColor } from '../../hooks/usePortfolio';
 
 const TOP = [
   { key: 'dashboard', label: 'Portfolio', icon: LayoutDashboard },
+  { key: 'intake', label: 'Data intake', icon: Inbox },
   { key: 'heatmap', label: 'Team heat map', icon: Grid3X3 },
 ];
 
 const WORK = [
   { key: 'program', label: 'Manage programs', icon: Layers },
   { key: 'initiatives', label: 'Initiatives', icon: LayoutGrid },
-  { key: 'intake', label: 'Data intake', icon: Inbox },
   { key: 'requirements', label: 'Requirements', icon: ClipboardList },
   { key: 'tasks', label: 'Tasks', icon: CheckSquare, paid: true },
   { key: 'schedule', label: 'Schedule', icon: CalendarRange, paid: true },
