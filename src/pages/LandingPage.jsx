@@ -307,6 +307,13 @@ export default function LandingPage() {
         </div>
       </div>
       
+      <section className="reading" id="change-management" aria-labelledby="reading-h"><div className="w rg">
+        <h2 id="reading-h" className="rv">{HOME_READING.heading}</h2>
+        <div className="rtx">
+          {HOME_READING.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+        </div>
+      </div></section>
+
       <section className="final rv" id="talk">
         <span className="dot" style={{width:'22px',height:'22px',background:'var(--red)',left:'8%',top:'30px'}} />
         <span className="dot" style={{width:'34px',height:'34px',background:'#c9dcc4',right:'9%',bottom:'40px'}} />
@@ -333,13 +340,6 @@ export default function LandingPage() {
           </div>
         </div>
       </section>
-
-      <section className="reading" id="change-management" aria-labelledby="reading-h"><div className="w rg">
-        <h2 id="reading-h" className="rv">{HOME_READING.heading}</h2>
-        <div className="rtx">
-          {HOME_READING.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
-        </div>
-      </div></section>
 
       <SiteFooter />
       <div className="w" style={{ fontSize: 11, color: 'var(--muted)', paddingBottom: 30 }}>Photos: Unsplash (wocintechchat)</div>
