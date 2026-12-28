@@ -97,6 +97,14 @@
       "destination": "/api/seo-page?route=static&path=/"
     },
     {
+      "source": "/es",
+      "destination": "/api/seo-page?route=soft&lang=es"
+    },
+    {
+      "source": "/pt",
+      "destination": "/api/seo-page?route=soft&lang=pt"
+    },
+    {
       "source": "/about",
       "destination": "/api/seo-page?route=static&path=/about"
     },

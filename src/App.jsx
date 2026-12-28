@@ -18,12 +18,15 @@ import AuthCallbackPage from './pages/AuthCallbackPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
 import AppPage from './pages/AppPage';
 import SharedStatusPage from './pages/SharedStatusPage';
+import SoftwarePage from './pages/SoftwarePage';
 
 export default function App() {
   return (
     <AuthProvider>
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/es" element={<SoftwarePage locale="es" />} />
+        <Route path="/pt" element={<SoftwarePage locale="pt" />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />

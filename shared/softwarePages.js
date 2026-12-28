@@ -1,0 +1,233 @@
+/**
+ * Spanish (/es) and Portuguese (/pt) test pages. They sell the ChangeView
+ * software only, never the consulting services.
+ * Used by the React page and by the server-rendered shell (api/seo-page.js).
+ */
+export const SOFTWARE_PAGES = {
+  es: {
+    path: '/es',
+    lang: 'es',
+    title: 'Software de gestión del cambio | ChangeView',
+    description:
+      'Todos sus proyectos de cambio en una sola vista: impactos, partes interesadas, comunicaciones, preparación y carga de cambio por equipo. Software para el lado humano del cambio.',
+    nav: { signin: 'Iniciar sesión', cta: 'Solicitar precio' },
+    hero: {
+      hand: 'para quienes hacen que el cambio perdure',
+      h1: 'Todos sus cambios en una sola vista.',
+      p: 'ChangeView es el software para gestionar el lado humano del cambio. Impactos, partes interesadas, comunicaciones y preparación de cada programa, en un solo lugar, para que el nuevo sistema, la reestructuración y la mudanza lleguen bien y se queden.',
+      cta: 'Solicitar precio',
+      ghost: 'Ver cómo funciona',
+    },
+    mock: {
+      org: 'Grupo Acme',
+      items: ['Portafolio', 'Sistema financiero', 'Reestructuración', 'Mudanza de oficina', 'Herramientas de IA', 'Nuevo CRM', 'Nueva política'],
+      hello: 'Buenos días, Sara',
+      sub: 'Así va cada cambio esta semana.',
+      kpis: [
+        ['Programas', '6', '2 necesitan atención'],
+        ['Personas impactadas', '412', 'en 5 equipos'],
+        ['Preparación media', '71%', '8% más este mes'],
+      ],
+    },
+    chipsLabel: 'Para todo tipo de cambio',
+    chips: ['Implementación de sistemas', 'Reestructuraciones', 'Mudanzas de oficina', 'Adopción de IA', 'Fusiones', 'Cambios de política', 'Nuevas formas de trabajo'],
+    rows: [
+      {
+        id: 'gantt',
+        h2: 'Vea todos los cambios a la vez',
+        p: 'La mayoría de las empresas gestiona el cambio proyecto por proyecto. ChangeView pone todos sus programas en una sola línea de tiempo, para que vea dónde chocan antes de que su gente lo sienta.',
+      },
+      {
+        id: 'loads',
+        h2: 'Sepa qué equipos están al límite',
+        p: 'La fatiga del cambio es real. ChangeView mide la carga de cambio de cada equipo, para que pueda mover fechas o repartir el trabajo antes de que se convierta en resistencia.',
+      },
+      {
+        id: 'ready',
+        h2: 'Preparación que se ve de verdad',
+        p: 'Sin esperar el informe del mes. Sus líderes ven la misma vista en vivo que su equipo de cambio, en cada programa.',
+      },
+    ],
+    gantt: {
+      title: 'Portafolio de cambio · 2027',
+      count: '6 programas',
+      lanes: [
+        ['Sistema financiero', 'Finanzas, Ops'],
+        ['Reestructuración', 'Todos los equipos'],
+        ['Mudanza de oficina', 'Todos'],
+        ['Herramientas de IA', 'Ventas, Finanzas'],
+        ['Nuevo CRM', 'Ventas'],
+        ['Nueva política', 'Líderes'],
+      ],
+      note: '↑ 4 cambios llegan a Finanzas en abril',
+    },
+    loads: {
+      title: 'Carga de cambio por equipo',
+      when: 'Este trimestre',
+      teams: [
+        ['Finanzas', 'Sobrecargado · 4 cambios'],
+        ['Operaciones', '3 cambios'],
+        ['Ventas', '3 cambios'],
+        ['Dirección', '2 cambios'],
+      ],
+    },
+    ready: {
+      title: 'Preparación · Sistema financiero',
+      count: '6 de 8',
+      done: ['Evaluación de impacto aprobada', 'Líderes informados', 'Plan de comunicación activo', 'Usuarios clave capacitados', 'Preguntas frecuentes publicadas', 'Plan de resistencia para Ops'],
+      todo: ['Todo el personal capacitado', 'Soporte del primer día asignado'],
+    },
+    featuresH2: 'Todo lo que necesita para gestionar el cambio',
+    features: [
+      ['Evaluación de impacto', 'Cada programa, equipo por equipo, para que nadie se lleve una sorpresa en la sexta semana.'],
+      ['Mapa de calor', 'Vea qué departamentos cargan tres o cuatro cambios a la vez.'],
+      ['Calendario de comunicaciones', 'Un solo calendario para todos los programas, con borradores escritos con IA.'],
+      ['Preparación y capacitación', 'Seguimiento por programa, para ver los vacíos mientras aún hay tiempo.'],
+      ['Informes en PDF', 'Estado del cambio, impacto, preparación, cronograma y más, listos para la dirección.'],
+      ['Enlaces para compartir', 'Comparta el estado de un programa con un enlace, sin dar acceso a todo.'],
+    ],
+    licence: {
+      h2: 'Una licencia para todo su equipo',
+      sub: 'Espacios de trabajo ilimitados y todos los informes. El precio depende del tamaño de su equipo.',
+      name: 'Licencia ChangeView',
+      price: 'Pida su precio',
+      p: 'Funciona junto a las herramientas que ya usa. Cancele cuando quiera desde su página de facturación.',
+    },
+    faqH2: 'Preguntas frecuentes',
+    faq: [
+      ['¿Necesito contratar consultoría?', 'No. ChangeView es un software que su equipo usa por su cuenta.'],
+      ['¿La aplicación está en español?', 'Por ahora la aplicación está en inglés. Esta página es en español para que conozca el producto.'],
+      ['¿Cuánto cuesta?', 'Depende de cuántas personas lo usen. Escríbanos y le enviamos el precio.'],
+    ],
+    form: {
+      hand: 'cuando usted quiera',
+      h2: 'Pida el precio para su equipo',
+      p: 'Cuéntenos un poco sobre su equipo y le respondemos por correo.',
+      name: 'Nombre',
+      email: 'Correo de trabajo',
+      company: 'Empresa',
+      size: 'Personas que usarían ChangeView',
+      sizes: ['1 a 10', '11 a 25', 'Más de 25'],
+      message: 'Mensaje (opcional)',
+      submit: 'Enviar',
+      sent: 'Se abrió su correo con el mensaje listo. Envíelo y le responderemos pronto.',
+      subject: 'Precio de la licencia ChangeView',
+    },
+    footer: { privacy: 'Privacidad (en inglés)', terms: 'Términos (en inglés)', english: 'English' },
+    seoBody:
+      'ChangeView es un software de gestión del cambio. Reúne todos sus programas de cambio en una sola vista en vivo: evaluación de impacto, mapa de calor de carga de cambio por equipo, calendario de comunicaciones, seguimiento de preparación e informes de estado en PDF.',
+  },
+  pt: {
+    path: '/pt',
+    lang: 'pt-BR',
+    title: 'Software de gestão de mudanças | ChangeView',
+    description:
+      'Todas as suas mudanças em uma só tela: impactos, partes interessadas, comunicação, prontidão e carga de mudança por equipe. Software para o lado humano da mudança.',
+    nav: { signin: 'Entrar', cta: 'Pedir orçamento' },
+    hero: {
+      hand: 'para quem faz a mudança ficar',
+      h1: 'Todas as suas mudanças em uma só tela.',
+      p: 'O ChangeView é o software para gerir o lado humano da mudança. Impactos, partes interessadas, comunicação e prontidão de cada programa, em um só lugar, para que o novo sistema, a reestruturação e a mudança de escritório deem certo e permaneçam.',
+      cta: 'Pedir orçamento',
+      ghost: 'Ver como funciona',
+    },
+    mock: {
+      org: 'Grupo Acme',
+      items: ['Portfólio', 'Sistema financeiro', 'Reestruturação', 'Mudança de escritório', 'Ferramentas de IA', 'Novo CRM', 'Nova política'],
+      hello: 'Bom dia, Sara',
+      sub: 'Veja como está cada mudança nesta semana.',
+      kpis: [
+        ['Programas', '6', '2 precisam de atenção'],
+        ['Pessoas impactadas', '412', 'em 5 equipes'],
+        ['Prontidão média', '71%', '8% a mais neste mês'],
+      ],
+    },
+    chipsLabel: 'Para todo tipo de mudança',
+    chips: ['Implantação de sistemas', 'Reestruturações', 'Mudanças de escritório', 'Adoção de IA', 'Fusões', 'Mudanças de política', 'Novas formas de trabalhar'],
+    rows: [
+      {
+        id: 'gantt',
+        h2: 'Veja todas as mudanças de uma vez',
+        p: 'A maioria das empresas gerencia a mudança projeto por projeto. O ChangeView coloca todos os seus programas em uma só linha do tempo, para você ver onde eles se chocam antes que as pessoas sintam.',
+      },
+      {
+        id: 'loads',
+        h2: 'Saiba quais equipes estão no limite',
+        p: 'A fadiga de mudança é real. O ChangeView mede a carga de mudança de cada equipe, para você mudar datas ou dividir o trabalho antes que vire resistência.',
+      },
+      {
+        id: 'ready',
+        h2: 'Prontidão que dá para ver',
+        p: 'Nada de esperar o relatório do mês. Seus líderes veem a mesma tela ao vivo que a sua equipe de mudança, em cada programa.',
+      },
+    ],
+    gantt: {
+      title: 'Portfólio de mudanças · 2027',
+      count: '6 programas',
+      lanes: [
+        ['Sistema financeiro', 'Finanças, Ops'],
+        ['Reestruturação', 'Todas as equipes'],
+        ['Mudança de escritório', 'Todos'],
+        ['Ferramentas de IA', 'Vendas, Finanças'],
+        ['Novo CRM', 'Vendas'],
+        ['Nova política', 'Líderes'],
+      ],
+      note: '↑ 4 mudanças chegam a Finanças em abril',
+    },
+    loads: {
+      title: 'Carga de mudança por equipe',
+      when: 'Este trimestre',
+      teams: [
+        ['Finanças', 'Sobrecarregada · 4 mudanças'],
+        ['Operações', '3 mudanças'],
+        ['Vendas', '3 mudanças'],
+        ['Liderança', '2 mudanças'],
+      ],
+    },
+    ready: {
+      title: 'Prontidão · Sistema financeiro',
+      count: '6 de 8',
+      done: ['Avaliação de impacto aprovada', 'Líderes informados', 'Plano de comunicação no ar', 'Usuários-chave treinados', 'Perguntas frequentes publicadas', 'Plano de resistência para Ops'],
+      todo: ['Toda a equipe treinada', 'Suporte do primeiro dia escalado'],
+    },
+    featuresH2: 'Tudo o que você precisa para gerir a mudança',
+    features: [
+      ['Avaliação de impacto', 'Cada programa, equipe por equipe, para ninguém ser pego de surpresa na sexta semana.'],
+      ['Mapa de calor', 'Veja quais áreas carregam três ou quatro mudanças ao mesmo tempo.'],
+      ['Calendário de comunicação', 'Um só calendário para todos os programas, com rascunhos escritos por IA.'],
+      ['Prontidão e treinamento', 'Acompanhamento por programa, para ver as lacunas enquanto ainda há tempo.'],
+      ['Relatórios em PDF', 'Status da mudança, impacto, prontidão, cronograma e mais, prontos para a diretoria.'],
+      ['Links para compartilhar', 'Compartilhe o status de um programa com um link, sem dar acesso a tudo.'],
+    ],
+    licence: {
+      h2: 'Uma licença para toda a sua equipe',
+      sub: 'Espaços de trabalho ilimitados e todos os relatórios. O preço depende do tamanho da sua equipe.',
+      name: 'Licença ChangeView',
+      price: 'Peça seu orçamento',
+      p: 'Funciona junto com as ferramentas que você já usa. Cancele quando quiser pela sua página de cobrança.',
+    },
+    faqH2: 'Perguntas frequentes',
+    faq: [
+      ['Preciso contratar consultoria?', 'Não. O ChangeView é um software que a sua equipe usa por conta própria.'],
+      ['O aplicativo está em português?', 'Por enquanto o aplicativo está em inglês. Esta página está em português para você conhecer o produto.'],
+      ['Quanto custa?', 'Depende de quantas pessoas vão usar. Escreva para nós e enviamos o orçamento.'],
+    ],
+    form: {
+      hand: 'quando você quiser',
+      h2: 'Peça o orçamento para a sua equipe',
+      p: 'Conte um pouco sobre a sua equipe e respondemos por e-mail.',
+      name: 'Nome',
+      email: 'E-mail de trabalho',
+      company: 'Empresa',
+      size: 'Pessoas que usariam o ChangeView',
+      sizes: ['1 a 10', '11 a 25', 'Mais de 25'],
+      message: 'Mensagem (opcional)',
+      submit: 'Enviar',
+      sent: 'Seu e-mail abriu com a mensagem pronta. Envie e responderemos em breve.',
+      subject: 'Orçamento da licença ChangeView',
+    },
+    footer: { privacy: 'Privacidade (em inglês)', terms: 'Termos (em inglês)', english: 'English' },
+    seoBody:
+      'O ChangeView é um software de gestão de mudanças. Reúne todos os seus programas de mudança em uma só tela ao vivo: avaliação de impacto, mapa de calor da carga de mudança por equipe, calendário de comunicação, acompanhamento de prontidão e relatórios de status em PDF.',
+  },
+};
