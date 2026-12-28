@@ -13,3 +13,4 @@
 .cv-soft .soft-form button{justify-content:center;border:0;cursor:pointer}
 .cv-soft .soft-sent{font-weight:600;color:var(--navy)}
 @media(max-width:620px){.cv-soft .soft-form{grid-template-columns:1fr}}
+.cv-soft .hero .note2{white-space:pre-line}

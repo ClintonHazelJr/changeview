@@ -12,7 +12,7 @@ export const SOFTWARE_PAGES = {
       'Todos sus proyectos de cambio en una sola vista: impactos, partes interesadas, comunicaciones, preparación y carga de cambio por equipo. Software para el lado humano del cambio.',
     nav: { signin: 'Iniciar sesión', cta: 'Solicitar precio' },
     hero: {
-      hand: 'para quienes hacen que el cambio perdure',
+      hand: 'para quienes hacen\nque el cambio perdure',
       h1: 'Todos sus cambios en una sola vista.',
       p: 'ChangeView es el software para gestionar el lado humano del cambio. Impactos, partes interesadas, comunicaciones y preparación de cada programa, en un solo lugar, para que el nuevo sistema, la reestructuración y la mudanza lleguen bien y se queden.',
       cta: 'Solicitar precio',
@@ -125,7 +125,7 @@ export const SOFTWARE_PAGES = {
       'Todas as suas mudanças em uma só tela: impactos, partes interessadas, comunicação, prontidão e carga de mudança por equipe. Software para o lado humano da mudança.',
     nav: { signin: 'Entrar', cta: 'Pedir orçamento' },
     hero: {
-      hand: 'para quem faz a mudança ficar',
+      hand: 'para quem faz\na mudança ficar',
       h1: 'Todas as suas mudanças em uma só tela.',
       p: 'O ChangeView é o software para gerir o lado humano da mudança. Impactos, partes interessadas, comunicação e prontidão de cada programa, em um só lugar, para que o novo sistema, a reestruturação e a mudança de escritório deem certo e permaneçam.',
       cta: 'Pedir orçamento',
