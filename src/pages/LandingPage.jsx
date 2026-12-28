@@ -68,7 +68,7 @@ export default function LandingPage() {
         const to = Number(c.dataset.count);
         const start = performance.now();
         const tick = (t) => {
-          const k = Math.min(1, (t - start) / 1200);
+          const k = Math.min(1, Math.max(0, (t - start) / 1200));
           c.textContent = `${Math.round(to * (1 - (1 - k) ** 3))}%`;
           if (k < 1) requestAnimationFrame(tick);
         };
