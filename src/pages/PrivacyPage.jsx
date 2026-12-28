@@ -3,7 +3,7 @@ import MarkdownBody from '../components/landing/MarkdownBody';
 
 const PRIVACY_MD = `# Privacy Policy
 
-**Last updated: December 16, 2026**
+**Last updated: December 29, 2026**
 
 This Privacy Policy explains how ChangeView ("we," "us," "our") collects, uses, and protects information when you use our website and application (the "Service") or work with us on a change management engagement.
 
@@ -48,7 +48,7 @@ We use the following third-party services to operate ChangeView, and may share e
 - **Supabase**: database hosting and authentication
 - **Stripe**: payment processing
 - **Resend**: transactional email delivery
-- **Vercel**: application hosting
+- **Vercel**: application hosting, and counting visits to our public web pages
 - **Anthropic**: AI-generated communications drafting (the AI Comms Generator feature)
 
 ## 5. Data security
@@ -62,6 +62,8 @@ We retain your information for as long as your account is active, plus a limited
 ## 7. Cookies
 
 We use cookies and similar technologies necessary for authentication and basic Service functionality. We do not use cookies for third-party advertising.
+
+We count visits to our public pages with Vercel Web Analytics. It does not use cookies. It records the page, the site you came from, your approximate location, and your device and browser type. It does not identify you, and it is not used on the pages inside your account.
 
 ## 8. Your rights
 
