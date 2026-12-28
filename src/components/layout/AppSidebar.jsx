@@ -9,7 +9,6 @@ import { programColor } from '../../hooks/usePortfolio';
 
 const TOP = [
   { key: 'dashboard', label: 'Portfolio', icon: LayoutDashboard },
-  { key: 'intake', label: 'Data intake', icon: Inbox },
   { key: 'heatmap', label: 'Team heat map', icon: Grid3X3 },
 ];
 
@@ -102,6 +101,7 @@ export default function AppSidebar({ section, setSection, programId, onOpenProgr
             onClick={() => setSection('users')}
           />
           <NavItem item={{ label: 'Integrations', icon: Plug }} active={section === 'integrations'} onClick={() => setSection('integrations')} />
+          <NavItem item={{ label: 'Data intake', icon: Inbox }} active={section === 'intake'} onClick={() => setSection('intake')} />
           <NavItem item={{ label: 'Settings', icon: Settings }} active={section === 'settings'} onClick={() => setSection('settings')} tour="nav-settings" />
         </div>
       </aside>
@@ -113,7 +113,7 @@ export default function AppSidebar({ section, setSection, programId, onOpenProgr
 export function MobileNav({ section, setSection }) {
   return (
     <nav className="cv-mnav" aria-label="App sections">
-      {[...TOP, ...WORK, { key: 'settings', label: 'Settings' }].map((item) => (
+      {[...TOP, ...WORK, { key: 'intake', label: 'Data intake' }, { key: 'settings', label: 'Settings' }].map((item) => (
         <button key={item.key} type="button" className={section === item.key ? 'on' : ''} onClick={() => setSection(item.key)}>
           {item.label}
         </button>
