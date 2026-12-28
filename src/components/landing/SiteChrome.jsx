@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom';
 import Mark from './Mark';
 import { OPEN_NOTICE } from './VisitorNotice';
+import LangPicker from './LangPicker';
 
 /** Shared nav and footer for the home page and every marketing page. */
 export function SiteNav() {
@@ -20,6 +21,7 @@ export function SiteNav() {
           <a href={section('#services')}>Services</a>
           <a href={section('#partners')}>Partners</a>
           <Link className={on('/blog')} to="/blog">Resources</Link>
+          {onHome && <LangPicker current="en" />}
           <Link className="signin" to="/login">Sign in</Link>
           <Link className="pill" to="/contact?type=sprint" style={{ padding: '10px 18px', fontSize: 14 }}>Talk to us</Link>
         </div>

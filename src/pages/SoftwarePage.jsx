@@ -4,6 +4,7 @@ import Mark from '../components/landing/Mark';
 import { SOFTWARE_PAGES } from '../../shared/softwarePages.js';
 import './home.css';
 import './software.css';
+import LangPicker from '../components/landing/LangPicker';
 
 const LANE_STYLES = [
   { l: 0, w: 58, bg: 'var(--sky)', c: 'var(--navy)' },
@@ -137,11 +138,7 @@ export default function SoftwarePage({ locale }) {
             <span><b>Change</b>View</span>
           </Link>
           <div className="hlinks links">
-            <span className="langs">
-              <Link to="/" hrefLang="en">EN</Link>
-              <Link to="/es" hrefLang="es" className={locale === 'es' ? 'on' : undefined}>ES</Link>
-              <Link to="/pt" hrefLang="pt-BR" className={locale === 'pt' ? 'on' : undefined}>PT</Link>
-            </span>
+            <LangPicker current={locale} />
             <Link className="signin" to="/login">{t.nav.signin}</Link>
             <a className="pill" href="#precio" style={{ padding: '10px 18px', fontSize: 14 }}>{t.nav.cta}</a>
           </div>
