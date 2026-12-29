@@ -7,7 +7,6 @@ import './home.css';
 
 const SPRINT = '/sprint';
 
-const CHANGES = ['New finance system', 'Restructure', 'Office move', 'AI tools', 'New CRM', 'Merger', 'Policy update', 'Hybrid work', 'Payroll change', 'New leadership'];
 
 const PAGE_TITLE = 'Change Management Services and Software | ChangeView';
 
@@ -127,16 +126,6 @@ export default function LandingPage() {
           </div>
         </div>
       </header>
-
-      <div className="marquee" aria-label="The changes we help with">
-        <div className="mtrack">
-          {[0, 1].map((k) => (
-            <div className="mset" key={k} aria-hidden={k === 1 ? 'true' : undefined}>
-              {CHANGES.map((c) => <span key={c}>{c}</span>)}
-            </div>
-          ))}
-        </div>
-      </div>
 
       <section className="nums" id="numbers"><div className="w">
         <h2 className="rv">You're not the only one running too much at once</h2>
