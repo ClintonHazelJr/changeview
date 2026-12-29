@@ -196,7 +196,7 @@ export async function loadTemplate(req) {
 
 /** Replace title, add meta/canonical/OG/JSON-LD, and put readable content in #root. */
 export function injectPage(template, page) {
-  const { title, description, path, image, type = 'website', ld = [], bodyHtml = '' } = page;
+  const { title, description, path, image, type = 'website', ld = [], bodyHtml = '', lang, alternates = [] } = page;
   const canonical = `${SITE_URL}${path === '/' ? '/' : path}`;
   const tags = [
     `<title>${esc(title)}</title>`,
@@ -212,6 +212,7 @@ export function injectPage(template, page) {
     `<meta name="twitter:title" content="${esc(title)}" />`,
     `<meta name="twitter:description" content="${esc(description)}" />`,
     `<meta name="twitter:image" content="${esc(image || DEFAULT_IMAGE)}" />`,
+    ...alternates.map(([hl, href]) => `<link rel="alternate" hreflang="${esc(hl)}" href="${esc(`${SITE_URL}${href}`)}" />`),
     ...ld.map(jsonLd),
   ].join('\n    ');
 
@@ -221,5 +222,6 @@ export function injectPage(template, page) {
     .replace(/<link\s+rel="canonical"[^>]*>/gi, '');
   html = html.replace(/<\/head>/i, `    ${tags}\n  </head>`);
   html = html.replace(/<div id="root"><\/div>/i, `<div id="root">${bodyHtml}</div>`);
+  if (lang) html = html.replace(/<html lang="[^"]*"/i, `<html lang="${esc(lang)}"`);
   return html;
 }

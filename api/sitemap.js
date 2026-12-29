@@ -3,6 +3,7 @@ import { SITE_URL, STATIC_PAGES, esc } from './_seo.js';
 
 export default async function handler(req, res) {
   const urls = Object.keys(STATIC_PAGES).map((p) => ({ loc: `${SITE_URL}${p === '/' ? '/' : p}` }));
+  urls.push({ loc: `${SITE_URL}/es` }, { loc: `${SITE_URL}/pt` });
   const admin = adminClient();
   if (admin) {
     const { data } = await admin

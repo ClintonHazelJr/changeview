@@ -13,6 +13,9 @@ import {
   injectPage,
 } from './_seo.js';
 import { HOME_READING } from '../shared/homeReading.js';
+import { SOFTWARE_PAGES } from '../shared/softwarePages.js';
+
+const ALTERNATES = [['en', '/'], ['es', '/es'], ['pt-BR', '/pt'], ['x-default', '/']];
 
 function send(res, status, html, cache = 's-maxage=300, stale-while-revalidate=3600') {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
@@ -92,6 +95,15 @@ export default async function handler(req, res) {
       }));
     }
 
+    if (route === 'soft') {
+      const t = SOFTWARE_PAGES[String(req.query?.lang || '')] || SOFTWARE_PAGES.es;
+      const feats = t.features.map(([h, p]) => `<li><b>${esc(h)}</b>. ${esc(p)}</li>`).join('');
+      const bodyHtml = `<main lang="${esc(t.lang)}"><h1>${esc(t.hero.h1)}</h1><p>${esc(t.hero.p)}</p><h2>${esc(t.featuresH2)}</h2><ul>${feats}</ul><p>${esc(t.seoBody)}</p></main>`;
+      return send(res, 200, injectPage(template, {
+        title: t.title, description: t.description, path: t.path, lang: t.lang, alternates: ALTERNATES, ld: [softwareLd()], bodyHtml,
+      }));
+    }
+
     if (route === 'blog') {
       const page = STATIC_PAGES['/blog'];
       const admin = adminClient();
@@ -118,7 +130,7 @@ export default async function handler(req, res) {
       : '';
     const bodyHtml = `<main><h1>${esc(page.h1)}</h1>${page.body ? `<p>${esc(page.body)}</p>` : ''}${links ? `<ul>${links}</ul>` : ''}${reading}</main>`;
     const ld = path === '/' ? [organizationLd(), softwareLd()] : [];
-    return send(res, 200, injectPage(template, { ...page, path, ld, bodyHtml }));
+    return send(res, 200, injectPage(template, { ...page, path, ld, bodyHtml, alternates: path === '/' ? ALTERNATES : [] }));
   } catch (err) {
     console.error('[seo-page] failed', err?.message);
     return send(res, 200, template, 'no-store');

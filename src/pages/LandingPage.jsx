@@ -4,6 +4,7 @@ import { hasAuthRedirectParams } from '../lib/authUrls';
 import { SiteNav, SiteFooter } from '../components/landing/SiteChrome';
 import { HOME_READING } from '../../shared/homeReading.js';
 import './home.css';
+import { savedLang, browserLangPage } from '../components/landing/LangPicker';
 
 const SPRINT = '/sprint';
 
@@ -35,6 +36,14 @@ export default function LandingPage() {
   useEffect(() => {
     if (!hasAuthRedirectParams()) return;
     navigate(`/auth/callback${window.location.search}${window.location.hash}`, { replace: true });
+  }, [navigate]);
+
+  // First visit with a Spanish or Portuguese browser: show that page instead,
+  // unless the visitor already picked a language.
+  useEffect(() => {
+    if (hasAuthRedirectParams() || window.location.search || savedLang()) return;
+    const page = browserLangPage();
+    if (page) navigate(page, { replace: true });
   }, [navigate]);
 
   useEffect(() => {
