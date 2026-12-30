@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { crossLinksHtml } from '../shared/crossLinks.js';
 
 export const SITE_URL = (process.env.SITE_URL || 'https://www.changeview.app').replace(/\/$/, '');
 export const SITE_NAME = 'ChangeView';
@@ -221,7 +222,7 @@ export function injectPage(template, page) {
     .replace(/<meta\s+name="description"[^>]*>/gi, '')
     .replace(/<link\s+rel="canonical"[^>]*>/gi, '');
   html = html.replace(/<\/head>/i, `    ${tags}\n  </head>`);
-  html = html.replace(/<div id="root"><\/div>/i, `<div id="root">${bodyHtml}</div>`);
+  html = html.replace(/<div id="root"><\/div>/i, `<div id="root">${bodyHtml}${bodyHtml ? crossLinksHtml(lang || 'en') : ''}</div>`);
   if (lang) html = html.replace(/<html lang="[^"]*"/i, `<html lang="${esc(lang)}"`);
   return html;
 }

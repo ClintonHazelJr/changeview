@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import Mark from './Mark';
 import { OPEN_NOTICE } from './VisitorNotice';
 import LangPicker from './LangPicker';
+import { crossLinks } from '../../../shared/crossLinks.js';
 
 /** Shared nav and footer for the home page and every marketing page. */
 export function SiteNav() {
@@ -44,6 +45,23 @@ export function SiteFooter() {
           <button type="button" className="footbtn" onClick={() => window.dispatchEvent(new Event(OPEN_NOTICE))}>Visitor tracking</button>
         </div>
       </div>
+      <CrossLinks />
+    </div>
+  );
+}
+
+/** Small row linking to Clinton's other sites. */
+export function CrossLinks({ lang = 'en' }) {
+  const { lead, items } = crossLinks(lang);
+  return (
+    <div className="w xlinks" style={{ display: 'block', marginTop: 10, lineHeight: 1.7 }}>
+      {lead}{' '}
+      {items.map((i, n) => (
+        <span key={i.name}>
+          {n > 0 && ' · '}
+          <a href={i.href} style={{ textDecoration: 'underline' }}>{i.name}</a> ({i.desc})
+        </span>
+      ))}
     </div>
   );
 }

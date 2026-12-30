@@ -5,6 +5,7 @@ import { SOFTWARE_PAGES } from '../../shared/softwarePages.js';
 import './home.css';
 import './software.css';
 import LangPicker from '../components/landing/LangPicker';
+import { CrossLinks } from '../components/landing/SiteChrome';
 
 const LANE_STYLES = [
   { l: 0, w: 58, bg: 'var(--sky)', c: 'var(--navy)' },
@@ -255,6 +256,7 @@ export default function SoftwarePage({ locale }) {
             <Link to="/terms">{t.footer.terms}</Link>
           </div>
         </div>
+        <CrossLinks lang={t.lang} />
       </div>
     </div>
   );
