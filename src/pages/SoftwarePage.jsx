@@ -146,16 +146,35 @@ export default function SoftwarePage({ locale }) {
         </div>
       </nav>
 
-      <header className="hero split bgshot" aria-label="ChangeView Portfolio screen in the background">
+      <header className="hero">
         <div className="w">
-          <div className="htxt">
-            <h1>{t.hero.h1}</h1>
-            <p>{t.hero.p}</p>
-            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
-              <a className="pill" href="#precio">{t.hero.cta} →</a>
-              <a className="pill ghost" href="#ver" style={{ padding: '13px 22px', fontSize: '15px' }}>{t.hero.ghost}</a>
+          <h1 className="rv">{t.hero.h1}</h1>
+          <p className="rv d1">{t.hero.p}</p>
+          <div className="rv d2" style={{ display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' }}>
+            <a className="pill" href="#precio">{t.hero.cta} →</a>
+            <a className="pill ghost" href="#ver" style={{ padding: '13px 22px', fontSize: '15px' }}>{t.hero.ghost}</a>
+          </div>
+          <div className="frame rv d2">
+            <div className="screen">
+              <div className="side">
+                <div style={{ fontWeight: '700', fontSize: '13px', margin: '0 0 12px 8px' }}>{t.mock.org}</div>
+                {t.mock.items.map((x, i) => <div className={i === 0 ? 'it on' : 'it'} key={x}><i style={{ background: SIDE_COLORS[i] }}></i>{x}</div>)}
+              </div>
+              <div className="main">
+                <h3>{t.mock.hello}</h3>
+                <div className="s">{t.mock.sub}</div>
+                <div className="kp">
+                  {t.mock.kpis.map(([a, b, c], i) => <div key={a} style={{ background: KPI_BG[i] }}><span>{a}</span><b>{b}</b><span>{c}</span></div>)}
+                </div>
+                <div className="mini-g">
+                  {t.gantt.lanes.slice(0, 5).map(([name], i) => (
+                    <div className="r" key={name}><span>{name}</span><div className="t"><div className="b" style={{ left: `${LANE_STYLES[i].l}%`, width: `${LANE_STYLES[i].w}%`, background: SIDE_COLORS[i + 1] }}></div></div></div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
+          <div className="base"></div>
         </div>
       </header>
 
