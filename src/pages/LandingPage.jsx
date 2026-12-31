@@ -125,10 +125,13 @@ export default function LandingPage() {
           <div className="step rv d2"><div className="ic"><MessagesSquare size={26} strokeWidth={1.75} aria-hidden="true" /></div><h4>We talk to your people</h4><p>The leaders driving each change and the teams living it.</p></div>
           <div className="step rv d3"><div className="ic"><Compass size={26} strokeWidth={1.75} aria-hidden="true" /></div><h4>You get a clear plan</h4><p>What to move, what to share out and what's next. You keep the reports.</p></div>
         </div>
-        <figure className="appshot rv">
-          <img src="/assets/app-dashboard.webp" width="1060" height="530" loading="lazy" alt="The ChangeView dashboard: programs in planning and delivery, high severity impacts and recently updated initiatives" />
-          <figcaption>The ChangeView platform your team uses during the sprint, and keeps on a licence if you want.</figcaption>
-        </figure>
+        <div className="appshot">
+          <h3>Every change and every team on one screen</h3>
+          <p>See which changes clash, which teams are overloaded and how ready your people are, before go-live.</p>
+          <figure>
+            <img src="/assets/app-portfolio.webp" width="1600" height="753" loading="lazy" alt="The ChangeView Portfolio: programs running, people impacted, average readiness, clashes ahead, a timeline of every program and change load by team" />
+          </figure>
+        </div>
       </div></section>
 
       <div className="w">
