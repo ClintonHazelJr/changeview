@@ -20,14 +20,6 @@ const NUMBERS = [
   { n: 54, color: '#7180d6', says: 'say nobody can pause a change when people are at their limit', fix: 'Leaders get the facts on load and readiness, so they can make the call.' },
 ];
 
-/* Example heat map in the hero: team, bar width, label, colour, overloaded. */
-const LOADS = [
-  ['Finance', 94, 'Overloaded · 4 changes', 'var(--red)', true],
-  ['Operations', 72, '3 changes', '#f2a08a', false],
-  ['Sales', 64, '3 changes', '#f2a08a', false],
-  ['Leadership', 38, '2 changes', 'var(--blue)', false],
-];
-
 export default function LandingPage() {
   const navigate = useNavigate();
   const root = useRef(null);
@@ -72,26 +64,17 @@ export default function LandingPage() {
 
       <SiteNav />
 
-      <header className="hero">
-
+      <header className="hero split">
         <div className="w">
-          <h1 className="rv">So much is changing. Are your people ready?</h1>
-          <p className="rv d1">New systems, restructures, moves and AI, all landing on the same people. An Impact Sprint shows who's ready and who's overloaded. No integration, no IT review. Send us what you already have and see your team heat map in 5 days.</p>
-          <div className="rv d2">
+          <div className="htxt">
+            <h1>So much is changing. Are your people ready?</h1>
+            <p>New systems, restructures, moves and AI, all landing on the same people. An Impact Sprint shows who's ready and who's overloaded. No integration, no IT review. Send us what you already have and see your team heat map in 5 days.</p>
             <Link className="pill big" to={SPRINT}>Book an Impact Sprint →</Link>
             <div className="cta-note">Fixed fee · 1 to 4 weeks · We reply within 2 business days</div>
           </div>
-
-          <div className="card rv d2 hero-map" aria-label="Example team heat map">
-            <h4>Your team heat map · example <span>Day 5</span></h4>
-            {LOADS.map(([team, w, label, color, warn]) => (
-              <div className="load" key={team}>
-                <div className="top"><span>{team}</span><span className={warn ? 'warn' : 'lmuted'}>{label}</span></div>
-                <div className="tr"><div className="fill" style={{ width: `${w}%`, background: color }}></div></div>
-              </div>
-            ))}
-            <div className="hand" style={{color:'var(--red)',fontSize:'22px',marginTop:'6px'}}>↑ 4 changes hit Finance in April</div>
-          </div>
+          <figure className="heroshot">
+            <img src="/assets/app-portfolio.webp" width="1600" height="753" fetchPriority="high" alt="The ChangeView Portfolio: programs running, people impacted, average readiness, clashes ahead, a timeline of every program and change load by team" />
+          </figure>
         </div>
       </header>
 
@@ -124,13 +107,6 @@ export default function LandingPage() {
           <div className="step rv d1"><div className="ic"><MapIcon size={26} strokeWidth={1.75} aria-hidden="true" /></div><h4>Heat map in 5 days</h4><p>Every change, every team and who is carrying too much, on one view.</p></div>
           <div className="step rv d2"><div className="ic"><MessagesSquare size={26} strokeWidth={1.75} aria-hidden="true" /></div><h4>We talk to your people</h4><p>The leaders driving each change and the teams living it.</p></div>
           <div className="step rv d3"><div className="ic"><Compass size={26} strokeWidth={1.75} aria-hidden="true" /></div><h4>You get a clear plan</h4><p>What to move, what to share out and what's next. You keep the reports.</p></div>
-        </div>
-        <div className="appshot">
-          <h3>Every change and every team on one screen</h3>
-          <p>See which changes clash, which teams are overloaded and how ready your people are, before go-live.</p>
-          <figure>
-            <img src="/assets/app-portfolio.webp" width="1600" height="753" loading="lazy" alt="The ChangeView Portfolio: programs running, people impacted, average readiness, clashes ahead, a timeline of every program and change load by team" />
-          </figure>
         </div>
       </div></section>
 
