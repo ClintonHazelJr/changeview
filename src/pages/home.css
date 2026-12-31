@@ -244,3 +244,11 @@
 .cv-home .appshot img{display:block;width:100%;height:auto}
 .cv-home .appshot figcaption{color:var(--muted);font-size:14px;margin-top:10px}
 @media(max-width:440px){.cv-home nav .w{padding:0 16px}.cv-home nav .lpick{display:none}.cv-home .hbrand{font-size:17px;gap:6px}.cv-home .hbrand svg{width:30px!important;height:24px!important}}
+
+/* Calm, still page (31 Dec 2026): everything shows as it is, no motion. */
+.cv-home .rv{opacity:1;transform:none;transition:none}
+.cv-home .bar,.cv-home .fill{transition:none}
+.cv-home .float,.cv-home .float2,.cv-home .hero-map .warn{animation:none}
+.cv-home .hero-map:hover{transform:none;box-shadow:inherit}
+.cv-home .step .ic{color:var(--blue)}
+.cv-home .nhead span:last-child{padding-left:26px}

@@ -147,10 +147,6 @@ export default function SoftwarePage({ locale }) {
       </nav>
 
       <header className="hero">
-        <span className="dot" style={{ width: '14px', height: '14px', background: 'var(--red)', left: '22%', top: '40px' }} />
-        <span className="dot" style={{ width: '26px', height: '26px', background: '#c9dcc4', left: '14%', top: '150px' }} />
-        <span className="dot" style={{ width: '18px', height: '18px', background: 'var(--pink)', right: '20%', top: '140px' }} />
-        <div className="hand note2" style={{ color: 'var(--blue)' }}>{t.hero.hand}</div>
         <div className="w">
           <h1 className="rv">{t.hero.h1}</h1>
           <p className="rv d1">{t.hero.p}</p>
@@ -225,7 +221,6 @@ export default function SoftwarePage({ locale }) {
       </div></section>
 
       <section className="final rv" id="precio">
-        <div className="hand" style={{ fontSize: '26px', color: 'var(--blue)', marginBottom: '10px' }}>{t.form.hand}</div>
         <h2>{t.form.h2}</h2>
         <p>{t.form.p}</p>
         {sent ? (

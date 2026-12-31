@@ -53,7 +53,7 @@
 .cv-site .aside-card{background:var(--card);border-radius:22px;padding:22px;margin-top:16px;font-size:14px;color:#3d4258;line-height:1.6}
 .cv-site .aside-card a{color:#2f45b5;font-weight:700}
 .cv-site .sent{background:var(--mint);border-radius:14px;padding:14px 16px;font-size:14px}
-.cv-site .page-hand{font-family:Caveat,cursive;font-size:26px;color:#2f45b5;font-weight:700;display:block;margin-bottom:6px}
+.cv-site .page-hand{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#2f45b5;font-weight:700;display:block;margin-bottom:8px}
 @media(max-width:860px){.cv-site .contact-grid{grid-template-columns:1fr}.cv-site .sprint-form .two{grid-template-columns:1fr}}
 .cv-landing.cv-site .prose h3{font-size:20px;margin:26px 0 8px;font-weight:700}
 .cv-landing.cv-site .prose h2{font-weight:700}

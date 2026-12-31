@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { FolderOpen, Map as MapIcon, MessagesSquare, Compass } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { hasAuthRedirectParams } from '../lib/authUrls';
 import { SiteNav, SiteFooter } from '../components/landing/SiteChrome';
@@ -60,44 +61,7 @@ export default function LandingPage() {
     return () => { document.title = prev || 'ChangeView'; };
   }, []);
 
-  useEffect(() => {
-    const el = root.current;
-    if (!el) return undefined;
-    const reveal = (node) => {
-      node.classList.add('in');
-      node.querySelectorAll('.bar').forEach((b, i) => {
-        b.style.left = `${b.dataset.l}%`;
-        setTimeout(() => { b.style.width = `${b.dataset.w}%`; }, 300 + i * 130);
-      });
-      node.querySelectorAll('.fill').forEach((f, i) => {
-        setTimeout(() => { f.style.width = `${f.dataset.w}%`; }, 300 + i * 160);
-      });
-      node.querySelectorAll('[data-count]').forEach((c) => {
-        const to = Number(c.dataset.count);
-        const start = performance.now();
-        const tick = (t) => {
-          const k = Math.min(1, Math.max(0, (t - start) / 1200));
-          c.textContent = `${Math.round(to * (1 - (1 - k) ** 3))}%`;
-          if (k < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      });
-    };
-    const nodes = el.querySelectorAll('.rv');
-    if (typeof IntersectionObserver === 'undefined') {
-      nodes.forEach(reveal);
-      return undefined;
-    }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        reveal(e.target);
-        io.unobserve(e.target);
-      });
-    }, { threshold: 0.15 });
-    nodes.forEach((n) => io.observe(n));
-    return () => io.disconnect();
-  }, []);
+  // Sections show as they are, with no fade-ins or count-ups (31 Dec 2026).
 
 
   return (
@@ -109,11 +73,6 @@ export default function LandingPage() {
       <SiteNav />
 
       <header className="hero">
-        <span className="dot" style={{width:'14px',height:'14px',background:'var(--red)',left:'22%',top:'40px'}} />
-        <span className="dot" style={{width:'26px',height:'26px',background:'#c9dcc4',left:'14%',top:'150px'}} />
-        <span className="dot" style={{width:'18px',height:'18px',background:'var(--pink)',right:'20%',top:'140px'}} />
-        <svg className="doodle float" style={{left:'10%',top:'30px'}} width="70" height="60" viewBox="0 0 70 60" fill="none" stroke="#1a2240" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 30 L64 6 L44 54 L32 36 Z"/><path d="M32 36 L64 6"/></svg>
-        <div className="hand note1">Six changes.<br />Zero burnout.</div>
 
         <div className="w">
           <h1 className="rv">So much is changing. Are your people ready?</h1>
@@ -128,7 +87,7 @@ export default function LandingPage() {
             {LOADS.map(([team, w, label, color, warn]) => (
               <div className="load" key={team}>
                 <div className="top"><span>{team}</span><span className={warn ? 'warn' : 'lmuted'}>{label}</span></div>
-                <div className="tr"><div className="fill" data-w={w} style={{ background: color }}></div></div>
+                <div className="tr"><div className="fill" style={{ width: `${w}%`, background: color }}></div></div>
               </div>
             ))}
             <div className="hand" style={{color:'var(--red)',fontSize:'22px',marginTop:'6px'}}>↑ 4 changes hit Finance in April</div>
@@ -139,13 +98,13 @@ export default function LandingPage() {
       <section className="nums" id="numbers"><div className="w">
         <h2 className="rv">You're not the only one running too much at once</h2>
         <p className="sub rv d1">1,000 leaders of big change programs were asked how it's going. Here's what they said, and what we do about it.</p>
-        <div className="nhead" aria-hidden="true"><span>What leaders say</span><span className="hand">What the sprint does</span></div>
+        <div className="nhead" aria-hidden="true"><span>What leaders say</span><span>What the sprint does</span></div>
         <ul className="nlist">
           {NUMBERS.map(({ n, color, says, fix }) => (
             <li className="nrow rv" key={n}>
               <div className="nsay">
-                <b data-count={n}>0%</b>
-                <div><p>{says}</p><div className="ntr"><div className="fill" data-w={n} style={{ background: color }}></div></div></div>
+                <b>{n}%</b>
+                <div><p>{says}</p><div className="ntr"><div className="fill" style={{ width: `${n}%`, background: color }}></div></div></div>
               </div>
               <p className="nfix">{fix}</p>
             </li>
@@ -161,10 +120,10 @@ export default function LandingPage() {
         <h2 className="rv">How an Impact Sprint works</h2>
         <p className="sub rv d1" style={{margin:'12px auto 0'}}>One fixed fee. Your whole team gets the ChangeView platform while it runs.</p>
         <div className="steps">
-          <div className="step rv"><div className="ic">📂</div><h4>You send what you have</h4><p>Org chart, project list, status reports. We never touch your systems.</p></div>
-          <div className="step rv d1"><div className="ic">🗺️</div><h4>Heat map in 5 days</h4><p>Every change, every team and who is carrying too much, on one view.</p></div>
-          <div className="step rv d2"><div className="ic">👂</div><h4>We talk to your people</h4><p>The leaders driving each change and the teams living it.</p></div>
-          <div className="step rv d3"><div className="ic">🧭</div><h4>You get a clear plan</h4><p>What to move, what to share out and what's next. You keep the reports.</p></div>
+          <div className="step rv"><div className="ic"><FolderOpen size={26} strokeWidth={1.75} aria-hidden="true" /></div><h4>You send what you have</h4><p>Org chart, project list, status reports. We never touch your systems.</p></div>
+          <div className="step rv d1"><div className="ic"><MapIcon size={26} strokeWidth={1.75} aria-hidden="true" /></div><h4>Heat map in 5 days</h4><p>Every change, every team and who is carrying too much, on one view.</p></div>
+          <div className="step rv d2"><div className="ic"><MessagesSquare size={26} strokeWidth={1.75} aria-hidden="true" /></div><h4>We talk to your people</h4><p>The leaders driving each change and the teams living it.</p></div>
+          <div className="step rv d3"><div className="ic"><Compass size={26} strokeWidth={1.75} aria-hidden="true" /></div><h4>You get a clear plan</h4><p>What to move, what to share out and what's next. You keep the reports.</p></div>
         </div>
         <figure className="appshot rv">
           <img src="/assets/app-dashboard.webp" width="1060" height="530" loading="lazy" alt="The ChangeView dashboard: programs in planning and delivery, high severity impacts and recently updated initiatives" />
@@ -181,8 +140,8 @@ export default function LandingPage() {
           </div>
           <div className="rv d1" style={{position:'relative'}}>
             <div className="photo"></div>
-            <div className="tagnote float" style={{left:'-14px',bottom:'26px'}}><b>Stakeholder session</b>Finance team · week 1</div>
-            <div className="tagnote float2" style={{right:'-10px',top:'22px',background:'var(--mint)'}}><b>Heat map ready</b>day 5</div>
+            <div className="tagnote" style={{left:'-14px',bottom:'26px'}}><b>Stakeholder session</b>Finance team · week 1</div>
+            <div className="tagnote" style={{right:'-10px',top:'22px',background:'var(--mint)'}}><b>Heat map ready</b>day 5</div>
           </div>
         </div>
       </div>
@@ -235,10 +194,6 @@ export default function LandingPage() {
       </div></section>
 
       <section className="final rv" id="talk">
-        <span className="dot" style={{width:'22px',height:'22px',background:'var(--red)',left:'8%',top:'30px'}} />
-        <span className="dot" style={{width:'34px',height:'34px',background:'#c9dcc4',right:'9%',bottom:'40px'}} />
-        <span className="dot" style={{width:'16px',height:'16px',background:'var(--pink)',right:'18%',top:'40px'}} />
-        <div className="hand" style={{fontSize:'26px',color:'var(--blue)',marginBottom:'10px'}}>ready when you are</div>
         <h2>How many changes are landing on your people this year?</h2>
         <p>If you can't answer that in one look, a sprint can. Tell us what you're changing and see where it collides in 5 days. We'll come back with a fixed-price proposal, not a sales pitch.</p>
         <Link className="pill big" to={SPRINT}>Book an Impact Sprint →</Link>
