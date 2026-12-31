@@ -146,7 +146,7 @@ export default function SoftwarePage({ locale }) {
         </div>
       </nav>
 
-      <header className="hero split">
+      <header className="hero split bgshot" aria-label="ChangeView Portfolio screen in the background">
         <div className="w">
           <div className="htxt">
             <h1>{t.hero.h1}</h1>
@@ -156,9 +156,6 @@ export default function SoftwarePage({ locale }) {
               <a className="pill ghost" href="#ver" style={{ padding: '13px 22px', fontSize: '15px' }}>{t.hero.ghost}</a>
             </div>
           </div>
-          <figure className="heroshot">
-            <img src="/assets/app-portfolio.webp" width="1600" height="753" fetchPriority="high" alt="ChangeView" />
-          </figure>
         </div>
       </header>
 

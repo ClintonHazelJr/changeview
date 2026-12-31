@@ -64,7 +64,7 @@ export default function LandingPage() {
 
       <SiteNav />
 
-      <header className="hero split">
+      <header className="hero split bgshot" aria-label="ChangeView Portfolio screen in the background">
         <div className="w">
           <div className="htxt">
             <h1>So much is changing. Are your people ready?</h1>
@@ -72,9 +72,6 @@ export default function LandingPage() {
             <Link className="pill big" to={SPRINT}>Book an Impact Sprint →</Link>
             <div className="cta-note">Fixed fee · 1 to 4 weeks · We reply within 2 business days</div>
           </div>
-          <figure className="heroshot">
-            <img src="/assets/app-portfolio.webp" width="1600" height="753" fetchPriority="high" alt="The ChangeView Portfolio: programs running, people impacted, average readiness, clashes ahead, a timeline of every program and change load by team" />
-          </figure>
         </div>
       </header>
 
