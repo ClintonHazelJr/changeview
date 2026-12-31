@@ -254,3 +254,6 @@
 .cv-home .hero-map:hover{transform:none;box-shadow:inherit}
 .cv-home .step .ic{color:var(--blue)}
 .cv-home .nhead span:last-child{padding-left:26px}
+/* Keep nav items on one line on phones; drop the language picker on narrow screens. */
+.cv-home .hlinks a{white-space:nowrap}
+@media(max-width:560px){.cv-home nav .lpick{display:none}.cv-home .hlinks{gap:12px}}
