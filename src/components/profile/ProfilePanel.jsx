@@ -395,7 +395,7 @@ export default function ProfilePanel({ initialUpgradeOpen = false, onUpgradeOpen
     : (memberWorkspaces.length ? memberWorkspaces : workspaces);
 
   return (
-    <div className="flex-1 p-8 max-w-lg w-full mx-auto overflow-y-auto" style={BODY}>
+    <div className="flex-1 p-5 sm:p-8 max-w-6xl w-full mx-auto overflow-y-auto" style={BODY}>
       <h2 className="text-xl font-extrabold mb-1" style={{ ...HEAD, color: C.ink }}>Profile</h2>
       <p className="text-sm mb-6" style={{ color: C.sub }}>Your account details for this ChangeView tenancy.</p>
 
@@ -417,352 +417,360 @@ export default function ProfilePanel({ initialUpgradeOpen = false, onUpgradeOpen
         </div>
       )}
 
-      <div className="bg-white rounded-3xl border shadow-sm p-5 mb-4" style={{ borderColor: C.border }}>
-        <div className="flex items-center gap-3 mb-5">
-          <div
-            className="w-12 h-12 rounded-full flex items-center justify-center text-sm font-bold text-white"
-            style={{ background: C.purple }}
-          >
-            {initials(profile?.full_name || profile?.email)}
-          </div>
-          <div>
-            <div className="text-sm font-bold" style={{ color: C.ink }}>{profile?.full_name || '—'}</div>
-            <span
-              className="text-[10px] font-bold px-2 py-0.5 rounded-full"
-              style={{ background: tint(C.purple, '18'), color: C.purple }}
-            >
-              {isOwner ? 'Owner' : 'Member'}
-            </span>
-          </div>
-        </div>
-
-        <form
-          onSubmit={async (e) => {
-            e.preventDefault();
-            setError('');
-            setSaved(false);
-            const trimmed = fullName.trim();
-            if (!trimmed) {
-              setError('Full name is required.');
-              return;
-            }
-            const { error: err } = await supabase
-              .from('users')
-              .update({ full_name: trimmed })
-              .eq('id', profile.id);
-            if (err) {
-              setError(err.message);
-              return;
-            }
-            await refreshProfile();
-            setSaved(true);
-          }}
-        >
-          <Field label="Full name">
-            <input
-              className={inputClass}
-              style={inputStyle}
-              value={fullName}
-              onChange={(e) => { setFullName(e.target.value); setSaved(false); }}
-            />
-          </Field>
-          <Field label="Email">
-            <input
-              className={inputClass}
-              style={{ ...inputStyle, background: C.bg }}
-              value={profile?.email || ''}
-              readOnly
-              disabled
-            />
-          </Field>
-          {accountName && (
-            <Field label="Account">
-              <input
-                className={inputClass}
-                style={{ ...inputStyle, background: C.bg }}
-                value={accountName}
-                readOnly
-                disabled
-              />
-            </Field>
-          )}
-          <Field label="Workspaces">
-            {isOwner ? (
-              <p className="text-sm" style={{ color: C.ink }}>
-                {workspaces.length === 0
-                  ? 'No workspaces — create one to continue.'
-                  : 'All workspaces (Owner)'}
-              </p>
-            ) : !workspaceList?.length ? (
-              <p className="text-sm" style={{ color: C.sub }}>No workspace memberships found.</p>
-            ) : (
-              <div className="flex flex-wrap gap-1.5">
-                {workspaceList.map((w) => (
-                  <span
-                    key={w.id || w}
-                    className="text-[11px] font-semibold px-2.5 py-1 rounded-full"
-                    style={{ background: tint(C.teal, '18'), color: C.teal }}
-                  >
-                    {w.name || w}
-                  </span>
-                ))}
-              </div>
-            )}
-          </Field>
-          {error && <p className="text-xs mb-2" style={{ color: C.coral }}>{error}</p>}
-          {saved && !error && <p className="text-xs mb-2" style={{ color: C.green }}>Saved.</p>}
-          <SaveRow label="Save name" />
-        </form>
-      </div>
-
-      {isOwner && (
-        <div className="bg-white rounded-3xl border shadow-sm p-5 mb-4" style={{ borderColor: C.border }}>
-          <h3 className="text-sm font-extrabold mb-1" style={{ ...HEAD, color: C.ink }}>Your Plan</h3>
-          <p className="text-xs mb-4" style={{ color: C.sub }}>
-            Plan details for this account. Use Manage Billing to update payment or cancel in Stripe.
-          </p>
-
-          <dl className="space-y-2.5 mb-4 text-sm">
-            <div className="flex justify-between gap-3">
-              <dt style={{ color: C.sub }}>Plan</dt>
-              <dd className="font-semibold text-right" style={{ color: C.ink }}>
-                {PLAN_LABELS[planTier] || planTier || '—'}
-                {billingCycleLabel !== '—' ? ` · ${billingCycleLabel}` : ''}
-                {planPriceLabel ? ` · ${planPriceLabel}` : ''}
-              </dd>
-            </div>
-            <div className="flex justify-between gap-3">
-              <dt style={{ color: C.sub }}>Status</dt>
-              <dd className="font-semibold text-right" style={{ color: C.ink }}>
-                {statusLabel}
-                {trialActive && (
-                  <span className="font-medium" style={{ color: C.sub }}>
-                    {daysLeft === 0
-                      ? ' · trial ends today'
-                      : daysLeft === 1
-                        ? ' · 1 day left'
-                        : ` · ${daysLeft} days left`}
-                  </span>
-                )}
-              </dd>
-            </div>
-            <div className="flex justify-between gap-3">
-              <dt style={{ color: C.sub }}>Next billing</dt>
-              <dd className="font-semibold text-right" style={{ color: C.ink }}>
-                {nextBilling || (subscription?.status === 'incomplete' ? 'After checkout' : '—')}
-              </dd>
-            </div>
-            <div className="flex justify-between gap-3">
-              <dt style={{ color: C.sub }}>Workspaces</dt>
-              <dd className="font-semibold text-right" style={{ color: C.ink }}>
-                {formatPlanLimit(workspaces.length, planLimits.workspaces)} Workspaces
-              </dd>
-            </div>
-            <div className="flex justify-between gap-3">
-              <dt style={{ color: C.sub }}>Users</dt>
-              <dd className="font-semibold text-right" style={{ color: C.ink }}>
-                {activeUserCount == null
-                  ? '—'
-                  : `${formatPlanLimit(activeUserCount, planLimits.users)} users`}
-              </dd>
-            </div>
-          </dl>
-
-          {!hasStripeCustomer ? (
-            <p className="text-sm" style={{ color: C.sub }}>No billing information on file yet.</p>
-          ) : (
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                disabled={billingBusy}
-                onClick={handleManageBilling}
-                className="inline-flex items-center gap-2 text-sm font-bold text-white px-4 py-2.5 rounded-full disabled:opacity-50"
+      {/* Desktop: two columns (details and password, plan and help). Phone: one column. */}
+      <div className="grid gap-x-6 lg:grid-cols-2 items-start">
+        <div className="min-w-0">
+          <div className="bg-white rounded-3xl border shadow-sm p-5 mb-4" style={{ borderColor: C.border }}>
+            <div className="flex items-center gap-3 mb-5">
+              <div
+                className="w-12 h-12 rounded-full flex items-center justify-center text-sm font-bold text-white"
                 style={{ background: C.purple }}
               >
-                <CreditCard size={15} />
-                {billingBusy ? 'Opening…' : 'Manage Billing'}
-              </button>
-              {hasStripeSubscription && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setShowUpgrade((v) => !v);
-                    setUpgradeError('');
-                    setUpgradeSuccess('');
-                  }}
-                  className="inline-flex items-center gap-2 text-sm font-bold px-4 py-2.5 rounded-full border"
-                  style={{ borderColor: C.purple, color: C.purple, background: tint(C.purple, '10') }}
+                {initials(profile?.full_name || profile?.email)}
+              </div>
+              <div>
+                <div className="text-sm font-bold" style={{ color: C.ink }}>{profile?.full_name || '—'}</div>
+                <span
+                  className="text-[10px] font-bold px-2 py-0.5 rounded-full"
+                  style={{ background: tint(C.purple, '18'), color: C.purple }}
                 >
-                  <Sparkles size={15} />
-                  {showUpgrade ? 'Hide upgrades' : 'Upgrade Plan'}
-                </button>
-              )}
+                  {isOwner ? 'Owner' : 'Member'}
+                </span>
+              </div>
             </div>
-          )}
-          {billingError && <p className="text-xs mt-3" style={{ color: C.coral }}>{billingError}</p>}
 
-          {showUpgrade && hasStripeSubscription && (
-            <div className="mt-5 pt-5 border-t" style={{ borderColor: C.border }}>
-              <p className="text-xs mb-3" style={{ color: C.sub }}>
-                Licences are quoted for your team. Contact us and we’ll set it up.
-              </p>
-              {false && (
-                <div className="flex gap-2 mb-3">
-                  {['monthly', 'annual'].map((cycle) => (
-                    <button
-                      key={cycle}
-                      type="button"
-                      onClick={() => setUpgradeCycle(cycle)}
-                      className="text-xs font-bold px-3 py-1.5 rounded-full"
-                      style={{
-                        background: upgradeCycle === cycle ? C.purple : tint(C.purple, '12'),
-                        color: upgradeCycle === cycle ? '#fff' : C.purple,
-                      }}
-                    >
-                      {cycle === 'annual' ? 'Annual' : 'Monthly'}
-                    </button>
-                  ))}
-                </div>
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                setError('');
+                setSaved(false);
+                const trimmed = fullName.trim();
+                if (!trimmed) {
+                  setError('Full name is required.');
+                  return;
+                }
+                const { error: err } = await supabase
+                  .from('users')
+                  .update({ full_name: trimmed })
+                  .eq('id', profile.id);
+                if (err) {
+                  setError(err.message);
+                  return;
+                }
+                await refreshProfile();
+                setSaved(true);
+              }}
+            >
+              <Field label="Full name">
+                <input
+                  className={inputClass}
+                  style={inputStyle}
+                  value={fullName}
+                  onChange={(e) => { setFullName(e.target.value); setSaved(false); }}
+                />
+              </Field>
+              <Field label="Email">
+                <input
+                  className={inputClass}
+                  style={{ ...inputStyle, background: C.bg }}
+                  value={profile?.email || ''}
+                  readOnly
+                  disabled
+                />
+              </Field>
+              {accountName && (
+                <Field label="Account">
+                  <input
+                    className={inputClass}
+                    style={{ ...inputStyle, background: C.bg }}
+                    value={accountName}
+                    readOnly
+                    disabled
+                  />
+                </Field>
               )}
-              {!upgradeOptions.length ? (
-                <p className="text-sm" style={{ color: C.sub }}>
-                  You’re on our largest licence. For more than 25 users,{' '}
-                  <Link to="/contact?type=platform" style={{ color: C.purple }}>contact us</Link>.
-                </p>
-              ) : (
-                <div className="space-y-3">
-                  {upgradeOptions.map((opt) => {
-                    const busyKey = opt.salesAssisted ? 'enterprise' : `${opt.tier}:${opt.cycle}`;
-                    return (
-                      <div
-                        key={busyKey}
-                        className="rounded-2xl border p-4"
-                        style={{ borderColor: C.border }}
+              <Field label="Workspaces">
+                {isOwner ? (
+                  <p className="text-sm" style={{ color: C.ink }}>
+                    {workspaces.length === 0
+                      ? 'No workspaces — create one to continue.'
+                      : 'All workspaces (Owner)'}
+                  </p>
+                ) : !workspaceList?.length ? (
+                  <p className="text-sm" style={{ color: C.sub }}>No workspace memberships found.</p>
+                ) : (
+                  <div className="flex flex-wrap gap-1.5">
+                    {workspaceList.map((w) => (
+                      <span
+                        key={w.id || w}
+                        className="text-[11px] font-semibold px-2.5 py-1 rounded-full"
+                        style={{ background: tint(C.teal, '18'), color: C.teal }}
                       >
-                        <div className="flex items-start justify-between gap-3 mb-2">
-                          <div>
-                            <div className="text-sm font-extrabold" style={{ ...HEAD, color: C.ink }}>
-                              {opt.label}
-                              {!opt.salesAssisted && (
-                                <span className="font-semibold ml-1" style={{ color: C.sub }}>
-                                  · {opt.cycle === 'annual' ? 'Annual' : 'Monthly'}
-                                </span>
-                              )}
-                            </div>
-                            <p className="text-xs mt-0.5" style={{ color: C.sub }}>{opt.blurb}</p>
-                          </div>
-                          <div className="text-sm font-bold shrink-0" style={{ color: C.ink }}>
-                            {opt.salesAssisted ? 'Contact us' : ''}
-                          </div>
-                        </div>
-                        {opt.salesAssisted ? (
-                          <Link
-                            to="/contact?type=platform"
-                            className="inline-flex text-sm font-bold text-white px-4 py-2 rounded-full no-underline"
-                            style={{ background: C.purple }}
-                          >
-                            Contact Us
-                          </Link>
-                        ) : (
-                          <button
-                            type="button"
-                            disabled={Boolean(upgradeBusy)}
-                            onClick={() => handleUpgradePlan(opt.tier, opt.cycle)}
-                            className="text-sm font-bold text-white px-4 py-2 rounded-full disabled:opacity-50"
-                            style={{ background: C.purple }}
-                          >
-                            {upgradeBusy === busyKey ? 'Updating…' : `Upgrade to ${opt.label}`}
-                          </button>
-                        )}
-                      </div>
-                    );
-                  })}
+                        {w.name || w}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </Field>
+              {error && <p className="text-xs mb-2" style={{ color: C.coral }}>{error}</p>}
+              {saved && !error && <p className="text-xs mb-2" style={{ color: C.green }}>Saved.</p>}
+              <SaveRow label="Save name" />
+            </form>
+          </div>
+
+          <div className="bg-white rounded-3xl border shadow-sm p-5 mb-4" style={{ borderColor: C.border }}>
+            <h3 className="text-sm font-extrabold mb-1" style={{ ...HEAD, color: C.ink }}>Change password</h3>
+            <p className="text-xs mb-4" style={{ color: C.sub }}>
+              Enter your current password, then choose a new one (at least 8 characters).
+            </p>
+            <form onSubmit={handleChangePassword}>
+              <Field label="Current password">
+                <input
+                  type="password"
+                  required
+                  autoComplete="current-password"
+                  className={inputClass}
+                  style={inputStyle}
+                  value={currentPassword}
+                  onChange={(e) => { setCurrentPassword(e.target.value); setPasswordError(''); setPasswordSuccess(''); }}
+                />
+              </Field>
+              <Field label="New password">
+                <input
+                  type="password"
+                  required
+                  minLength={8}
+                  autoComplete="new-password"
+                  className={inputClass}
+                  style={inputStyle}
+                  value={newPassword}
+                  onChange={(e) => { setNewPassword(e.target.value); setPasswordError(''); setPasswordSuccess(''); }}
+                />
+              </Field>
+              <Field label="Confirm new password">
+                <input
+                  type="password"
+                  required
+                  minLength={8}
+                  autoComplete="new-password"
+                  className={inputClass}
+                  style={inputStyle}
+                  value={confirmPassword}
+                  onChange={(e) => { setConfirmPassword(e.target.value); setPasswordError(''); setPasswordSuccess(''); }}
+                />
+              </Field>
+              {passwordError && <p className="text-xs mb-2" style={{ color: C.coral }}>{passwordError}</p>}
+              {passwordSuccess && !passwordError && (
+                <p className="text-xs mb-2" style={{ color: C.green }}>{passwordSuccess}</p>
+              )}
+              <SaveRow label={passwordBusy ? 'Updating…' : 'Update password'} disabled={passwordBusy} />
+            </form>
+          </div>
+
+        </div>
+        <div className="min-w-0">
+          {isOwner && (
+            <div className="bg-white rounded-3xl border shadow-sm p-5 mb-4" style={{ borderColor: C.border }}>
+              <h3 className="text-sm font-extrabold mb-1" style={{ ...HEAD, color: C.ink }}>Your Plan</h3>
+              <p className="text-xs mb-4" style={{ color: C.sub }}>
+                Plan details for this account. Use Manage Billing to update payment or cancel in Stripe.
+              </p>
+
+              <dl className="space-y-2.5 mb-4 text-sm">
+                <div className="flex justify-between gap-3">
+                  <dt style={{ color: C.sub }}>Plan</dt>
+                  <dd className="font-semibold text-right" style={{ color: C.ink }}>
+                    {PLAN_LABELS[planTier] || planTier || '—'}
+                    {billingCycleLabel !== '—' ? ` · ${billingCycleLabel}` : ''}
+                    {planPriceLabel ? ` · ${planPriceLabel}` : ''}
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-3">
+                  <dt style={{ color: C.sub }}>Status</dt>
+                  <dd className="font-semibold text-right" style={{ color: C.ink }}>
+                    {statusLabel}
+                    {trialActive && (
+                      <span className="font-medium" style={{ color: C.sub }}>
+                        {daysLeft === 0
+                          ? ' · trial ends today'
+                          : daysLeft === 1
+                            ? ' · 1 day left'
+                            : ` · ${daysLeft} days left`}
+                      </span>
+                    )}
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-3">
+                  <dt style={{ color: C.sub }}>Next billing</dt>
+                  <dd className="font-semibold text-right" style={{ color: C.ink }}>
+                    {nextBilling || (subscription?.status === 'incomplete' ? 'After checkout' : '—')}
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-3">
+                  <dt style={{ color: C.sub }}>Workspaces</dt>
+                  <dd className="font-semibold text-right" style={{ color: C.ink }}>
+                    {formatPlanLimit(workspaces.length, planLimits.workspaces)} Workspaces
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-3">
+                  <dt style={{ color: C.sub }}>Users</dt>
+                  <dd className="font-semibold text-right" style={{ color: C.ink }}>
+                    {activeUserCount == null
+                      ? '—'
+                      : `${formatPlanLimit(activeUserCount, planLimits.users)} users`}
+                  </dd>
+                </div>
+              </dl>
+
+              {!hasStripeCustomer ? (
+                <p className="text-sm" style={{ color: C.sub }}>No billing information on file yet.</p>
+              ) : (
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    disabled={billingBusy}
+                    onClick={handleManageBilling}
+                    className="inline-flex items-center gap-2 text-sm font-bold text-white px-4 py-2.5 rounded-full disabled:opacity-50"
+                    style={{ background: C.purple }}
+                  >
+                    <CreditCard size={15} />
+                    {billingBusy ? 'Opening…' : 'Manage Billing'}
+                  </button>
+                  {hasStripeSubscription && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowUpgrade((v) => !v);
+                        setUpgradeError('');
+                        setUpgradeSuccess('');
+                      }}
+                      className="inline-flex items-center gap-2 text-sm font-bold px-4 py-2.5 rounded-full border"
+                      style={{ borderColor: C.purple, color: C.purple, background: tint(C.purple, '10') }}
+                    >
+                      <Sparkles size={15} />
+                      {showUpgrade ? 'Hide upgrades' : 'Upgrade Plan'}
+                    </button>
+                  )}
                 </div>
               )}
-              {upgradeError && <p className="text-xs mt-3" style={{ color: C.coral }}>{upgradeError}</p>}
-              {upgradeSuccess && <p className="text-xs mt-3" style={{ color: C.green }}>{upgradeSuccess}</p>}
+              {billingError && <p className="text-xs mt-3" style={{ color: C.coral }}>{billingError}</p>}
+
+              {showUpgrade && hasStripeSubscription && (
+                <div className="mt-5 pt-5 border-t" style={{ borderColor: C.border }}>
+                  <p className="text-xs mb-3" style={{ color: C.sub }}>
+                    Licences are quoted for your team. Contact us and we’ll set it up.
+                  </p>
+                  {false && (
+                    <div className="flex gap-2 mb-3">
+                      {['monthly', 'annual'].map((cycle) => (
+                        <button
+                          key={cycle}
+                          type="button"
+                          onClick={() => setUpgradeCycle(cycle)}
+                          className="text-xs font-bold px-3 py-1.5 rounded-full"
+                          style={{
+                            background: upgradeCycle === cycle ? C.purple : tint(C.purple, '12'),
+                            color: upgradeCycle === cycle ? '#fff' : C.purple,
+                          }}
+                        >
+                          {cycle === 'annual' ? 'Annual' : 'Monthly'}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                  {!upgradeOptions.length ? (
+                    <p className="text-sm" style={{ color: C.sub }}>
+                      You’re on our largest licence. For more than 25 users,{' '}
+                      <Link to="/contact?type=platform" style={{ color: C.purple }}>contact us</Link>.
+                    </p>
+                  ) : (
+                    <div className="space-y-3">
+                      {upgradeOptions.map((opt) => {
+                        const busyKey = opt.salesAssisted ? 'enterprise' : `${opt.tier}:${opt.cycle}`;
+                        return (
+                          <div
+                            key={busyKey}
+                            className="rounded-2xl border p-4"
+                            style={{ borderColor: C.border }}
+                          >
+                            <div className="flex items-start justify-between gap-3 mb-2">
+                              <div>
+                                <div className="text-sm font-extrabold" style={{ ...HEAD, color: C.ink }}>
+                                  {opt.label}
+                                  {!opt.salesAssisted && (
+                                    <span className="font-semibold ml-1" style={{ color: C.sub }}>
+                                      · {opt.cycle === 'annual' ? 'Annual' : 'Monthly'}
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="text-xs mt-0.5" style={{ color: C.sub }}>{opt.blurb}</p>
+                              </div>
+                              <div className="text-sm font-bold shrink-0" style={{ color: C.ink }}>
+                                {opt.salesAssisted ? 'Contact us' : ''}
+                              </div>
+                            </div>
+                            {opt.salesAssisted ? (
+                              <Link
+                                to="/contact?type=platform"
+                                className="inline-flex text-sm font-bold text-white px-4 py-2 rounded-full no-underline"
+                                style={{ background: C.purple }}
+                              >
+                                Contact Us
+                              </Link>
+                            ) : (
+                              <button
+                                type="button"
+                                disabled={Boolean(upgradeBusy)}
+                                onClick={() => handleUpgradePlan(opt.tier, opt.cycle)}
+                                className="text-sm font-bold text-white px-4 py-2 rounded-full disabled:opacity-50"
+                                style={{ background: C.purple }}
+                              >
+                                {upgradeBusy === busyKey ? 'Updating…' : `Upgrade to ${opt.label}`}
+                              </button>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                  {upgradeError && <p className="text-xs mt-3" style={{ color: C.coral }}>{upgradeError}</p>}
+                  {upgradeSuccess && <p className="text-xs mt-3" style={{ color: C.green }}>{upgradeSuccess}</p>}
+                </div>
+              )}
             </div>
           )}
-        </div>
-      )}
 
-      <div className="bg-white rounded-3xl border shadow-sm p-5 mb-4" style={{ borderColor: C.border }}>
-        <h3 className="text-sm font-extrabold mb-1" style={{ ...HEAD, color: C.ink }}>Help</h3>
-        <p className="text-xs mb-3" style={{ color: C.sub }}>
-          Replay the short product tour, or open the full written guide.
-        </p>
-        <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            disabled={tutorialBusy}
-            onClick={restartTutorial}
-            className="text-sm font-semibold underline disabled:opacity-50"
-            style={{ color: C.purple }}
-          >
-            {tutorialBusy ? 'Starting…' : 'Show tutorial again'}
-          </button>
-          <Link
-            to="/guide"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-sm font-semibold underline"
-            style={{ color: C.purple }}
-          >
-            Open user guide
-          </Link>
-        </div>
-        {tutorialMsg && (
-          <p className="text-xs mt-2" style={{ color: C.sub }}>{tutorialMsg}</p>
-        )}
-      </div>
+          <div className="bg-white rounded-3xl border shadow-sm p-5 mb-4" style={{ borderColor: C.border }}>
+            <h3 className="text-sm font-extrabold mb-1" style={{ ...HEAD, color: C.ink }}>Help</h3>
+            <p className="text-xs mb-3" style={{ color: C.sub }}>
+              Replay the short product tour, or open the full written guide.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                disabled={tutorialBusy}
+                onClick={restartTutorial}
+                className="text-sm font-semibold underline disabled:opacity-50"
+                style={{ color: C.purple }}
+              >
+                {tutorialBusy ? 'Starting…' : 'Show tutorial again'}
+              </button>
+              <Link
+                to="/guide"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-semibold underline"
+                style={{ color: C.purple }}
+              >
+                Open user guide
+              </Link>
+            </div>
+            {tutorialMsg && (
+              <p className="text-xs mt-2" style={{ color: C.sub }}>{tutorialMsg}</p>
+            )}
+          </div>
 
-      <div className="bg-white rounded-3xl border shadow-sm p-5 mb-4" style={{ borderColor: C.border }}>
-        <h3 className="text-sm font-extrabold mb-1" style={{ ...HEAD, color: C.ink }}>Change password</h3>
-        <p className="text-xs mb-4" style={{ color: C.sub }}>
-          Enter your current password, then choose a new one (at least 8 characters).
-        </p>
-        <form onSubmit={handleChangePassword}>
-          <Field label="Current password">
-            <input
-              type="password"
-              required
-              autoComplete="current-password"
-              className={inputClass}
-              style={inputStyle}
-              value={currentPassword}
-              onChange={(e) => { setCurrentPassword(e.target.value); setPasswordError(''); setPasswordSuccess(''); }}
-            />
-          </Field>
-          <Field label="New password">
-            <input
-              type="password"
-              required
-              minLength={8}
-              autoComplete="new-password"
-              className={inputClass}
-              style={inputStyle}
-              value={newPassword}
-              onChange={(e) => { setNewPassword(e.target.value); setPasswordError(''); setPasswordSuccess(''); }}
-            />
-          </Field>
-          <Field label="Confirm new password">
-            <input
-              type="password"
-              required
-              minLength={8}
-              autoComplete="new-password"
-              className={inputClass}
-              style={inputStyle}
-              value={confirmPassword}
-              onChange={(e) => { setConfirmPassword(e.target.value); setPasswordError(''); setPasswordSuccess(''); }}
-            />
-          </Field>
-          {passwordError && <p className="text-xs mb-2" style={{ color: C.coral }}>{passwordError}</p>}
-          {passwordSuccess && !passwordError && (
-            <p className="text-xs mb-2" style={{ color: C.green }}>{passwordSuccess}</p>
-          )}
-          <SaveRow label={passwordBusy ? 'Updating…' : 'Update password'} disabled={passwordBusy} />
-        </form>
+        </div>
       </div>
 
       <button
