@@ -87,6 +87,63 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/blog/ai-and-change-management",
+      "destination": "/blog/ai-didnt-create-a-new-kind-of-change-it-just-made-everything-move-faster",
+      "permanent": true
+    },
+    {
+      "source": "/blog/adoption-metrics",
+      "destination": "/blog/tools-for-tracking-change-adoption-metrics-and-why-most-teams-dont-actually-have-one",
+      "permanent": true
+    },
+    {
+      "source": "/blog/change-compass-alternative",
+      "destination": "/blog/looking-for-a-change-compass-alternative-heres-what-id-actually-check-first",
+      "permanent": true
+    },
+    {
+      "source": "/blog/how-to-scope-impact",
+      "destination": "/blog/how-to-actually-scope-the-impact-of-a-change-before-it-scopes-you",
+      "permanent": true
+    },
+    {
+      "source": "/blog/pricing-comparison",
+      "destination": "/blog/a-transparent-price-comparison-of-change-management-tools",
+      "permanent": true
+    },
+    {
+      "source": "/blog/ocm-vs-dap-vs-itsm",
+      "destination": "/blog/change-management-software-vs-digital-adoption-platforms-a-category-breakdown",
+      "permanent": true
+    },
+    {
+      "source": "/blog/change-management-systems",
+      "destination": "/blog/a-field-guide-to-change-management-systems-and-why-most-of-them-werent-built-with-you-in-mind",
+      "permanent": true
+    },
+    {
+      "source": "/blog/erp-rollout-change-management",
+      "destination": "/blog/youre-implementing-a-new-erp-heres-the-part-nobody-budgeted-for",
+      "permanent": true
+    },
+    {
+      "source": "/blog/servicenow-vs-ocm",
+      "destination": "/blog/servicenow-change-management-vs-what-i-actually-do-same-words-completely-different-jobs",
+      "permanent": true
+    },
+    {
+      "source": "/blog/state-of-change-management",
+      "destination": "/blog/the-state-of-change-management-rising-demand-flat-headcount-unchanged-tooling",
+      "permanent": true
+    },
+    {
+      "source": "/blog/change-managers-no-systems",
+      "destination": "/blog/every-department-got-its-own-system-except-the-one-whose-whole-job-is-managing-everyone-elses",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/sitemap.xml",

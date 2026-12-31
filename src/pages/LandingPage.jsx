@@ -166,6 +166,10 @@ export default function LandingPage() {
           <div className="step rv d2"><div className="ic">👂</div><h4>We talk to your people</h4><p>The leaders driving each change and the teams living it.</p></div>
           <div className="step rv d3"><div className="ic">🧭</div><h4>You get a clear plan</h4><p>What to move, what to share out and what's next. You keep the reports.</p></div>
         </div>
+        <figure className="appshot rv">
+          <img src="/assets/app-dashboard.webp" width="1060" height="530" loading="lazy" alt="The ChangeView dashboard: programs in planning and delivery, high severity impacts and recently updated initiatives" />
+          <figcaption>The ChangeView platform your team uses during the sprint, and keeps on a licence if you want.</figcaption>
+        </figure>
       </div></section>
 
       <div className="w">
@@ -185,7 +189,7 @@ export default function LandingPage() {
 
       <section className="svc" id="options"><div className="w">
         <h2 className="rv">Three ways to work with us</h2>
-        <p className="sub rv d1" style={{margin:'12px auto 0'}}>Most teams start with a sprint.</p>
+        <p className="sub rv d1" style={{margin:'12px auto 0'}}>We recommend starting with a sprint.</p>
         <div className="tiers">
           <div className="tier rv" style={{background:'var(--card)'}}>
             <h3>System only</h3><div className="term">The ChangeView platform</div>
@@ -195,7 +199,7 @@ export default function LandingPage() {
             <Link className="pill ghost" to="/contact?type=platform">Ask about a licence</Link>
           </div>
           <div className="tier pop rv d1" style={{background:'var(--sky)'}}>
-            <span className="badge">Most popular</span>
+            <span className="badge">Recommended</span>
             <h3>Impact Sprint</h3><div className="term">1 to 4 weeks · fixed fee</div>
             <p>No integration, no IT review. Send us what you already have and see your team heat map in 5 days.</p>
             <ul><li>Data intake from your org chart, project list and status reports</li><li>Stakeholder map</li><li>Impact assessment</li><li>Team heat map</li><li>A clear plan for what's next</li></ul>
@@ -235,8 +239,8 @@ export default function LandingPage() {
         <span className="dot" style={{width:'34px',height:'34px',background:'#c9dcc4',right:'9%',bottom:'40px'}} />
         <span className="dot" style={{width:'16px',height:'16px',background:'var(--pink)',right:'18%',top:'40px'}} />
         <div className="hand" style={{fontSize:'26px',color:'var(--blue)',marginBottom:'10px'}}>ready when you are</div>
-        <h2>See where your changes collide, in 5 days.</h2>
-        <p>Tell us what you're changing. We'll come back with a fixed-price proposal, not a sales pitch.</p>
+        <h2>How many changes are landing on your people this year?</h2>
+        <p>If you can't answer that in one look, a sprint can. Tell us what you're changing and see where it collides in 5 days. We'll come back with a fixed-price proposal, not a sales pitch.</p>
         <Link className="pill big" to={SPRINT}>Book an Impact Sprint →</Link>
       </section>
 

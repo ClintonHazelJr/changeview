@@ -127,17 +127,17 @@ export default function SignupPage() {
     <div className="min-h-screen flex flex-col items-center justify-center p-4" style={{ ...BODY, background: C.bg }}>
       {brandLink}
       <div className="bg-white rounded-3xl shadow-xl p-8 w-full max-w-md border" style={{ borderColor: C.border }}>
-        <h1 className="text-2xl font-extrabold mb-1" style={{ ...HEAD, color: C.ink }}>Start your 1-week free trial</h1>
+        <h1 className="text-2xl font-extrabold mb-1" style={{ ...HEAD, color: C.ink }}>Set up your ChangeView account</h1>
         <p className="text-sm mb-2" style={{ color: C.sub }}>
-          Card required — you will not be charged until the trial ends. Full {PLAN_LABELS[planTier] || 'plan'} access during the trial.
+          You'll add a card at checkout. Your {PLAN_LABELS[planTier] || 'plan'} starts as soon as payment goes through.
         </p>
         <p className="text-xs font-semibold mb-6" style={{ color: C.purple }}>
           Plan: {PLAN_LABELS[planTier] || planTier}
-          {billingCycle === 'annual' ? ' · billed annually after trial' : ' · billed monthly after trial'}
+          {billingCycle === 'annual' ? ' · billed annually' : ' · billed monthly'}
                   </p>
         {checkoutCancelled && (
           <p className="text-xs mb-4" style={{ color: C.coral }}>
-            Checkout was cancelled. Submit again when you&apos;re ready to add a card and start the trial.
+            Checkout was cancelled. Submit again when you&apos;re ready to add a card.
           </p>
         )}
         <form onSubmit={handleSubmit}>

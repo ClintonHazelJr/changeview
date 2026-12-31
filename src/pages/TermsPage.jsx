@@ -3,7 +3,7 @@ import MarkdownBody from '../components/landing/MarkdownBody';
 
 const TERMS_MD = `# Terms of Service
 
-**Last updated: December 16, 2026**
+**Last updated: December 31, 2026**
 
 These Terms of Service ("Terms") govern your access to and use of the ChangeView software platform (the "Service"), operated by Blackhand Technologies (ABN:54 693 473 004). By creating an account, you agree to these Terms. ChangeView change management services are covered in section 2.
 
@@ -27,7 +27,7 @@ You must provide accurate information when creating an account and are responsib
 
 ## 4. Subscriptions and billing
 
-- ChangeView offers a one-week free trial. A valid payment method is required to start a trial; you will not be charged until the trial ends unless you cancel first.
+- A valid payment method is required to start a subscription. There is no free trial.
 - Subscriptions are billed in advance on a monthly or annual basis, depending on the plan selected, and automatically renew until cancelled.
 - You may cancel at any time from your account settings. Cancellation takes effect at the end of the current billing period; we do not provide partial refunds for unused time except where required by law.
 - We may change our pricing with advance notice. Continued use of the Service after a price change takes effect constitutes acceptance of the new pricing.

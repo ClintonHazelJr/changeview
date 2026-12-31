@@ -127,7 +127,8 @@ export default async function handler(req, res) {
     let accountId = null;
     let customerEmail = null;
     let stripeCustomerId = null;
-    let addTrial = true;
+    // No free trial (Clinton, 31 Dec 2026): new subscriptions are charged at checkout.
+    let addTrial = false;
 
     const authHeader = req.headers.authorization || '';
     const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : '';

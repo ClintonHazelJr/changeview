@@ -13,7 +13,7 @@ import { formatPlanPrice } from '../../../shared/planPrices.js';
 
 /**
  * Billing gates:
- * - incomplete: finish Stripe Checkout (card for 1-week trial)
+ * - incomplete: finish Stripe Checkout (card for the first payment)
  * - past_due: update card via Stripe Customer Portal
  */
 export default function BillingGate({ mode = 'past_due' }) {
@@ -74,12 +74,12 @@ export default function BillingGate({ mode = 'past_due' }) {
       <div className="max-w-lg mx-auto px-6 py-16">
         <div className="bg-white rounded-3xl border shadow-sm p-8 text-center" style={{ borderColor: C.border }}>
           <h1 className="text-2xl font-extrabold mb-2" style={{ ...HEAD, color: C.ink }}>
-            {isIncomplete ? 'Start your 1-week free trial' : 'Payment needs attention'}
+            {isIncomplete ? 'Finish setting up your plan' : 'Payment needs attention'}
           </h1>
           <p className="text-sm mb-2" style={{ color: C.sub }}>
             {isIncomplete
-              ? 'Add a card in Stripe Checkout to begin. You will not be charged until the trial ends.'
-              : 'Your trial converted but the charge on file failed. Update your card to restore access — your data is safe.'}
+              ? 'Add a card in Stripe Checkout to begin.'
+              : 'The last charge on your card failed. Update your card to restore access. Your data is safe.'}
           </p>
           <p className="text-xs font-semibold mb-6" style={{ color: C.purple }}>
             Plan: {loading && !marketingTier ? 'Loading…' : planLabel}

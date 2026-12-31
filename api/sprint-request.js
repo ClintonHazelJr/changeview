@@ -11,6 +11,47 @@ const PEOPLE = new Set(['Under 50', '50 to 200', '200 to 500', '500 to 2,000', '
 const clean = (v, max) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
 
 /**
+ * Email alert for a new sprint request, sent with Resend.
+ * Needs RESEND_API_KEY in Vercel. Sends to SPRINT_ALERT_TO (or PLATFORM_ADMIN_EMAIL,
+ * or hello@changeview.app). From SPRINT_ALERT_FROM, or Resend's test sender, which only
+ * delivers to the email the Resend account was made with. A failed alert never blocks the sign-up.
+ */
+async function sendAlert(row) {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return;
+  const to = process.env.SPRINT_ALERT_TO || process.env.PLATFORM_ADMIN_EMAIL || 'hello@changeview.app';
+  const from = process.env.SPRINT_ALERT_FROM || 'ChangeView <onboarding@resend.dev>';
+  const text = [
+    'New Impact Sprint request on changeview.app',
+    '',
+    `Name: ${row.name}`,
+    `Email: ${row.email}`,
+    `Organisation: ${row.company}`,
+    `Changes: ${row.changes.length ? row.changes.join(', ') : 'none picked'}`,
+    `People affected: ${row.people || 'not given'}`,
+    `Anything else: ${row.message || 'nothing'}`,
+    `Came from: ${row.source || 'unknown'}`,
+    '',
+    'All requests are in the sprint_requests table in Supabase.',
+  ].join('\n');
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 5000);
+  try {
+    const r = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from, to: [to], reply_to: row.email, subject: `New sprint request: ${row.company}`, text }),
+      signal: ctrl.signal,
+    });
+    if (!r.ok) console.error('[sprint-request] alert failed', r.status, (await r.text()).slice(0, 300));
+  } catch (err) {
+    console.error('[sprint-request] alert error', err?.message);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
  * Public Impact Sprint sign-up. Saves to sprint_requests (service role only).
  * Rate-limited: 5 / hour / IP. Honeypot "website" filled → silent fake success.
  */
@@ -49,5 +90,6 @@ export default async function handler(req, res) {
     console.error('[sprint-request] insert failed', error.message);
     return res.status(500).json({ error: 'Could not save your request.' });
   }
+  await sendAlert(row);
   return res.status(200).json({ ok: true });
 }
